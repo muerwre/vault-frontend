@@ -579,6 +579,7 @@ export class MediaJobsService {
       status,
       leaseOwner: null,
       leaseUntil: null,
+      nextAttemptAt: null,
       finishedAt: new Date(),
       payload: { ...job.payload, uploads: {} },
       ...extra,

@@ -38,6 +38,7 @@ import {
   JOB_FILTER_LABELS,
   JobAction,
   jobActions,
+  isFinished,
   jobBadge,
   jobKey,
   VIDEO_STATUS_LABELS,
@@ -401,18 +402,20 @@ const AdminTranscoding: FC = () => {
                       )}
                     </div>
 
-                    {job.last_error && (
+                    {job.last_error && job.status !== 'done' && (
                       <div className={styles.error}>{job.last_error}</div>
                     )}
 
                     <div className={styles.muted}>
                       {job.status === 'backlog'
                         ? 'ждёт своей очереди'
-                        : job.next_attempt_at
-                          ? `следующая попытка ${formatRelative(
-                              job.next_attempt_at,
-                            )}`
-                          : `обновлено ${formatRelative(job.updated_at)}`}
+                        : job.finished_at && isFinished(job)
+                          ? `завершено ${formatRelative(job.finished_at)}`
+                          : job.next_attempt_at
+                            ? `следующая попытка ${formatRelative(
+                                job.next_attempt_at,
+                              )}`
+                            : `обновлено ${formatRelative(job.updated_at)}`}
                       {job.lease_owner && ` · у загрузчика ${job.lease_owner}`}
                     </div>
                   </li>

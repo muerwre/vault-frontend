@@ -63,6 +63,12 @@ export const jobBadge = (job: {
   }
 };
 
+/** A job that is over: it stays as it is until someone acts on it. */
+export const isFinished = (job: { status: string }) =>
+  job.status === 'done' ||
+  job.status === 'failed' ||
+  job.status === 'cancelled';
+
 /** Jobs and backlog items share the list but not their ids. */
 export const jobKey = (job: { id: number; status: string }) =>
   `${job.status === 'backlog' ? 'item' : 'job'}:${job.id}`;

@@ -429,6 +429,33 @@ describe('media jobs API (integration)', () => {
       ]);
     });
 
+    it('forgets the retry and its error once a retried job succeeds', async () => {
+      const { jobId } = await queueDownload(vid(10));
+
+      await claim().expect(200);
+      await report(jobId, 'fail', {
+        reason: 'bot check',
+        retryable: true,
+      }).expect(204);
+
+      await due(jobId);
+      await claim().expect(200);
+      await upload(jobId, 'video', Buffer.from('second time lucky')).expect(
+        204,
+      );
+      await report(jobId, 'complete', {
+        video: { duration: 10, width: 640, height: 360 },
+      }).expect(204);
+
+      const done = await job(jobId);
+      expect(done).toMatchObject({
+        status: 'done',
+        last_error: null,
+        next_attempt_at: null,
+      });
+      expect(done.finished_at).not.toBeNull();
+    });
+
     it('gives up on failures that cannot change', async () => {
       const { jobId, mediaId } = await queueDownload(vid(3));
 
