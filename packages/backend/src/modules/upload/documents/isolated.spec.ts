@@ -17,6 +17,10 @@ describe('parseDocumentIsolated', () => {
       format: 'fb2',
       title: 'Isolated',
       author: 'A B',
+      description: '',
+      year: '',
+      language: '',
+      genres: [],
       cover: undefined,
     });
   });

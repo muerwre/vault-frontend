@@ -78,6 +78,10 @@ export const parseDocumentIsolated = (
             format,
             title: reply.title,
             author: reply.author,
+            description: reply.description,
+            year: reply.year,
+            language: reply.language,
+            genres: reply.genres,
             cover: reply.cover ? Buffer.from(reply.cover) : undefined,
           });
         } else if (reply.kind === 'invalid') {

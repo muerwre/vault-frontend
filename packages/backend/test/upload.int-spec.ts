@@ -462,6 +462,7 @@ describe('upload and static (integration)', () => {
         document_format: 'txt',
         document_title: '',
         document_author: '',
+        document_details_version: 1,
       });
     });
 

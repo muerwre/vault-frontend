@@ -1,0 +1,117 @@
+@import 'src/styles/variables';
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 2;
+}
+
+.hint {
+  font: $font_14_regular;
+  opacity: 0.6;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $gap;
+  padding: $gap;
+  border-radius: $radius;
+  background: $content_bg_light;
+  font: $font_14_regular;
+}
+
+.cancel {
+  display: flex;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: $gap;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap;
+  padding: $gap * 3 $gap;
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 0.5;
+}
+
+.release {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: $gap;
+  border: none;
+  border-radius: $radius;
+  background: $content_bg_light;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 250ms;
+
+  &:hover {
+    background: $content_bg_lighter;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.title {
+  font: $font_14_semibold;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  font: $font_12_regular;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font: $font_10_regular;
+  text-transform: uppercase;
+}
+
+.size {
+  opacity: 0.5;
+}
+
+.muted {
+  font: $font_12_regular;
+  opacity: 0.5;
+}
+
+.error {
+  font: $font_14_regular;
+  color: $color_danger;
+}

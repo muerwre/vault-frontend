@@ -41,6 +41,30 @@ import { toStoredText } from './utf8mb3';
 /** Longest stored document title or author, in characters. */
 const DOCUMENT_TEXT_MAX_LENGTH = 255;
 
+/** Bumped when documents yield new fields, so stored ones are read again. */
+export const DOCUMENT_DETAILS_VERSION = 1;
+
+/** Description, year, language and genres, each only when the document has it. */
+export const documentDetails = (
+  document: Pick<
+    ParsedDocument,
+    'description' | 'year' | 'language' | 'genres'
+  >,
+): FileMetadata => {
+  const description = toStoredText(document.description ?? '', 4000);
+  const genres = (document.genres ?? [])
+    .map((genre) => toStoredText(genre, 64))
+    .filter(Boolean);
+
+  return {
+    document_details_version: DOCUMENT_DETAILS_VERSION,
+    ...(description ? { document_description: description } : {}),
+    ...(document.year ? { document_year: document.year } : {}),
+    ...(document.language ? { document_language: document.language } : {}),
+    ...(genres.length ? { document_genres: genres } : {}),
+  };
+};
+
 /** Longest side of a stored document cover. */
 const DOCUMENT_COVER_MAX_SIZE = 1200;
 
@@ -216,6 +240,7 @@ export class UploadService {
       document_format: document.format,
       document_title: toStoredText(document.title, DOCUMENT_TEXT_MAX_LENGTH),
       document_author: toStoredText(document.author, DOCUMENT_TEXT_MAX_LENGTH),
+      ...documentDetails(document),
     };
   }
 

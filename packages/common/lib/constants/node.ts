@@ -9,6 +9,8 @@ export const NODE_TYPES = {
   TEXT: 'text',
   WEBM: 'webm',
   BORIS: 'boris',
+  /** A book on the shelf. Listed nowhere but the shelf. */
+  DOCUMENT: 'document',
 } as const;
 
 export type NodeType = (typeof NODE_TYPES)[keyof typeof NODE_TYPES];
@@ -21,6 +23,7 @@ export const NODE_TYPE_ENUM_ORDER: readonly NodeType[] = [
   NODE_TYPES.TEXT,
   NODE_TYPES.WEBM,
   NODE_TYPES.BORIS,
+  NODE_TYPES.DOCUMENT,
 ];
 
 /** Types listed in the flow feed. Excludes `webm` and `boris`. */

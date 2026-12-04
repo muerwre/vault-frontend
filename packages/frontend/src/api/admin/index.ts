@@ -1,3 +1,10 @@
+import { BookFetcherType } from '@vault/common/constants';
+import type {
+  IBookFetcher,
+  IBookFetcherPatch,
+  IBookFetcherTestResult,
+} from '@vault/common/types';
+
 import {
   ApiMediaJobList,
   ApiMediaSummary,
@@ -47,3 +54,20 @@ export const apiGetAdminUsers = () =>
 /** Soft-deletes a user; their posts and comments stay. */
 export const apiDeleteAdminUser = (id: number) =>
   api.delete(API.ADMIN.USER(id)).then(unwrap);
+
+export const apiGetBookFetchers = () =>
+  api.get<{ fetchers: IBookFetcher[] }>(API.ADMIN.BOOK_FETCHERS).then(unwrap);
+
+export const apiUpdateBookFetcher = (
+  type: BookFetcherType,
+  patch: IBookFetcherPatch,
+) =>
+  api
+    .patch<{ fetcher: IBookFetcher }>(API.ADMIN.BOOK_FETCHER(type), patch)
+    .then(unwrap);
+
+/** Tries each of the catalog's addresses as they are saved. */
+export const apiTestBookFetcher = (type: BookFetcherType) =>
+  api
+    .post<IBookFetcherTestResult>(API.ADMIN.BOOK_FETCHER_TEST(type))
+    .then(unwrap);

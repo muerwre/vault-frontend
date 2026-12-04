@@ -18,6 +18,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
 import { OAuthModule } from './modules/oauth/oauth.module';
 import { RegistrationModule } from './modules/registration/registration.module';
 import { SearchModule } from './modules/search/search.module';
+import { ShelfModule } from './modules/shelf/shelf.module';
 import { StatsModule } from './modules/stats/stats.module';
 import { TagModule } from './modules/tag/tag.module';
 import { TelegramModule } from './modules/telegram/telegram.module';
@@ -48,6 +49,7 @@ import { VkModule } from './modules/vk/vk.module';
     MetaModule,
     AdminModule,
     RegistrationModule,
+    ShelfModule,
   ],
   controllers: [HealthController],
   providers: [

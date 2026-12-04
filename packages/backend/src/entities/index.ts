@@ -15,6 +15,7 @@ import {
   UserNotificationSentOrphan,
 } from './notification.entity';
 import { RegistrationRequest } from './registration-request.entity';
+import { BookFetcher, BookRequest } from './shelf.entity';
 import { RestoreCode, Social } from './social.entity';
 import { Tag } from './tag.entity';
 import { Token } from './token.entity';
@@ -33,6 +34,7 @@ export * from './node-extras.entity';
 export * from './node.entity';
 export * from './notification.entity';
 export * from './registration-request.entity';
+export * from './shelf.entity';
 export * from './social.entity';
 export * from './tag.entity';
 export * from './token.entity';
@@ -80,4 +82,7 @@ export const ENTITIES = [
   RegistrationRequest,
   // profile page (utf8mb4, FK to user)
   UserProfile,
+  // shelf (utf8mb4, no FKs)
+  BookFetcher,
+  BookRequest,
 ];

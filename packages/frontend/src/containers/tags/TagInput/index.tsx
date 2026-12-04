@@ -10,32 +10,51 @@ import {
 
 import { TagAutocomplete } from '~/components/tags/TagAutocomplete';
 import { TagWrapper } from '~/components/tags/TagWrapper';
-import { useTagAutocomplete } from '~/hooks/tag/useTagAutocomplete';
+import {
+  SITE_TAG_SUGGESTIONS,
+  TagSuggestions,
+  useTagAutocomplete,
+} from '~/hooks/tag/useTagAutocomplete';
 
 import styles from './styles.module.scss';
 
-const placeholder = 'Добавить тэги';
+const DEFAULT_PLACEHOLDER = 'Добавить тэги';
 
-const prepareInput = (input: string): string[] => {
-  return input
+const prepareInput = (input: string, lowercase: boolean): string[] =>
+  input
     .split(',')
-    .map((title: string) => title.trim().substring(0, 64).toLowerCase())
+    .map((title: string) => title.trim().substring(0, 64))
+    .map((title) => (lowercase ? title.toLowerCase() : title))
     .filter((el) => el.length > 0);
-};
 
 interface Props {
   onAppend: (tags: string[]) => void;
   onClearTag: () => string | undefined;
   onSubmit: (last: string[]) => void;
   exclude: string[];
+  /** What to suggest while typing; site tags by default, null for nothing. */
+  suggestions?: TagSuggestions | null;
+  /** Site tags are lower-case; other lists may keep what was typed. */
+  lowercase?: boolean;
+  maxLength?: number;
+  placeholder?: string;
 }
 
-const TagInput: FC<Props> = ({ exclude, onAppend, onClearTag, onSubmit }) => {
+const TagInput: FC<Props> = ({
+  exclude,
+  onAppend,
+  onClearTag,
+  onSubmit,
+  suggestions = SITE_TAG_SUGGESTIONS,
+  lowercase = true,
+  maxLength = 24,
+  placeholder = DEFAULT_PLACEHOLDER,
+}) => {
   const [focused, setFocused] = useState(false);
   const [input, setInput] = useState('');
   const ref = useRef<HTMLInputElement>(null);
   const wrapper = useRef<HTMLDivElement>(null);
-  const options = useTagAutocomplete(input, exclude);
+  const options = useTagAutocomplete(input, exclude, suggestions);
 
   const onInput = useCallback(
     ({ target: { value } }: ChangeEvent<HTMLInputElement>) => {
@@ -44,7 +63,7 @@ const TagInput: FC<Props> = ({ exclude, onAppend, onClearTag, onSubmit }) => {
         return;
       }
 
-      const items = prepareInput(value);
+      const items = prepareInput(value, lowercase);
 
       if (items.length > 1) {
         onAppend(items.slice(0, items.length - 1));
@@ -52,7 +71,7 @@ const TagInput: FC<Props> = ({ exclude, onAppend, onClearTag, onSubmit }) => {
 
       setInput(items[items.length - 1] || '');
     },
-    [onAppend],
+    [onAppend, lowercase],
   );
 
   const onKeyDown = useCallback(
@@ -69,7 +88,7 @@ const TagInput: FC<Props> = ({ exclude, onAppend, onClearTag, onSubmit }) => {
       }
 
       if (key === ',' || key === 'Comma') {
-        const created = prepareInput(input);
+        const created = prepareInput(input, lowercase);
 
         if (created.length) {
           onAppend(created);
@@ -78,7 +97,7 @@ const TagInput: FC<Props> = ({ exclude, onAppend, onClearTag, onSubmit }) => {
         setInput('');
       }
     },
-    [input, setInput, onClearTag, onAppend],
+    [input, setInput, onClearTag, onAppend, lowercase],
   );
 
   const onFocus = useCallback(() => setFocused(true), []);
@@ -140,7 +159,7 @@ const TagInput: FC<Props> = ({ exclude, onAppend, onClearTag, onSubmit }) => {
           value={input}
           size={1}
           placeholder={placeholder}
-          maxLength={24}
+          maxLength={maxLength}
           onChange={onInput}
           onKeyDown={onKeyDown}
           onFocus={onFocus}
@@ -148,7 +167,7 @@ const TagInput: FC<Props> = ({ exclude, onAppend, onClearTag, onSubmit }) => {
         />
       </TagWrapper>
 
-      {!!ref.current && (
+      {!!suggestions && !!ref.current && (
         <TagAutocomplete
           visible={focused && input?.length > 0}
           exclude={exclude}

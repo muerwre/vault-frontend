@@ -15,6 +15,15 @@ export interface FileMetadata {
   document_format?: DocumentFormat;
   document_title?: string;
   document_author?: string;
+  /** Plain text, paragraphs split by blank lines. */
+  document_description?: string;
+  /** Four digits. */
+  document_year?: string;
+  /** Primary language subtag such as `ru`. */
+  document_language?: string;
+  document_genres?: string[];
+  /** Which reading of the document the `document_*` fields come from. */
+  document_details_version?: number;
   /** `REMOTE_CURRENT://` url of the cover image extracted from a document. */
   cover?: string;
 }

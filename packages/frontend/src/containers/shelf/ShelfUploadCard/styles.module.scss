@@ -1,0 +1,46 @@
+@import 'src/styles/variables';
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 0.5;
+  padding: $gap;
+  border-radius: $radius;
+  border: 2px dashed $content_bg_lighter;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 250ms;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+.cover {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius * 0.5;
+  background: $content_bg_light;
+  margin-bottom: $gap * 0.5;
+}
+
+.title {
+  font: $font_14_semibold;
+}
+
+.hint {
+  font: $font_10_regular;
+  text-transform: uppercase;
+  opacity: 0.6;
+}

@@ -1,5 +1,12 @@
 import { DOCUMENT_FORMATS } from '@vault/common/constants';
 
+import {
+  fb2GenreName,
+  languageOf,
+  fb2AnnotationOf,
+  uniqueGenres,
+  yearOf,
+} from './details';
 import { InvalidDocumentError } from './errors';
 import type { ParsedDocument } from './types';
 import {
@@ -12,7 +19,7 @@ import {
 } from './xml';
 import { listZip, readZipEntry } from './zip';
 
-const ARRAY_TAGS = new Set(['author', 'binary', 'image']);
+const ARRAY_TAGS = new Set(['author', 'binary', 'image', 'genre']);
 
 /**
  * Ceiling on a FictionBook document, packed or not. Illustrated books stay well
@@ -65,7 +72,8 @@ export const parseFb2 = (
     throw new InvalidDocumentError('document is too big to parse');
   }
 
-  const parsed = parseXml(decodeXml(contents), (name) => ARRAY_TAGS.has(name));
+  const xml = decodeXml(contents);
+  const parsed = parseXml(xml, (name) => ARRAY_TAGS.has(name));
   const root = parsed.FictionBook;
   const description = isNode(root) ? root.description : null;
   const titleInfo = isNode(description) ? description['title-info'] : null;
@@ -81,6 +89,20 @@ export const parseFb2 = (
       .map(authorName)
       .filter(Boolean)
       .join(', '),
+    description: fb2AnnotationOf(xml),
+    year: yearOf(
+      String(isNode(titleInfo.date) ? (titleInfo.date['@_value'] ?? '') : ''),
+      textOf(titleInfo.date),
+      textOf(
+        isNode(description) && isNode(description['publish-info'])
+          ? description['publish-info'].year
+          : '',
+      ),
+    ),
+    language: languageOf(textOf(titleInfo.lang)),
+    genres: uniqueGenres(
+      asArray(titleInfo.genre).map(textOf).map(fb2GenreName),
+    ),
     cover: findCover(root, titleInfo),
   };
 };

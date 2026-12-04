@@ -68,3 +68,9 @@ export const documentDisplayName = (name: string): string => {
 
   return base.replace(/-\d{9,}$/, '');
 };
+
+/** `1.4 МБ`, `320 КБ`: a file's size as people read it. */
+export const formatFileSize = (bytes: number) =>
+  bytes >= 1024 * 1024
+    ? `${(bytes / 1024 / 1024).toFixed(1)} МБ`
+    : `${Math.max(1, Math.round(bytes / 1024))} КБ`;

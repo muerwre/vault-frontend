@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <updated>2026-09-22T13:44:52Z</updated>
+  <id>book</id>
+  <title>Книга</title>
+  <link href="/opds/opensearch" rel="search" type="application/opensearchdescription+xml"/>
+  <link href="/opds/search?term={searchTerms}" rel="search" type="application/atom+xml"/>
+  <link href="/opds" rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="/opds/book?uid=ZXhhbXBsZS11aWQtZm9yLXRoZS1ib2R5LWZpeHR1cmU%3D" rel="self" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>ZXhhbXBsZS11aWQtZm9yLXRoZS1ib2R5LWZpeHR1cmU=</id>
+    <title>The Body</title>
+    <author>
+      <name>Кинг Стивен</name>
+    </author>
+    <dc:language>en</dc:language>
+    <dc:format>fb2</dc:format>
+    <category term="Триллер" label="Триллер"/>
+    <category term="Современная русская и зарубежная проза" label="Современная русская и зарубежная проза"/>
+    <content type="text/html">&lt;p&gt;Publisher description removed from this fixture.&lt;/p&gt;&lt;h2&gt;Fb2 инфо&lt;/h2&gt;&lt;h3&gt;Общая информация&lt;/h3&gt;&lt;p&gt;Автор(ы): King Stephen&lt;/p&gt;&lt;p&gt;Название: The Body&lt;/p&gt;&lt;p&gt;Жанр: prose_contemporary, thriller&lt;/p&gt;&lt;p&gt;Дата: 1982&lt;/p&gt;&lt;p&gt;Язык книги: en&lt;/p&gt;&lt;h3&gt;Издательская информация&lt;/h3&gt;&lt;p&gt;Название: The Body&lt;/p&gt;&lt;p&gt;Издательство: Scribner&lt;/p&gt;&lt;p&gt;Город: New York&lt;/p&gt;&lt;p&gt;Год: 2018&lt;/p&gt;&lt;p&gt;ISBN: 978-0-0000-0000-0&lt;/p&gt;&lt;h3&gt;Информация о документе (OCR)&lt;/h3&gt;&lt;p&gt;Автор(ы): Namenlos&lt;/p&gt;&lt;p&gt;Программа: calibre 3.26.1, FictionBook Editor Release 2.6.6&lt;/p&gt;&lt;p&gt;Дата: 24.6.2018&lt;/p&gt;&lt;p&gt;ID: 1203d50a-2f13-4cef-b34e-e645a73a7f99&lt;/p&gt;&lt;p&gt;Версия: 1.0&lt;/p&gt;&lt;h2&gt;Inpx инфо&lt;/h2&gt;&lt;h3&gt;Информация о файле&lt;/h3&gt;&lt;p&gt;Папка: f.fb2-000000-000000.zip&lt;/p&gt;&lt;p&gt;Файл: 000000.fb2&lt;/p&gt;&lt;p&gt;Размер: 472.5 KB (483 813 Bytes)&lt;/p&gt;&lt;p&gt;Добавлен: 25.06.2018&lt;/p&gt;&lt;p&gt;LibId: 000000&lt;/p&gt;&lt;h3&gt;Общая информация&lt;/h3&gt;&lt;p&gt;Автор(ы): Кинг Стивен&lt;/p&gt;&lt;p&gt;Название: The Body&lt;/p&gt;&lt;p&gt;Жанр: thriller,prose_contemporary&lt;/p&gt;&lt;p&gt;Язык книги: en&lt;/p&gt;</content>
+    <link href="/book/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/zip" rel="http://opds-spec.org/acquisition" type="application/fb2+zip"/>
+    <link href="/book/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" rel="http://opds-spec.org/acquisition" type="application/fb2"/>
+    <link href="/book/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+    <link href="/book/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+  </entry>
+</feed>

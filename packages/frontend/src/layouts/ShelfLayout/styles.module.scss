@@ -1,0 +1,24 @@
+@import 'src/styles/variables';
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 2;
+  width: 100%;
+  max-width: $content_width;
+  margin-top: $page_top_offset;
+
+  @include tablet {
+    margin-top: 0;
+    padding: 0 $gap * 0.5;
+  }
+}
+
+.menu {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.card {
+  min-width: 0;
+}

@@ -8,7 +8,7 @@ import { InputText } from '~/components/input/InputText';
 import { imagePresets } from '~/constants/urls';
 import { IFile } from '~/types';
 import { getURL, getURLFromString } from '~/utils/dom';
-import { documentDisplayName } from '~/utils/uploader';
+import { documentDisplayName, formatFileSize } from '~/utils/uploader';
 
 import styles from './styles.module.scss';
 
@@ -25,11 +25,6 @@ type Props = {
     changes: { document_title?: string; document_author?: string },
   ) => void;
 };
-
-const formatSize = (bytes: number) =>
-  bytes >= 1024 * 1024
-    ? `${(bytes / 1024 / 1024).toFixed(1)} МБ`
-    : `${Math.max(1, Math.round(bytes / 1024))} КБ`;
 
 /** A document attached to a comment: its cover, title and author, as a download. */
 const DocumentCard: FC<Props> = ({
@@ -133,7 +128,7 @@ const DocumentCard: FC<Props> = ({
 
         {!!file && (
           <div className={styles.details}>
-            {[format, formatSize(file.size)].filter(Boolean).join(' · ')}
+            {[format, formatFileSize(file.size)].filter(Boolean).join(' · ')}
           </div>
         )}
       </div>

@@ -13,6 +13,7 @@ import { Role } from '~/constants/auth';
 import { Dialog } from '~/constants/modal/dialog';
 import { URLS } from '~/constants/urls';
 import { useAuth } from '~/hooks/auth/useAuth';
+import { useSuperPowers } from '~/hooks/auth/useSuperPowers';
 import { useScrollTop } from '~/hooks/dom/useScrollTop';
 import { useFlow } from '~/hooks/flow/useFlow';
 import { useModal } from '~/hooks/modal/useModal';
@@ -29,6 +30,7 @@ const Header: FC<HeaderProps> = observer(() => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { showModal } = useModal();
   const { isUser, user, fetched } = useAuth();
+  const { isTester } = useSuperPowers();
   const { hasFlowUpdates, hasLabUpdates } = useFlow();
   const { borisCommentedAt, pendingRegistrations } = useUpdates();
   const { indicatorEnabled } = useNotifications();
@@ -97,6 +99,12 @@ const Header: FC<HeaderProps> = observer(() => {
             >
               ЛАБ
             </Anchor>
+
+            {isTester && (
+              <Anchor className={styles.item} href={URLS.SHELF}>
+                ШЕЛФ
+              </Anchor>
+            )}
 
             <Anchor
               className={classNames(styles.item, styles.boris, {

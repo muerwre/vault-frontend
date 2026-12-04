@@ -1,0 +1,30 @@
+@import 'src/styles/variables';
+
+.wrap {
+  @include sidebar_content(400px);
+  width: 100vw;
+  max-width: 400px;
+}
+
+.content {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-width: 400px;
+}
+
+.center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+  padding: 40px $gap;
+  color: $gray_90;
+  font: $font_18_semibold;
+  text-transform: uppercase;
+}

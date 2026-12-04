@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:os="http://a9.com/-/spec/opensearch/1.1/" xmlns:opds="http://opds-spec.org/2010/catalog"> <id>tag:search:books:Колобок:</id>
+ <title>Результат поиска</title>
+ <updated>2026-09-23T08:11:55+02:00</updated>
+ <icon>/favicon.ico</icon>
+ <link href="/opds-opensearch.xml" rel="search" type="application/opensearchdescription+xml" />
+ <link href="/opds/search?searchTerm={searchTerms}" rel="search" type="application/atom+xml" />
+ <link href="/opds" rel="start" type="application/atom+xml;profile=opds-catalog" />
+ <link href="/opds/search?searchTerm=%D0%9A%D0%BE%D0%BB%D0%BE%D0%B1%D0%BE%D0%BA" rel="up" type="application/atom+xml;profile=opds-catalog" />
+ <link href="/opds/search?searchType=books&amp;searchTerm=%D0%9A%D0%BE%D0%BB%D0%BE%D0%B1%D0%BE%D0%BA&amp;pageNumber=1" rel="next" type="application/atom+xml;profile=opds-catalog" />
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>«Маленький Змей Горыныч, или Как „Трактор“ Кащея победил», «Колобок, или Ковбой леса»</title>
+ <author> <name>Смолюк Андрей Леонидович</name>
+ <uri>/a/256779</uri>
+</author>
+ <link href="/opds/author/256779" rel="related" type="application/atom+xml" title="Все книги автора Смолюк Андрей Леонидович" />
+ <category term="Современная сказка" label="Современная сказка" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2021</dc:issued>
+ <content type="text/html">&lt;p class=&quot;book&quot;&gt;Старые сказки с новым взглядом. Книга будет интересна и познавательна для читателя.&lt;/p&gt;
+&lt;br/&gt;Год издания: 2021&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 1764 Kb&lt;br/&gt;Скачиваний: 498&lt;br/&gt;</content>
+ <link href="/i/36/662236/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/36/662236/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/36/662236/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/36/662236/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/662236/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/662236/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/662236/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/662236/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/662236/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/662236/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/662236" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:2c1f23c27dcc598684497383bb68a9b3</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Бабулечка-Ягулечка и Колобок</title>
+ <author> <name>Гори Наталья Юрьевна</name>
+ <uri>/a/257550</uri>
+</author>
+ <link href="/opds/author/257550" rel="related" type="application/atom+xml" title="Все книги автора Гори Наталья Юрьевна" />
+ <category term="Детская проза: прочее" label="Детская проза: прочее" />
+ <category term="Литературные и народные сказки: прочее" label="Литературные и народные сказки: прочее" />
+ <category term="Фэнтези" label="Фэнтези" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2023</dc:issued>
+ <content type="text/html">&lt;p class=&quot;book&quot;&gt;Герои всеми любимых сказок Баба-Яга, костяная нога и Колобок, румяный бок встретились совершенно случайно. Ну, как встретились? Когда старая Яга пошла к реке за водою, увидала она лису-плутовку. Прогнала баба рыжую красавицу, та и выронила Колобка. Так началась их дружба. Если бы, конечно, не болезнь избушки на курьих ножках, то Яга другим разом слопала бы Колобка, больно хорошо испекла его Баба. Дружба зародилась, аль нет: решать вам – мудрым читателям. И почитателям любимых русских героев. До встречи на страницах нашей книги.&lt;/p&gt;
+&lt;br/&gt;Год издания: 2023&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 291 Kb&lt;br/&gt;Скачиваний: 572&lt;br/&gt;</content>
+ <link href="/i/15/722715/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/15/722715/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/15/722715/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/15/722715/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/722715/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/722715/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/722715/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/722715/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/722715/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/722715/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/722715" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:ea3a6f832aba29537781884973585085</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Бабушкин колобок</title>
+ <author> <name>Верейская Елена Николаевна</name>
+ <uri>/a/31030</uri>
+</author>
+ <link href="/opds/author/31030" rel="related" type="application/atom+xml" title="Все книги автора Верейская Елена Николаевна" />
+ <category term="Детская проза: о животных и природе" label="Детская проза: о животных и природе" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>1963</dc:issued>
+ <content type="text/html">
+    &lt;p class=book&gt;Рассказ об озорном бельчонке.&lt;/p&gt;
+   &lt;br/&gt;Год издания: 1963&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 818 Kb&lt;br/&gt;Скачиваний: 2322&lt;br/&gt;</content>
+ <link href="/i/49/284249/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/49/284249/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/49/284249/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/49/284249/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/284249/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/284249/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/284249/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/284249/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/284249/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/284249/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/284249" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:27c1eec01fb8b63a68a8902e60f07b66</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Блинный бок или Как колобок домой вернулся</title>
+ <author> <name>Рыбкина Ольга</name>
+ <uri>/a/257027</uri>
+</author>
+ <link href="/opds/author/257027" rel="related" type="application/atom+xml" title="Все книги автора Рыбкина Ольга" />
+ <category term="Детская проза: прочее" label="Детская проза: прочее" />
+ <category term="Литературные и народные сказки: прочее" label="Литературные и народные сказки: прочее" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2022</dc:issued>
+ <content type="text/html">
+    &lt;p class=&quot;book&quot;&gt;Не съела лиса колобка, а нечаянно на него СЕЛА! Вот и получился блин. Озорной и затейливый. Нашел себе друзей — всевозможных булочек, и вместе с ними вернулся к деду с бабой. Сказка о колобке с весёлым концом.&lt;/p&gt;
+   &lt;br/&gt;Год издания: 2022&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 731 Kb&lt;br/&gt;Скачиваний: 472&lt;br/&gt;</content>
+ <link href="/i/71/701171/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/71/701171/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/71/701171/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/71/701171/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/701171/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/701171/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/701171/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/701171/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/701171/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/701171/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/701171" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:e8a7916141bd550762bf2518e38553e0</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Его Величество Колобок Второй</title>
+ <author> <name>Кружнов Андрей Эдуардович</name>
+ <uri>/a/264034</uri>
+</author>
+ <link href="/opds/author/264034" rel="related" type="application/atom+xml" title="Все книги автора Кружнов Андрей Эдуардович" />
+ <category term="Драматургия" label="Драматургия" />
+ <category term="Литературные и народные сказки: прочее" label="Литературные и народные сказки: прочее" />
+ <category term="Фэнтези" label="Фэнтези" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2019</dc:issued>
+ <content type="text/html">&lt;p class=&quot;book&quot;&gt;Сказка про Лень-матушку и Глупость-бабушку. Заставил Колобок ленивых Старика со Старухой в поле работать, а сам Его Величеством стал. Только Лиса всех на бунт подняла, чтобы слопать Колобка! Вот Колобку и пришлось проглотить солнышко, чтобы своё всемогущество доказать. Но тут появляется Тьма Чащобная-Жуть Болотная и забирает в плен Колобка… Перед всеми встаёт вопрос: дальше в темноте и покое жить или идти Колобка спасать?..&lt;/p&gt;
+&lt;br/&gt;Год издания: 2019&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 2360 Kb&lt;br/&gt;Скачиваний: 612&lt;br/&gt;</content>
+ <link href="/i/95/685695/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/95/685695/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/95/685695/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/95/685695/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/685695/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/685695/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/685695/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/685695/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/685695/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/685695/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/685695" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:e5f9f0c1012e5c4331fa172d39fd78c1</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>И снова Колобок. Фантазия для театра [СИ]</title>
+ <author> <name>Лисин Николай Николаевич</name>
+ <uri>/a/257522</uri>
+</author>
+ <link href="/opds/author/257522" rel="related" type="application/atom+xml" title="Все книги автора Лисин Николай Николаевич" />
+ <category term="Драматургия" label="Драматургия" />
+ <category term="Самиздат, сетевая литература" label="Самиздат, сетевая литература" />
+ <category term="Современная русская и зарубежная проза" label="Современная русская и зарубежная проза" />
+ <category term="Юмор" label="Юмор" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2023</dc:issued>
+ <content type="text/html">
+    &lt;p class=&quot;book&quot;&gt;Данное произведение представляет собой фантазию по мотивам известной сказки и не имеет никакой иной цели, кроме развлекательной. Всё, здесь изложенное, носит исключительно юмористический характер, не является пропагандой чего бы то ни было и никого ни к чему не призывает ни прямо, ни в иносказательной форме. Возрастное ограничение — 16+&lt;/p&gt;
+   &lt;br/&gt;Год издания: 2023&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 338 Kb&lt;br/&gt;Скачиваний: 590&lt;br/&gt;</content>
+ <link href="/i/27/704727/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/27/704727/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/27/704727/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/27/704727/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/704727/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/704727/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/704727/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/704727/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/704727/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/704727/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/704727" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:53032e5bfc033ddc1e49061a810f9df1</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Суркис Феликс Яковлевич</name>
+ <uri>/a/139877</uri>
+</author>
+ <link href="/opds/author/139877" rel="related" type="application/atom+xml" title="Все книги автора Суркис Феликс Яковлевич" />
+ <category term="Научная фантастика" label="Научная фантастика" />
+ <category term="Советская фантастика" label="Советская фантастика" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <content type="text/html">Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 22 Kb&lt;br/&gt;Скачиваний: 3089&lt;br/&gt;</content>
+ <link href="/b/14361/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/14361/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/14361/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/14361/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/14361/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/14361/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/14361" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:175c96e81ed853a9518d421245a87825</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Каганов Леонид</name>
+ <uri>/a/5329</uri>
+</author>
+ <link href="/opds/author/5329" rel="related" type="application/atom+xml" title="Все книги автора Каганов Леонид" />
+ <category term="Юмористическая проза" label="Юмористическая проза" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <content type="text/html">Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 2904 B&lt;br/&gt;Скачиваний: 4281&lt;br/&gt;</content>
+ <link href="/b/24813/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/24813/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/24813/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/24813/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/24813/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/24813/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/24813" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:185bf90b55e8dd5b226a6e0a9e32e4e7</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Лукас Некто</name>
+ <uri>/a/7525</uri>
+</author>
+ <link href="/opds/author/7525" rel="related" type="application/atom+xml" title="Все книги автора Лукас Некто" />
+ <category term="Современная русская и зарубежная проза" label="Современная русская и зарубежная проза" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <content type="text/html">Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 5433 B&lt;br/&gt;Скачиваний: 1151&lt;br/&gt;</content>
+ <link href="/b/34305/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/34305/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/34305/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/34305/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/34305/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/34305/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/34305" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:2788bbb3111b6eb64c82e325282958b8</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Раугул Владимир</name>
+ <uri>/a/10202</uri>
+</author>
+ <link href="/opds/author/10202" rel="related" type="application/atom+xml" title="Все книги автора Раугул Владимир" />
+ <category term="Юмор" label="Юмор" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <content type="text/html">Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 5391 B&lt;br/&gt;Скачиваний: 1433&lt;br/&gt;</content>
+ <link href="/b/45431/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/45431/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/45431/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/45431/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/45431/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/45431/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/45431" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:9ecef661e667d066116edc066e3c36af</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Швец Юрий</name>
+ <uri>/a/11466</uri>
+</author>
+ <link href="/opds/author/11466" rel="related" type="application/atom+xml" title="Все книги автора Швец Юрий" />
+ <category term="Юмор" label="Юмор" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <content type="text/html">Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 2908 B&lt;br/&gt;Скачиваний: 1905&lt;br/&gt;</content>
+ <link href="/b/51582/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/51582/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/51582/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/51582/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/51582/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/51582/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/51582" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:814f21e1b872d8fa8d98e3d38152e623</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Пришвин Михаил Михайлович</name>
+ <uri>/a/19724</uri>
+</author>
+ <link href="/opds/author/19724" rel="related" type="application/atom+xml" title="Все книги автора Пришвин Михаил Михайлович" />
+ <category term="Детская проза: о животных и природе" label="Детская проза: о животных и природе" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>1983</dc:issued>
+ <content type="text/html">
+&lt;p class=book&gt;В сборник «Зеленый шум» известного русского советского писателя M.M. Пришвина (1873–1954) вошли его наиболее значительные произведения, рассказывающие о встречах с интересными людьми, о красоте русской природы и животном мире нашей страны.&lt;/p&gt;
+&lt;br/&gt;Год издания: 1983&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 117 Kb&lt;br/&gt;Скачиваний: 3171&lt;br/&gt;</content>
+ <link href="/i/52/97252/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/52/97252/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/52/97252/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/52/97252/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/97252/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/97252/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/97252/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/97252/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/97252/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/97252/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/97252" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:0d405bf72046c01ea202acc00dcc7e88</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Пищенко Виталий Иванович</name>
+ <uri>/a/45508</uri>
+</author>
+ <link href="/opds/author/45508" rel="related" type="application/atom+xml" title="Все книги автора Пищенко Виталий Иванович" />
+ <category term="Научная фантастика" label="Научная фантастика" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2002</dc:issued>
+ <link href="/opds/sequencebooks/8444" rel="related" type="application/atom+xml" title="Все книги серии &quot;Сборник «Разлом времени»&quot;" />
+ <content type="text/html">Год издания: 2002&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 48 Kb&lt;br/&gt;Скачиваний: 2372&lt;br/&gt;Серия: Сборник «Разлом времени»&lt;br/&gt;</content>
+ <link href="/i/72/156772/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/72/156772/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/72/156772/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/72/156772/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/156772/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/156772/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/156772/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/156772/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/156772/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/156772/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/156772" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:7afbe13fc4b8afced1fe90853e1b48d9</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Лисицкий Ник</name>
+ <uri>/a/158651</uri>
+</author>
+ <link href="/opds/author/158651" rel="related" type="application/atom+xml" title="Все книги автора Лисицкий Ник" />
+ <category term="Современные любовные романы" label="Современные любовные романы" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <link href="/opds/sequencebooks/41673" rel="related" type="application/atom+xml" title="Все книги серии &quot;Сказки для взрослых детей&quot;" />
+ <content type="text/html">&lt;p class=&quot;book&quot;&gt;Главный герой современной интерпретации «Колобка», из серии «Сказки для взрослых детей» Ника Лисицкого, катится по жизни, от одной возлюбленной к другой. Он ищет сказочную мечту своего детства, ищет счастье, и в этих поисках не задумываясь уходит от всех. Однако проблема каждого «колобка» в том, что рано или поздно на его пути встретится «лиса». И его жизнь уже никогда не будет прежней. «Сказки для взрослых детей» – сборник историй, главными героями которых выступают знакомые нам с детства сказочные персонажи… А может, и не совсем сказочные. Потому что теперь они живут в реальной жизни. И у каждого из них реальные проблемы. Для широкого круга… взрослых читателей.&lt;/p&gt;
+&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 828 Kb&lt;br/&gt;Скачиваний: 1081&lt;br/&gt;Серия: Сказки для взрослых детей&lt;br/&gt;</content>
+ <link href="/i/77/428877/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/77/428877/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/77/428877/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/77/428877/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/428877/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/428877/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/428877/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/428877/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/428877/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/428877/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/428877" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:726fc50838328567d0d987dd200f7413</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Петряков Александр Михайлович</name>
+ <uri>/a/89628</uri>
+</author>
+ <link href="/opds/author/89628" rel="related" type="application/atom+xml" title="Все книги автора Петряков Александр Михайлович" />
+ <category term="Криминальный детектив" label="Криминальный детектив" />
+ <category term="Приключения" label="Приключения" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2016</dc:issued>
+ <content type="text/html">
+    &lt;p class=&quot;book&quot;&gt;В отличие от других произведений данного жанра книга Александра Петрякова «Колобок» не содержит сцен жестокого насилия, убийств и прочего негатива. Герой книги — молодой спортсмен, промышляющий грабежом и воровством денег и драгоценностей у женщин. При этом он пользуется у них успехом и добивается с некоторыми интимной близости. Благодаря смекалке, смелости и ловкости он постоянно ускользает от полицейских, поэтому они дали ему прозвище Колобок. Он вступает в связь с женой богатого владельца строительной компании и оказывается замешанным в ситуацию с крупным мошенничеством. В книге даны характерные портреты следователей уголовной полиции и их осведомителей, а также различных персонажей, ставших жертвами Колобка. В соответствии с жанром в книге описаны следственные мероприятия, погони, допросы и так далее, а также частная жизнь персонажей в различных ее проявлениях…&lt;/p&gt;
+   &lt;br/&gt;Год издания: 2016&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 1136 Kb&lt;br/&gt;Скачиваний: 1568&lt;br/&gt;</content>
+ <link href="/i/35/471835/img30cf.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/35/471835/img30cf.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/35/471835/img30cf.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/35/471835/img30cf.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/471835/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/471835/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/471835/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/471835/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/471835/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/471835/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/471835" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:ec8e48ff6575fee6cd0fa58d755bcef6</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Ахрамович Виталий Павлович</name>
+ <uri>/a/179017</uri>
+</author>
+ <link href="/opds/author/179017" rel="related" type="application/atom+xml" title="Все книги автора Ахрамович Виталий Павлович" />
+ <category term="Контркультура" label="Контркультура" />
+ <category term="Современная русская и зарубежная проза" label="Современная русская и зарубежная проза" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2017</dc:issued>
+ <content type="text/html">Год издания: 2017&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 105 Kb&lt;br/&gt;Скачиваний: 812&lt;br/&gt;</content>
+ <link href="/b/475560/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/475560/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/475560/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/475560/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/475560/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/475560/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/475560" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:81447a86b0e9ae96d0b2f674c383542a</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок [Русская сказка]</title>
+ <author> <name>Афанасьев Александр Николаевич</name>
+ <uri>/a/17465</uri>
+</author>
+ <link href="/opds/author/17465" rel="related" type="application/atom+xml" title="Все книги автора Афанасьев Александр Николаевич" />
+ <author> <name>Автор Неизвестен -- Народные сказки</name>
+ <uri>/a/89512</uri>
+</author>
+ <link href="/opds/author/89512" rel="related" type="application/atom+xml" title="Все книги автора Автор Неизвестен -- Народные сказки" />
+ <category term="Народные сказки" label="Народные сказки" />
+ <category term="Русские сказки" label="Русские сказки" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <content type="text/html">Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 4367 B&lt;br/&gt;Скачиваний: 1854&lt;br/&gt;</content>
+ <link href="/b/488962/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/488962/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/488962/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/488962/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/488962/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/488962/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/488962" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:31eb59e2e152a3e6b53f2a4715b6b8be</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Бэд Кристиан</name>
+ <uri>/a/75465</uri>
+</author>
+ <link href="/opds/author/75465" rel="related" type="application/atom+xml" title="Все книги автора Бэд Кристиан" />
+ <category term="Самиздат, сетевая литература" label="Самиздат, сетевая литература" />
+ <category term="Юмористическая проза" label="Юмористическая проза" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <content type="text/html">Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 51 Kb&lt;br/&gt;Скачиваний: 1262&lt;br/&gt;</content>
+ <link href="/i/71/522571/i_001.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/71/522571/i_001.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/71/522571/i_001.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/71/522571/i_001.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/522571/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/522571/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/522571/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/522571/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/522571/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/522571/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/522571" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:de729e72a0d17e3618e1e4ef932b9e4d</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок [Русская народная сказка] [Книжка-раскраска] [худ. К. Овчинников]</title>
+ <author> <name>Автор Неизвестен -- Народные сказки</name>
+ <uri>/a/89512</uri>
+</author>
+ <link href="/opds/author/89512" rel="related" type="application/atom+xml" title="Все книги автора Автор Неизвестен -- Народные сказки" />
+ <author> <name>Овчинников Кирилл Владимирович</name>
+ <uri>/a/281881</uri>
+</author>
+ <link href="/opds/author/281881" rel="related" type="application/atom+xml" title="Все книги автора Овчинников Кирилл Владимирович" />
+ <category term="Детский досуг" label="Детский досуг" />
+ <category term="Народные сказки" label="Народные сказки" />
+ <category term="Русские сказки" label="Русские сказки" />
+ <dc:language>ru</dc:language>
+ <dc:format>pdf</dc:format>
+ <dc:issued>1981</dc:issued>
+ <content type="text/html">Русская народная сказка.
+Альбом для раскрашивания.&lt;br/&gt;Год издания: 1981&lt;br/&gt;Формат: pdf&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 11652 Kb&lt;br/&gt;Скачиваний: 804&lt;br/&gt;</content>
+ <link href="/b/581211/download" rel="http://opds-spec.org/acquisition/open-access" type="application/pdf" />
+ <link href="/b/581211" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:2f1f3a6b8269d5edfa03d1a3d2de8267</id>
+</entry>
+ <entry> <updated>2026-09-23T08:11:56+02:00</updated>
+ <title>Колобок</title>
+ <author> <name>Гришаев Евгений Алексеевич</name>
+ <uri>/a/197505</uri>
+</author>
+ <link href="/opds/author/197505" rel="related" type="application/atom+xml" title="Все книги автора Гришаев Евгений Алексеевич" />
+ <category term="Литературные и народные сказки: прочее" label="Литературные и народные сказки: прочее" />
+ <category term="ЛитРПГ" label="ЛитРПГ" />
+ <category term="Самиздат, сетевая литература" label="Самиздат, сетевая литература" />
+ <category term="Фанфик" label="Фанфик" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2019</dc:issued>
+ <content type="text/html">
+    &lt;p class=&quot;book&quot;&gt;Короткий рассказ о том как дед играл в игру на компьютере и что из этого вышло.&lt;/p&gt;
+   &lt;br/&gt;Год издания: 2019&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 48 Kb&lt;br/&gt;Скачиваний: 1702&lt;br/&gt;</content>
+ <link href="/i/95/590795/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/95/590795/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/95/590795/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/95/590795/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/590795/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/590795/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/590795/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/590795/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/590795/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/590795/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/590795" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:356f1e184cd6bb916d9a96a424d7b2cd</id>
+</entry>
+</feed>

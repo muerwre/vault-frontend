@@ -23,6 +23,9 @@ export const API = {
     MEDIA_ITEM_RELEASE: (id: number) => `/admin/media/items/${id}/release`,
     MEDIA_ITEM_SKIP: (id: number) => `/admin/media/items/${id}/skip`,
     MEDIA_ITEM_UNSKIP: (id: number) => `/admin/media/items/${id}/unskip`,
+    BOOK_FETCHERS: '/admin/book-fetchers',
+    BOOK_FETCHER: (type: string) => `/admin/book-fetchers/${type}`,
+    BOOK_FETCHER_TEST: (type: string) => `/admin/book-fetchers/${type}/test`,
   },
   USER: {
     LOGIN: '/auth',
@@ -88,6 +91,14 @@ export const API = {
     NODES: '/nodes/lab',
     STATS: '/nodes/lab/stats',
     UPDATES: '/nodes/lab/updates',
+  },
+  SHELF: {
+    GENRES: '/shelf/genres',
+    BOOKS: '/shelf/books',
+    BOOK: (id: number) => `/shelf/books/${id}`,
+    SEARCH: '/shelf/search',
+    REQUESTS: '/shelf/requests',
+    REQUEST: (id: number) => `/shelf/requests/${id}`,
   },
   NOTIFICATIONS: {
     LIST: '/notifications/',

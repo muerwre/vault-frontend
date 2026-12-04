@@ -14,10 +14,12 @@ const fb2 = ({
   title = 'Пикник на обочине',
   cover = true,
   encoding = 'utf-8',
+  details = '',
 }: {
   title?: string;
   cover?: boolean;
   encoding?: string;
+  details?: string;
 } = {}): string => `<?xml version="1.0" encoding="${encoding}"?>
 <FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0" xmlns:l="http://www.w3.org/1999/xlink">
   <description>
@@ -25,6 +27,7 @@ const fb2 = ({
       <author><first-name>Аркадий</first-name><last-name>Стругацкий</last-name></author>
       <author><first-name>Борис</first-name><last-name>Стругацкий</last-name></author>
       <book-title>${title}</book-title>
+      ${details}
       ${cover ? '<coverpage><image l:href="#cover.jpg"/></coverpage>' : ''}
     </title-info>
   </description>
@@ -87,11 +90,41 @@ describe('parseDocument', () => {
     it('reads title, authors and the cover binary', () => {
       const parsed = parseDocument(Buffer.from(fb2()), 'fb2');
 
-      expect(parsed).toEqual({
+      expect(parsed).toMatchObject({
         format: 'fb2',
         title: 'Пикник на обочине',
         author: 'Аркадий Стругацкий, Борис Стругацкий',
         cover: COVER,
+      });
+    });
+
+    it('reads annotation, year, language and named genres', () => {
+      const parsed = parseDocument(
+        Buffer.from(
+          fb2({
+            details: `<genre>sf_social</genre><genre>made_up_code</genre><genre>sf_social</genre>
+      <annotation><p>Зона, <emphasis>сталкеры</emphasis>.</p><p>Второй <strong>абзац</strong>.</p></annotation>
+      <date value="1972-01-01">1972</date>
+      <lang>RU</lang>`,
+          }),
+        ),
+        'fb2',
+      );
+
+      expect(parsed).toMatchObject({
+        genres: ['Социальная фантастика', 'made up code'],
+        year: '1972',
+        language: 'ru',
+      });
+      expect(parsed.description).toBe('Зона, сталкеры.\n\nВторой абзац.');
+    });
+
+    it('leaves absent details empty', () => {
+      expect(parseDocument(Buffer.from(fb2()), 'fb2')).toMatchObject({
+        description: '',
+        year: '',
+        language: '',
+        genres: [],
       });
     });
 
@@ -204,7 +237,7 @@ describe('parseDocument', () => {
 
   describe('epub', () => {
     it('reads title, author and the cover-image item', () => {
-      expect(parseDocument(epub(), 'epub')).toEqual({
+      expect(parseDocument(epub(), 'epub')).toMatchObject({
         format: 'epub',
         title: '1984',
         author: 'George Orwell',
@@ -247,11 +280,33 @@ describe('parseDocument', () => {
     });
 
     it('accepts an empty manifest, as a book without a cover', () => {
-      expect(parseDocument(epub(''), 'epub')).toEqual({
+      expect(parseDocument(epub(''), 'epub')).toMatchObject({
         format: 'epub',
         title: '1984',
         author: 'George Orwell',
         cover: undefined,
+      });
+    });
+
+    it('reads description, year, language and subjects', () => {
+      const parsed = parseDocument(
+        epub(
+          undefined,
+          `<dc:description>&lt;p&gt;A &lt;b&gt;dystopian&lt;/b&gt; novel.&lt;/p&gt;&lt;p&gt;Big Brother.&lt;/p&gt;</dc:description>
+    <dc:date opf:event="publication">1949-06-08</dc:date>
+    <dc:language>en-GB</dc:language>
+    <dc:subject>Fiction</dc:subject>
+    <dc:subject>Dystopias</dc:subject>
+    <dc:subject>fiction</dc:subject>`,
+        ),
+        'epub',
+      );
+
+      expect(parsed).toMatchObject({
+        description: 'A dystopian novel.\n\nBig Brother.',
+        year: '1949',
+        language: 'en',
+        genres: ['Fiction', 'Dystopias'],
       });
     });
 

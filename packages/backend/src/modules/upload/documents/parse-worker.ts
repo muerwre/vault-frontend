@@ -12,7 +12,16 @@ export interface ParseRequest {
 }
 
 export type ParseReply =
-  | { kind: 'parsed'; title: string; author: string; cover?: Uint8Array }
+  | {
+      kind: 'parsed';
+      title: string;
+      author: string;
+      description?: string;
+      year?: string;
+      language?: string;
+      genres?: string[];
+      cover?: Uint8Array;
+    }
   | { kind: 'invalid' | 'failed'; message: string };
 
 const { contents, format } = workerData as ParseRequest;
@@ -26,6 +35,10 @@ try {
     kind: 'parsed',
     title: parsed.title,
     author: parsed.author,
+    description: parsed.description,
+    year: parsed.year,
+    language: parsed.language,
+    genres: parsed.genres,
     cover: parsed.cover,
   };
 } catch (error) {

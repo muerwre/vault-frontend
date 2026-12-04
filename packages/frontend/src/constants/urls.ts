@@ -3,6 +3,7 @@ import { FlowDisplayVariant, INode } from '~/types';
 export const URLS = {
   BASE: '/',
   LAB: '/lab',
+  SHELF: '/shelf',
   ROOM: '/room',
   BORIS: '/boris',
   AUTH: {
@@ -34,6 +35,7 @@ export const URLS = {
     BASE: '/admin',
     USERS: '/admin/users',
     TRANSCODING: '/admin/transcoding',
+    BOOK_FETCHERS: '/admin/book-fetchers',
   },
 };
 

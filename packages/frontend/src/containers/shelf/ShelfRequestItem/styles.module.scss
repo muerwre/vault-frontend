@@ -1,0 +1,55 @@
+@import 'src/styles/variables';
+
+.item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $gap;
+  padding: $gap;
+  border-radius: $radius;
+  background: $content_bg_light;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font: $font_14_semibold;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  font: $font_14_regular;
+  opacity: 0.7;
+}
+
+.details {
+  font: $font_10_regular;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: $gap * 0.5;
+  font: $font_12_regular;
+  opacity: 0.8;
+}
+
+.failed {
+  color: $color_danger;
+  opacity: 1;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $gap * 0.5;
+}

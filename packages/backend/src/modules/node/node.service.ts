@@ -158,7 +158,12 @@ export class NodeService {
 
     const node = await query.getOne();
 
-    if (!node || (uid === GUEST_USER_ID && isHiddenFromGuests(node))) {
+    // Shelf books are served by the shelf alone.
+    if (
+      !node ||
+      node.type === NODE_TYPES.DOCUMENT ||
+      (uid === GUEST_USER_ID && isHiddenFromGuests(node))
+    ) {
       return null;
     }
 

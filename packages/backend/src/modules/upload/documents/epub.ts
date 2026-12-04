@@ -2,6 +2,7 @@ import { posix } from 'path';
 
 import { DOCUMENT_FORMATS } from '@vault/common/constants';
 
+import { htmlToText, languageOf, uniqueGenres, yearOf } from './details';
 import { InvalidDocumentError } from './errors';
 import type { ParsedDocument } from './types';
 import {
@@ -24,7 +25,17 @@ const MAX_META_BYTES = 4 * 1024 * 1024;
 /** Ceiling on a cover image inflated for decoding. */
 const MAX_COVER_BYTES = 32 * 1024 * 1024;
 
-const ARRAY_TAGS = new Set(['rootfile', 'item', 'meta', 'creator', 'title']);
+const ARRAY_TAGS = new Set([
+  'rootfile',
+  'item',
+  'meta',
+  'creator',
+  'title',
+  'subject',
+  'date',
+  'language',
+  'description',
+]);
 
 const readXml = (contents: Buffer, name: string): XmlNode =>
   parseXml(decodeXml(readZipEntry(contents, name, MAX_META_BYTES)), (tag) =>
@@ -168,6 +179,14 @@ export const parseEpub = (contents: Buffer): ParsedDocument => {
     format: DOCUMENT_FORMATS.EPUB,
     title: asArray(metadata.title).map(textOf).find(Boolean) ?? '',
     author: asArray(metadata.creator).map(textOf).filter(Boolean).join(', '),
+    description: htmlToText(
+      asArray(metadata.description).map(textOf).find(Boolean) ?? '',
+    ),
+    year: yearOf(...asArray(metadata.date).map(textOf)),
+    language: languageOf(
+      asArray(metadata.language).map(textOf).find(Boolean) ?? '',
+    ),
+    genres: uniqueGenres(asArray(metadata.subject).map(textOf)),
     cover: coverHref
       ? readCover(contents, entries, resolveHref(packagePath, coverHref))
       : undefined,

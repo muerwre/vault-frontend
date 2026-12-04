@@ -1,0 +1,185 @@
+@import 'src/styles/variables';
+
+// The fields scroll; the save button stays under them.
+.form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 2;
+  padding: $gap;
+}
+
+.side {
+  position: relative;
+  // bleeds over the view's padding to the sidebar's edges
+  margin: -$gap (-$gap) 0;
+  width: calc(100% + #{$gap * 2});
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+// The cover fades out at the bottom, under the buttons, onto whatever the
+// panel behind it is.
+.cover {
+  position: absolute;
+  inset: 0;
+  background: $content_bg_lighter;
+  mask-image: linear-gradient(black 55%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  & > svg {
+    opacity: 0.5;
+  }
+}
+
+.cover_actions {
+  position: absolute;
+  z-index: 2;
+  top: $gap * 0.5;
+  right: $gap * 0.5;
+  display: flex;
+  gap: $gap * 0.5;
+}
+
+.cover_action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: $content_bg_backdrop;
+  color: white;
+  cursor: pointer;
+  overflow: hidden;
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+.actions {
+  position: absolute;
+  z-index: 2;
+  left: $gap;
+  right: $gap;
+  bottom: $gap;
+  display: flex;
+  gap: $gap;
+}
+
+.actions {
+  align-items: flex-end;
+}
+
+.actions > button {
+  flex: none;
+}
+
+.download {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap;
+  font: $font_12_regular;
+}
+
+.action {
+  align-self: stretch;
+  min-width: 0;
+  display: block;
+  text-decoration: none;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+.title {
+  font: $font_24_semibold;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  font: $font_16_regular;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $gap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font: $font_12_regular;
+}
+
+.size {
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+.description {
+  font: $font_14_regular;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.owner {
+  font: $font_14_regular;
+  opacity: 0.6;
+}
+
+.footer {
+  @include row_shadow;
+
+  flex: none;
+  display: flex;
+  padding: $gap;
+}
+
+.genres {
+  min-width: 0;
+}
+
+.description_input {
+  max-height: 240px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}

@@ -1,0 +1,35 @@
+@import 'src/styles/variables';
+
+.wrap {
+  position: fixed;
+  bottom: $gap;
+  left: 50%;
+  transform: translate($content_width * 0.5 + $gap, 0);
+  z-index: 14;
+
+  @media (max-width: $content_width + ($bar_height + $gap) * 2) {
+    left: 100%;
+    transform: translate(-($bar_item_size + $gap), 0);
+  }
+}
+
+.button {
+  position: relative;
+  width: $bar_item_size;
+  height: $bar_item_size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: $info_gradient;
+  color: white;
+  cursor: pointer;
+  overflow: hidden;
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
