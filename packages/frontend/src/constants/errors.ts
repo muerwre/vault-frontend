@@ -7,6 +7,7 @@ export const ERRORS = {
   TEXT_REQUIRED: 'Text_Required',
   UNKNOWN_NODE_TYPE: 'Unknown_Node_Type',
   UNKNOWN_FILE_TYPE: 'Unknown_File_Type',
+  INVALID_DOCUMENT: 'Invalid_Document',
   URL_INVALID: 'Url_Invalid',
   FILES_AUDIO_REQUIRED: 'Files_Audio_Required',
   NOT_ENOUGH_RIGHTS: 'Not_Enough_Rights',
@@ -70,6 +71,8 @@ export const ERROR_LITERAL = {
   [ERRORS.REQUIRED]: 'Обязательное поле',
   [ERRORS.COMMENT_NOT_FOUND]: 'Комментарий не найден',
   [ERRORS.UNKNOWN_FILE_TYPE]: 'Запрещенный тип файла',
+  [ERRORS.INVALID_DOCUMENT]:
+    'Не получилось прочитать документ. Поддерживаются txt, fb2, fb2.zip и epub',
   [ERRORS.FILE_IS_TOO_BIG]: 'Файл слишком большой',
   [ERRORS.USER_EXIST_WITH_EMAIL]:
     'Мы не можем продолжить, потому что есть другой пользователь с этим имэйлом.',

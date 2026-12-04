@@ -1,6 +1,10 @@
 import { Context } from 'react';
 
-import type { ImageBlockMode, NodePlacement } from '@vault/common/constants';
+import type {
+  DocumentFormat,
+  ImageBlockMode,
+  NodePlacement,
+} from '@vault/common/constants';
 import type { INodeSettings } from '@vault/common/types';
 
 import { ERRORS } from '~/constants/errors';
@@ -23,7 +27,13 @@ export type ContextValue<T> = T extends Context<infer U> ? U : never;
 
 export type UUID = string;
 
-export type IUploadType = 'image' | 'text' | 'audio' | 'video' | 'other';
+export type IUploadType =
+  | 'image'
+  | 'text'
+  | 'audio'
+  | 'video'
+  | 'document'
+  | 'other';
 
 export interface IFile {
   id: number;
@@ -49,6 +59,12 @@ export interface IFile {
     width?: number;
     height?: number;
     dominant_color?: string;
+
+    document_format?: DocumentFormat;
+    document_title?: string;
+    document_author?: string;
+    /** On a document, the url of its cover; dimensions above are the cover's. */
+    cover?: string;
   };
 
   createdAt?: string;

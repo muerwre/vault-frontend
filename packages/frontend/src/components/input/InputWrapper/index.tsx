@@ -9,6 +9,7 @@ interface InputWrapperProps {
   error?: string;
   focused: boolean;
   notEmpty: boolean;
+  compact?: boolean;
 }
 
 const InputWrapper: FC<InputWrapperProps> = ({
@@ -17,12 +18,14 @@ const InputWrapper: FC<InputWrapperProps> = ({
   title,
   focused,
   error,
+  compact,
 }) => (
   <div
     className={classNames(styles.content, {
       [styles.has_error]: !!error,
       [styles.focused]: focused,
       [styles.not_empty]: notEmpty,
+      [styles.compact]: compact,
     })}
   >
     {!!title && <div className={styles.title}>{title}</div>}

@@ -23,11 +23,12 @@ import {
 } from '../auth/auth.guards';
 
 import {
-  isMimeAllowedForType,
+  isUploadAllowedForType,
   isUploadTargetAllowed,
   isUploadTypeAllowed,
 } from './upload.paths';
 import { UploadService } from './upload.service';
+import { toUtf8mb3 } from './utf8mb3';
 
 /** The multipart field is named `file`. */
 const FIELD = 'file';
@@ -40,6 +41,8 @@ const FIELD = 'file';
  */
 export const multerOptions = (): MulterOptions => ({
   limits: { fileSize: getUploadsConfig().maxSizeMb * 1024 * 1024 },
+  // Browsers send file names as UTF-8; read as latin1, Cyrillic ones turn to mojibake.
+  defParamCharset: 'utf8',
 });
 
 @Controller('upload')
@@ -83,7 +86,7 @@ export class UploadController {
       );
     }
 
-    if (!isMimeAllowedForType(type, file.mimetype)) {
+    if (!isUploadAllowedForType(type, file.mimetype, file.originalname)) {
       throw new VaultException(
         ERROR_CODES.UnknownFileType,
         HttpStatus.BAD_REQUEST,
@@ -92,7 +95,7 @@ export class UploadController {
 
     return this.uploads.store(
       file.buffer,
-      file.originalname,
+      toUtf8mb3(file.originalname),
       file.mimetype,
       type,
       target,

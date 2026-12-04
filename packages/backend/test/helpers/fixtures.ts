@@ -1,6 +1,7 @@
+import type { FileType } from '@vault/common/constants';
 import type { DataSource } from 'typeorm';
 
-export type FileType = 'image' | 'audio' | 'video' | 'text';
+export type { FileType };
 
 /**
  * Inserts a file row of the given type and returns its id. Specs create their

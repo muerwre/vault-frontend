@@ -432,6 +432,159 @@ describe('comment writes (integration)', () => {
       });
     });
 
+    it("persists a document's edited title and author, trimmed and capped", async () => {
+      const nodeId = await makeNode();
+      const document = await makeFile('document', {
+        metadata: {
+          document_format: 'epub',
+          document_title: 'Old',
+          document_author: 'Someone',
+          cover: 'REMOTE_CURRENT://x.cover.jpg',
+        },
+      });
+
+      const { body } = await post(nodeId, authorId, {
+        text: 'document',
+        files: [
+          {
+            id: document,
+            metadata: {
+              document_title: `  ${'т'.repeat(300)}  `,
+              document_author: '',
+              cover: 'https://evil.example/x.jpg',
+              document_format: 'txt',
+            },
+          },
+        ],
+      }).expect(200);
+      track(body.comment.id);
+
+      expect((await fileRow(document)).metadata).toEqual({
+        document_format: 'epub',
+        document_title: 'т'.repeat(255),
+        document_author: '',
+        cover: 'REMOTE_CURRENT://x.cover.jpg',
+      });
+    });
+
+    it('lets a document title and author be cleared', async () => {
+      const nodeId = await makeNode();
+      const document = await makeFile('document', {
+        metadata: {
+          document_format: 'txt',
+          document_title: 'Old',
+          document_author: 'Someone',
+        },
+      });
+
+      const { body } = await post(nodeId, authorId, {
+        text: 'document',
+        files: [
+          {
+            id: document,
+            metadata: { document_title: '   ', document_author: '' },
+          },
+        ],
+      }).expect(200);
+      track(body.comment.id);
+
+      expect((await fileRow(document)).metadata).toEqual({
+        document_format: 'txt',
+        document_title: '',
+        document_author: '',
+      });
+    });
+
+    it("drops someone else's file, leaving it untouched", async () => {
+      const nodeId = await makeNode();
+      const foreign = await makeFileRow(db, otherId, 'document', {
+        metadata: { document_format: 'txt', document_title: 'Theirs' },
+      });
+      fileIds.push(foreign);
+
+      const { body } = await post(nodeId, authorId, {
+        text: 'hijack',
+        files: [{ id: foreign, metadata: { document_title: 'Mine now' } }],
+      }).expect(200);
+      track(body.comment.id);
+
+      expect(body.comment.files).toEqual([]);
+      expect((await fileRow(foreign)).metadata).toEqual({
+        document_format: 'txt',
+        document_title: 'Theirs',
+      });
+      expect((await fileRow(foreign)).target).toBeNull();
+    });
+
+    it("lets an admin attach and rename any file on someone's comment", async () => {
+      const nodeId = await makeNode();
+      const { body: created } = await post(nodeId, authorId, {
+        text: 'mine',
+      }).expect(200);
+      const commentId = track(created.comment.id);
+      const foreign = await makeFileRow(db, otherId, 'document', {
+        metadata: { document_format: 'txt', document_title: 'Old' },
+      });
+      fileIds.push(foreign);
+
+      const { body } = await post(nodeId, adminId, {
+        id: commentId,
+        text: 'mine',
+        files: [{ id: foreign, metadata: { document_title: 'Renamed' } }],
+      }).expect(200);
+
+      expect(body.comment.files.map((file: { id: number }) => file.id)).toEqual(
+        [foreign],
+      );
+      expect((await fileRow(foreign)).metadata).toMatchObject({
+        document_title: 'Renamed',
+      });
+    });
+
+    it('keeps files a comment already holds when its author edits it', async () => {
+      const nodeId = await makeNode();
+      const { body: created } = await post(nodeId, authorId, {
+        text: 'mine',
+      }).expect(200);
+      const commentId = track(created.comment.id);
+      const foreign = await makeFileRow(db, otherId, 'document', {
+        metadata: { document_format: 'txt', document_title: 'Admin added' },
+      });
+      fileIds.push(foreign);
+
+      await post(nodeId, adminId, {
+        id: commentId,
+        text: 'mine',
+        files: [{ id: foreign }],
+      }).expect(200);
+
+      const { body } = await post(nodeId, authorId, {
+        id: commentId,
+        text: 'edited',
+        files: [{ id: foreign, metadata: { document_title: 'Retitled' } }],
+      }).expect(200);
+
+      expect(body.comment.files.map((file: { id: number }) => file.id)).toEqual(
+        [foreign],
+      );
+      expect((await fileRow(foreign)).metadata).toMatchObject({
+        document_title: 'Retitled',
+      });
+    });
+
+    it('drops characters the metadata column cannot store', async () => {
+      const nodeId = await makeNode();
+      const audio = await makeFile('audio', { metadata: { title: 'old' } });
+
+      const { body } = await post(nodeId, authorId, {
+        text: 'emoji',
+        files: [{ id: audio, metadata: { title: '🎵 tune' } }],
+      }).expect(200);
+      track(body.comment.id);
+
+      expect((await fileRow(audio)).metadata).toEqual({ title: ' tune' });
+    });
+
     it('caps text by bytes, so a long Cyrillic comment is refused', async () => {
       const nodeId = await makeNode();
       // 4100 letters, 8200 bytes: under the limit in characters, over it in bytes.
@@ -626,10 +779,7 @@ describe('comment writes (integration)', () => {
 
     it('attaches files in the requested order and drops unknown ids', async () => {
       const nodeId = await makeNode();
-      const files = await db.query(
-        "SELECT id FROM file WHERE type = 'image' AND deleted_at IS NULL LIMIT 2",
-      );
-      const ids = files.map((f: { id: number }) => Number(f.id));
+      const ids = [await makeFile('image'), await makeFile('image')];
 
       const { body } = await post(nodeId, authorId, {
         text: 'with files',
@@ -645,13 +795,11 @@ describe('comment writes (integration)', () => {
 
     it('accepts a file-only comment with no text', async () => {
       const nodeId = await makeNode();
-      const [file] = await db.query(
-        "SELECT id FROM file WHERE type = 'image' AND deleted_at IS NULL LIMIT 1",
-      );
+      const file = await makeFile('image');
 
       const { body } = await post(nodeId, authorId, {
         text: '',
-        files: [{ id: Number(file.id) }],
+        files: [{ id: file }],
       }).expect(200);
 
       track(body.comment.id);

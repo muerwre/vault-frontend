@@ -1,10 +1,11 @@
-import { FC, useCallback } from 'react';
+import { ChangeEvent, FC, useCallback } from 'react';
 
-import { EighthNotesIcon, ImagePlusIcon } from 'lucide-react';
+import { BookIcon, EighthNotesIcon, ImagePlusIcon } from 'lucide-react';
 
 import { Button } from '~/components/input/Button';
 import { ButtonGroup } from '~/components/input/ButtonGroup';
-import { COMMENT_FILE_TYPES } from '~/constants/uploads';
+import { DOCUMENT_ACCEPT, COMMENT_UPLOAD_TYPES } from '~/constants/uploads';
+import { getFileType } from '~/utils/uploader';
 
 interface Props {
   onUpload: (files: File[]) => void;
@@ -12,13 +13,18 @@ interface Props {
 
 const CommentFormAttachButtons: FC<Props> = ({ onUpload }) => {
   const onInputChange = useCallback(
-    (event) => {
+    (event: ChangeEvent<HTMLInputElement>) => {
       event.preventDefault();
 
-      const files = Array.from(event.target?.files as File[]).filter(
-        (file: File) => COMMENT_FILE_TYPES.includes(file.type),
-      );
-      if (!files || !files.length) return;
+      const files = Array.from(event.target?.files ?? []).filter((file) => {
+        const type = getFileType(file);
+        return !!type && COMMENT_UPLOAD_TYPES.includes(type);
+      });
+
+      // lets the same file be picked again after it was removed
+      event.target.value = '';
+
+      if (!files.length) return;
 
       onUpload(files);
     },
@@ -45,6 +51,21 @@ const CommentFormAttachButtons: FC<Props> = ({ onUpload }) => {
         type="button"
       >
         <input type="file" onInput={onInputChange} multiple accept="audio/*" />
+      </Button>
+
+      <Button
+        iconRight={<BookIcon size={16} />}
+        size="small"
+        color="gray"
+        iconOnly
+        type="button"
+      >
+        <input
+          type="file"
+          onInput={onInputChange}
+          multiple
+          accept={DOCUMENT_ACCEPT}
+        />
       </Button>
     </ButtonGroup>
   );

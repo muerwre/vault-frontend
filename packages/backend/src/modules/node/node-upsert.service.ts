@@ -18,7 +18,7 @@ import { Node } from '../../entities/node.entity';
 import type { User } from '../../entities/user.entity';
 import { MediaRefsService } from '../media/media-refs.service';
 import { refsFromBlocks } from '../media/media.rules';
-import { applyAudioTitles } from '../upload/audio-titles';
+import { applyFileEdits } from '../upload/file-edits';
 
 import {
   deriveDescription,
@@ -248,7 +248,13 @@ export class NodeUpsertService {
     const saved = await this.nodes.save(node);
 
     await this.setNodeFiles(saved.id, node.filesOrder);
-    await applyAudioTitles(this.files, body?.files ?? [], resolvedFiles);
+    await applyFileEdits(
+      this.files,
+      body?.files ?? [],
+      resolvedFiles,
+      user,
+      previousFileIds,
+    );
 
     // Attached files belong to this node; files dropped from it are released.
     await this.setFilesTarget(node.filesOrder, UPLOAD_TARGETS.NODES);

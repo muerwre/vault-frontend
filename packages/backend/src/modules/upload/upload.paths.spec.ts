@@ -2,6 +2,7 @@ import {
   cachePathFor,
   generateUploadName,
   isMimeAllowedForType,
+  isUploadAllowedForType,
   isUploadTargetAllowed,
   isUploadTypeAllowed,
   isYoutubeId,
@@ -86,12 +87,19 @@ describe('upload paths', () => {
         'uploads/2026/5/audio',
       );
     });
+
+    it('keeps a two-part document extension whole', () => {
+      expect(generateUploadName('Document.FB2.ZIP', 'document', AT).name).toBe(
+        `Document-${STAMP}.FB2.ZIP`,
+      );
+    });
   });
 
   describe('type, target and mime rules', () => {
-    it('allows only image and audio uploads', () => {
+    it('allows only image, audio and document uploads', () => {
       expect(isUploadTypeAllowed('image')).toBe(true);
       expect(isUploadTypeAllowed('audio')).toBe(true);
+      expect(isUploadTypeAllowed('document')).toBe(true);
       expect(isUploadTypeAllowed('video')).toBe(false);
       expect(isUploadTypeAllowed('text')).toBe(false);
     });
@@ -113,6 +121,25 @@ describe('upload paths', () => {
 
     it('rejects an unknown mime outright', () => {
       expect(isMimeAllowedForType('image', 'application/zip')).toBe(false);
+    });
+
+    it('accepts documents by name, whatever mime the client sent', () => {
+      for (const name of ['a.txt', 'a.FB2', 'a.fb2.zip', 'a.epub']) {
+        expect(isUploadAllowedForType('document', '', name)).toBe(true);
+      }
+      expect(
+        isUploadAllowedForType('document', 'application/epub+zip', 'a.zip'),
+      ).toBe(false);
+      expect(isUploadAllowedForType('document', 'text/plain', 'a.pdf')).toBe(
+        false,
+      );
+    });
+
+    it('still checks the mime of images and audio', () => {
+      expect(isUploadAllowedForType('image', 'image/png', 'a.epub')).toBe(true);
+      expect(isUploadAllowedForType('image', 'text/plain', 'a.png')).toBe(
+        false,
+      );
     });
   });
 

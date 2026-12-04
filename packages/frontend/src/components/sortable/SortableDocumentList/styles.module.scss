@@ -1,0 +1,6 @@
+@import 'src/styles/variables';
+
+// Same spacing as the documents of a posted comment; doubled to outrank the grid's own gap.
+.grid.grid {
+  gap: $gap * 0.5;
+}

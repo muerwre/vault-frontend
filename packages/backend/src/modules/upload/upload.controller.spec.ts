@@ -21,6 +21,10 @@ describe('upload limits', () => {
     expect(multerOptions().limits?.fileSize).toBe(7 * 1024 * 1024);
   });
 
+  it('reads file names as UTF-8', () => {
+    expect(multerOptions().defParamCharset).toBe('utf8');
+  });
+
   it('always sets a limit, whatever the configuration says', () => {
     delete process.env.UPLOADS_MAX_SIZE_MB;
 

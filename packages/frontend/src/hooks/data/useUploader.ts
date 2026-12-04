@@ -4,7 +4,12 @@ import { useLocalObservable } from 'mobx-react-lite';
 import uuid from 'uuid4';
 
 import { apiUploadFile } from '~/api/uploads';
-import { UploadSubject, UploadTarget } from '~/constants/uploads';
+import {
+  COMMENT_UPLOAD_TYPES,
+  DEFAULT_UPLOAD_TYPES,
+  UploadSubject,
+  UploadTarget,
+} from '~/constants/uploads';
 import { UploaderStore } from '~/store/uploader/UploaderStore';
 import { IFile } from '~/types';
 import { showErrorToast } from '~/utils/errors/showToast';
@@ -15,7 +20,15 @@ export const useUploader = (
   target: UploadTarget,
   initialFiles?: IFile[],
 ) => {
-  const store = useLocalObservable(() => new UploaderStore(initialFiles));
+  const store = useLocalObservable(
+    () =>
+      new UploaderStore(
+        initialFiles,
+        target === UploadTarget.Comments
+          ? COMMENT_UPLOAD_TYPES
+          : DEFAULT_UPLOAD_TYPES,
+      ),
+  );
 
   const uploadFile = useCallback(
     async (file: File) => {
@@ -62,12 +75,15 @@ export const useUploader = (
     files: store.files,
     filesImages: store.filesImages,
     filesAudios: store.filesAudios,
+    filesDocuments: store.filesDocuments,
     pending: store.pending,
     pendingImages: store.pendingImages,
     pendingAudios: store.pendingAudios,
+    pendingDocuments: store.pendingDocuments,
     isUploading,
     setFiles: store.setFiles,
     setImages: store.setImages,
     setAudios: store.setAudios,
+    setDocuments: store.setDocuments,
   };
 };

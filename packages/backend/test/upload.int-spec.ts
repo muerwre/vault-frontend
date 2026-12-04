@@ -1,5 +1,5 @@
 import { mkdtempSync } from 'fs';
-import { readFile, stat } from 'fs/promises';
+import { readdir, readFile, stat } from 'fs/promises';
 import { tmpdir } from 'os';
 import { join } from 'path';
 
@@ -10,9 +10,12 @@ process.env.UPLOADS_OUTPUT_WEBP = 'false';
 
 import type { INestApplication } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
+import { strToU8, zipSync } from 'fflate';
 import sharp from 'sharp';
 import request from 'supertest';
 import type { DataSource } from 'typeorm';
+
+import { generateUploadName } from '../src/modules/upload/upload.paths';
 
 import { authHeader, createTestApp, getDataSource } from './helpers/app';
 
@@ -373,6 +376,190 @@ describe('upload and static (integration)', () => {
           })
           .expect(401);
       });
+    });
+  });
+
+  describe('documents', () => {
+    const epub = async (cover?: Buffer, title = 'Document Spec') =>
+      Buffer.from(
+        zipSync({
+          mimetype: strToU8('application/epub+zip'),
+          'META-INF/container.xml': strToU8(
+            '<container><rootfiles><rootfile full-path="content.opf"/></rootfiles></container>',
+          ),
+          'content.opf': strToU8(
+            `<package><metadata><dc:title xmlns:dc="dc">${title}</dc:title><dc:creator xmlns:dc="dc">Ann Author</dc:creator></metadata><manifest>${
+              cover
+                ? '<item id="c" href="cover.png" media-type="image/png" properties="cover-image"/>'
+                : ''
+            }</manifest></package>`,
+          ),
+          ...(cover ? { 'cover.png': new Uint8Array(cover) } : {}),
+        }),
+      );
+
+    it('stores an epub with its title, author and a jpeg cover', async () => {
+      const { body } = await upload(
+        'comments',
+        'document',
+        await epub(await png(40, 60)),
+        'spec.epub',
+        'application/octet-stream',
+      ).expect(201);
+
+      fileIds.push(body.id);
+      expect(body.type).toBe('document');
+      expect(body.mime).toBe('application/epub+zip');
+      expect(body.metadata).toMatchObject({
+        document_format: 'epub',
+        document_title: 'Document Spec',
+        document_author: 'Ann Author',
+        width: 40,
+        height: 60,
+      });
+      // Re-encoded as JPEG, so the colour may drift by a step.
+      expect(body.metadata.dominant_color).toMatch(/^#1[23]345[5-7]$/);
+      expect(body.metadata.cover).toBe(
+        `REMOTE_CURRENT://document-covers/${body.id}.jpg`,
+      );
+
+      const coverPath = join(UPLOAD_ROOT, 'document-covers', `${body.id}.jpg`);
+      expect((await sharp(await readFile(coverPath)).metadata()).format).toBe(
+        'jpeg',
+      );
+
+      // Served, and scaled, like any upload.
+      await http()
+        .get(`/api/static/document-covers/${body.id}.jpg`)
+        .expect(200)
+        .expect('Content-Type', /image\/jpeg/);
+      await http()
+        .get(`/api/static/cache/300/document-covers/${body.id}.jpg`)
+        .expect(200);
+
+      // Nothing is left beside the document itself.
+      const directory = join(
+        UPLOAD_ROOT,
+        body.url.replace('REMOTE_CURRENT://', '').replace(/\/[^/]+$/, ''),
+      );
+      expect(
+        (await readdir(directory)).filter((entry) => entry.endsWith('.jpg')),
+      ).toEqual([]);
+    });
+
+    it('stores a document without a cover or a title of its own', async () => {
+      const { body } = await upload(
+        'comments',
+        'document',
+        Buffer.from('Just some text.\n'),
+        'notes.txt',
+        'text/plain',
+      ).expect(201);
+
+      fileIds.push(body.id);
+      expect(body.mime).toBe('text/plain');
+      expect(body.metadata).toEqual({
+        document_format: 'txt',
+        document_title: '',
+        document_author: '',
+      });
+    });
+
+    it('keeps a Cyrillic file name intact', async () => {
+      const { body } = await upload(
+        'comments',
+        'document',
+        Buffer.from('Текст.\n'),
+        'Ключевский В.О._О нравственности.txt',
+        'text/plain',
+      ).expect(201);
+
+      fileIds.push(body.id);
+      const [row] = await db.query('SELECT orig_name FROM file WHERE id = ?', [
+        body.id,
+      ]);
+      expect(row.orig_name).toBe('Ключевский В.О._О нравственности.txt');
+      expect(decodeURIComponent(body.url)).toMatch(
+        /\/Ключевский В\.О\._О нравственности-\d+\.txt$/,
+      );
+    });
+
+    it('refuses a file whose contents do not match its format', async () => {
+      const { body } = await upload(
+        'comments',
+        'document',
+        await png(),
+        'fake.epub',
+        'application/epub+zip',
+      ).expect(400);
+
+      expect(body.error).toBe('Invalid_Document');
+    });
+
+    it('refuses an unsupported extension', async () => {
+      const { body } = await upload(
+        'comments',
+        'document',
+        Buffer.from('%PDF-1.7'),
+        'document.pdf',
+        'application/pdf',
+      ).expect(400);
+
+      expect(body.error).toBe('Unknown_File_Type');
+    });
+
+    it('writes nothing for a refused document', async () => {
+      const name = `refused-${Date.now()}.epub`;
+
+      await upload(
+        'comments',
+        'document',
+        Buffer.from('PK\x03\x04 not a zip'),
+        name,
+        'application/epub+zip',
+      ).expect(400);
+
+      const [{ count }] = await db.query(
+        `SELECT COUNT(*) AS count FROM file WHERE userId = ? AND orig_name = ?`,
+        [userId, name],
+      );
+      const directory = join(
+        UPLOAD_ROOT,
+        generateUploadName(name, 'document').path,
+      );
+      const leftovers = (
+        await readdir(directory).catch((): string[] => [])
+      ).filter((entry) => entry.startsWith('refused-'));
+
+      expect(Number(count)).toBe(0);
+      expect(leftovers).toEqual([]);
+    });
+
+    it('drops characters the columns cannot store, instead of failing', async () => {
+      const { body } = await upload(
+        'comments',
+        'document',
+        await epub(undefined, '📚 Emoji 📚 Title'),
+        '📚 shelf.epub',
+        'application/epub+zip',
+      ).expect(201);
+
+      fileIds.push(body.id);
+      expect(body.metadata.document_title).toBe('Emoji  Title');
+      expect(decodeURIComponent(body.url)).toMatch(/\/ shelf-\d+\.epub$/);
+    });
+
+    it('caps a title read from the document', async () => {
+      const { body } = await upload(
+        'comments',
+        'document',
+        await epub(undefined, 'т'.repeat(1000)),
+        'long.epub',
+        'application/epub+zip',
+      ).expect(201);
+
+      fileIds.push(body.id);
+      expect(body.metadata.document_title).toBe('т'.repeat(255));
     });
   });
 

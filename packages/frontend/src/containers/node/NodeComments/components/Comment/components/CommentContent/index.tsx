@@ -13,6 +13,7 @@ import classnames from 'classnames';
 import { AudioPlayer } from '~/components/common/AudioPlayer';
 import { Group } from '~/components/common/Group';
 import { ImageGrid } from '~/components/common/ImageGrid';
+import { DocumentList } from '~/components/upload/DocumentList';
 import { UploadType } from '~/constants/uploads';
 import { useAskToLogIn } from '~/hooks/auth/useAskToLogIn';
 import { IComment, IFile } from '~/types';
@@ -146,6 +147,12 @@ const CommentContent: FC<Props> = memo(
                   <AudioPlayer file={file} onDisabledPlayPress={askToLogIn} />
                 </div>
               ))}
+
+            {groupped.document && groupped.document.length > 0 && (
+              <div className={classnames(styles.block, styles.block_document)}>
+                <DocumentList files={groupped.document} />
+              </div>
+            )}
           </div>
         </div>
 

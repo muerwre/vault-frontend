@@ -1,7 +1,7 @@
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { ERROR_LITERAL, ERRORS } from '~/constants/errors';
-import { UploadType } from '~/constants/uploads';
+import { DEFAULT_UPLOAD_TYPES, UploadType } from '~/constants/uploads';
 import { IFile, UUID } from '~/types';
 import { has, omit, values } from '~/utils/ramda';
 import { getFileType, uploadGetThumb } from '~/utils/uploader';
@@ -18,7 +18,11 @@ export interface UploadStatus {
 export class UploaderStore {
   pending: Record<UUID, UploadStatus> = {};
 
-  constructor(public files: IFile[] = []) {
+  constructor(
+    public files: IFile[] = [],
+    /** Types this uploader takes; any other file is refused before upload. */
+    private readonly allowedTypes: UploadType[] = DEFAULT_UPLOAD_TYPES,
+  ) {
     makeAutoObservable(this);
   }
 
@@ -29,15 +33,22 @@ export class UploaderStore {
     this.files = files;
   };
 
-  // refreshes only images, keeping audios as they was
-  setImages = (newImages: IFile[]) => {
-    this.files = [...newImages, ...this.filesAudios];
+  /** replaces files of one type, keeping the rest */
+  private setOfType = (type: UploadType, newFiles: IFile[]) => {
+    this.files = [
+      ...newFiles,
+      ...this.files.filter((file) => file && file.type !== type),
+    ];
   };
 
-  // refreshes only audios, keeping audios as they was
-  setAudios = (newAudios: IFile[]) => {
-    this.files = [...newAudios, ...this.filesImages];
-  };
+  setImages = (newImages: IFile[]) =>
+    this.setOfType(UploadType.Image, newImages);
+
+  setAudios = (newAudios: IFile[]) =>
+    this.setOfType(UploadType.Audio, newAudios);
+
+  setDocuments = (newDocuments: IFile[]) =>
+    this.setOfType(UploadType.Document, newDocuments);
 
   /** adds pending from file */
   addPending = async (id: string, file: File) => {
@@ -47,7 +58,7 @@ export class UploaderStore {
     const progress = 0;
     const type = getFileType(file);
 
-    if (!type) {
+    if (!type || !this.allowedTypes.includes(type)) {
       throw new Error(ERROR_LITERAL[ERRORS.UNKNOWN_FILE_TYPE]);
     }
 
@@ -93,6 +104,20 @@ export class UploaderStore {
   get pendingAudios() {
     return values(this.pending).filter(
       (item) => item.type === UploadType.Audio,
+    );
+  }
+
+  /** returns only document files */
+  get filesDocuments() {
+    return this.files.filter(
+      (file) => file && file.type === UploadType.Document,
+    );
+  }
+
+  /** returns only document pending */
+  get pendingDocuments() {
+    return values(this.pending).filter(
+      (item) => item.type === UploadType.Document,
     );
   }
 }

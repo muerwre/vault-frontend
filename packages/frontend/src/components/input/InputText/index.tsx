@@ -26,6 +26,8 @@ export type InputTextProps = Omit<
   error?: string;
   suffix?: ReactNode;
   prefix?: ReactNode;
+  /** `compact` is shorter and tighter, for inputs inside cards and rows. */
+  variant?: 'default' | 'compact';
 };
 
 const InputText: FC<InputTextProps> = ({
@@ -37,6 +39,7 @@ const InputText: FC<InputTextProps> = ({
   value = '',
   suffix,
   prefix,
+  variant = 'default',
   ...props
 }) => {
   const { focused, onFocus, onBlur } = useFocusEvent();
@@ -69,11 +72,13 @@ const InputText: FC<InputTextProps> = ({
       error={translatedError}
       focused={focused}
       notEmpty={!!value}
+      compact={variant === 'compact'}
     >
       <div
         className={classNames(styles.input, {
           [styles.has_error]: !!error,
           [styles.has_prefix]: prefix,
+          [styles.compact]: variant === 'compact',
         })}
       >
         {!!prefix && <div className={styles.prefix}>{prefix}</div>}

@@ -25,6 +25,7 @@ export const ERROR_CODES = {
   IncorrectType: 'Incorrect_Node_Type',
   UnexpectedBehavior: 'Unexpected_Behavior',
   UnknownFileType: 'Unknown_File_Type',
+  InvalidDocument: 'Invalid_Document',
   FilesIsTooBig: 'File_Is_Too_Big',
   OAuthCodeIsEmpty: 'OAuth_Code_Is_Empty',
   OAuthUnknownProvider: 'OAuth_Unknown_Provider',

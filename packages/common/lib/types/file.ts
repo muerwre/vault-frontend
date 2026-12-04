@@ -1,6 +1,9 @@
-import type { FileType, UploadTarget } from '../constants/file';
+import type { DocumentFormat, FileType, UploadTarget } from '../constants/file';
 
-/** `file.metadata` JSON blob. `duration` is a number here, unlike on embeds. */
+/**
+ * `file.metadata` JSON blob. `duration` is a number here, unlike on embeds.
+ * On a document, `width`, `height` and `dominant_color` describe its cover.
+ */
 export interface FileMetadata {
   width?: number;
   height?: number;
@@ -9,6 +12,11 @@ export interface FileMetadata {
   title?: string;
   duration?: number;
   dominant_color?: string;
+  document_format?: DocumentFormat;
+  document_title?: string;
+  document_author?: string;
+  /** `REMOTE_CURRENT://` url of the cover image extracted from a document. */
+  cover?: string;
 }
 
 /**

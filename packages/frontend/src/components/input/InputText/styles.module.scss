@@ -1,5 +1,7 @@
 @import 'src/styles/variables';
 
+$input_height_compact: 24px;
+
 .input {
   display: flex;
   align-items: center;
@@ -26,6 +28,12 @@
     padding: 0 $gap 0 $gap;
     font: $font_14_semibold;
     border-radius: $input_radius;
+  }
+
+  &.compact input {
+    height: $input_height_compact;
+    padding: 0 $gap * 0.5;
+    font: $font_14_regular;
   }
 }
 

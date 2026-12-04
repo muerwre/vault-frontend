@@ -10,15 +10,18 @@ const UploaderContext = createContext<Uploader>({
   files: [],
   filesAudios: [],
   filesImages: [],
+  filesDocuments: [],
   uploadFile: async () => EMPTY_FILE,
   uploadFiles: async () => {},
   pending: {},
   pendingAudios: [],
   pendingImages: [],
+  pendingDocuments: [],
   isUploading: false,
   setFiles: (files: IFile[]) => files,
   setImages: (files: IFile[]) => files,
   setAudios: (files: IFile[]) => files,
+  setDocuments: (files: IFile[]) => files,
 });
 
 export const UploaderContextProvider: FC<{

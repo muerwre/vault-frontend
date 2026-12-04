@@ -26,7 +26,7 @@ import {
 import { canCommentOn, isHiddenFromGuests } from '../node/node.permissions';
 import { NodeService } from '../node/node.service';
 import { NotificationDispatcher } from '../notifications/notification.dispatcher';
-import type { IncomingFile } from '../upload/audio-titles';
+import type { IncomingFile } from '../upload/file-edits';
 
 import {
   COMMENTS_DEFAULT_TAKE,
@@ -144,7 +144,13 @@ export class CommentController {
     const requested = (body?.files ?? [])
       .map((file) => Number(file?.id))
       .filter((fileId) => Number.isFinite(fileId) && fileId > 0);
-    const files = await this.comments.resolveFiles(requested);
+    // Read before saving: update() rewrites the comment's files_order in place.
+    const previousFiles = [...(existing?.filesOrder ?? [])];
+    const files = await this.comments.resolveFiles(
+      requested,
+      user,
+      previousFiles,
+    );
     const fileIds = files.map((file) => file.id);
 
     const invalid = this.comments.validate(text, fileIds);
@@ -157,15 +163,13 @@ export class CommentController {
       );
     }
 
-    // Read before saving: update() rewrites the comment's files_order in place.
-    const previousFiles = [...(existing?.filesOrder ?? [])];
     const saved = existing
       ? await this.comments.update(existing, text, fileIds)
       : await this.comments.create(nodeId, user.id, text, fileIds);
     const commentId = saved.id;
 
     await this.comments.claimFiles(fileIds, previousFiles);
-    await this.comments.applyAudioTitles(body?.files, files);
+    await this.comments.applyFileEdits(body?.files, files, user, previousFiles);
     await this.comments.syncNodeDescription(node);
 
     if (!existing) {

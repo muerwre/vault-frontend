@@ -19,6 +19,10 @@
   &.has_error {
     box-shadow: inset $content_bg_danger 0 0 0 1px;
   }
+
+  &.compact {
+    min-height: 0;
+  }
 }
 
 .error,

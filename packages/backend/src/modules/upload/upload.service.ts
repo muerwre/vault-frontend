@@ -1,9 +1,12 @@
-import { mkdir, readFile, writeFile } from 'fs/promises';
+import { mkdir, readFile, unlink, writeFile } from 'fs/promises';
 import { dirname, join } from 'path';
 
-import { Injectable, Logger } from '@nestjs/common';
+import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
+  DOCUMENT_MIMES,
+  documentFormatOf,
+  ERROR_CODES,
   FILE_TYPES,
   type FileType,
   type UploadTarget,
@@ -15,16 +18,31 @@ import { Repository } from 'typeorm';
 import { getUploadsConfig } from '../../config/env';
 import { File } from '../../entities/file.entity';
 import type { User } from '../../entities/user.entity';
+import { VaultException } from '../../globals/exceptions';
 import { toWireShallowFile, type WireShallowFile } from '../../wire/serialize';
 
+import {
+  InvalidDocumentError,
+  parseDocumentIsolated,
+  type ParsedDocument,
+} from './documents';
 import { openRaster } from './raster';
 import {
+  documentCoverPath,
+  documentCoverUrl,
   generateUploadName,
   isMimeAllowedForType,
   needsScaling,
   remoteFileName,
   resolveUploadPath,
 } from './upload.paths';
+import { toStoredText } from './utf8mb3';
+
+/** Longest stored document title or author, in characters. */
+const DOCUMENT_TEXT_MAX_LENGTH = 255;
+
+/** Longest side of a stored document cover. */
+const DOCUMENT_COVER_MAX_SIZE = 1200;
 
 @Injectable()
 export class UploadService {
@@ -44,6 +62,9 @@ export class UploadService {
    * `target` is validated but **not stored**: a fresh upload has no target until
    * a node or comment claims it. That is what lets orphaned uploads be
    * identified later.
+   *
+   * A document is verified before anything is written, and is recorded with the
+   * mime of its format rather than the one the client sent.
    */
   async store(
     contents: Buffer,
@@ -53,34 +74,48 @@ export class UploadService {
     _target: UploadTarget,
     user: User,
   ): Promise<WireShallowFile> {
+    const document =
+      fileType === FILE_TYPES.DOCUMENT
+        ? await this.readDocument(contents, originalName)
+        : null;
     const { path: root } = getUploadsConfig();
     const generated = generateUploadName(originalName, fileType);
     const directory = join(root, generated.path);
+    const stored = join(directory, generated.name);
 
     await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, generated.name), contents);
+    await writeFile(stored, contents);
 
-    const metadata = await this.extractMetadata(
-      contents,
-      mime,
-      fileType,
-      originalName,
-    );
+    let saved: File;
 
-    const saved = await this.files.save(
-      this.files.create({
-        name: generated.name,
-        origName: originalName,
-        path: generated.path,
-        fullPath: generated.fullPath,
-        url: generated.url,
-        size: contents.length,
-        type: fileType,
-        mime,
-        metadata,
-        userId: user.id,
-      }),
-    );
+    try {
+      const metadata = document
+        ? this.documentMetadata(document)
+        : await this.extractMetadata(contents, mime, fileType, originalName);
+
+      saved = await this.files.save(
+        this.files.create({
+          name: generated.name,
+          origName: originalName,
+          path: generated.path,
+          fullPath: generated.fullPath,
+          url: generated.url,
+          size: contents.length,
+          type: fileType,
+          mime: document ? DOCUMENT_MIMES[document.format] : mime,
+          metadata,
+          userId: user.id,
+        }),
+      );
+    } catch (error) {
+      // A file with no row is unreachable; leave nothing behind.
+      await unlink(stored).catch((): void => undefined);
+      throw error;
+    }
+
+    if (document?.cover) {
+      await this.storeDocumentCover(saved, document.cover);
+    }
 
     await this.maybeWriteWebp(
       contents,
@@ -146,6 +181,89 @@ export class UploadService {
       target,
       user,
     );
+  }
+
+  /** Parses a document, refusing the upload when it is not a readable one. */
+  private async readDocument(
+    contents: Buffer,
+    originalName: string,
+  ): Promise<ParsedDocument> {
+    const format = documentFormatOf(originalName);
+
+    try {
+      if (!format) {
+        throw new InvalidDocumentError('unknown document extension');
+      }
+
+      return await parseDocumentIsolated(contents, format);
+    } catch (error) {
+      this.logger.warn(
+        `rejected document ${originalName}: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+
+      throw new VaultException(
+        ERROR_CODES.InvalidDocument,
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+  }
+
+  /** Title, authors and format. Either text is empty when the document names none. */
+  private documentMetadata(document: ParsedDocument): FileMetadata {
+    return {
+      document_format: document.format,
+      document_title: toStoredText(document.title, DOCUMENT_TEXT_MAX_LENGTH),
+      document_author: toStoredText(document.author, DOCUMENT_TEXT_MAX_LENGTH),
+    };
+  }
+
+  /**
+   * Re-encodes a document's embedded cover as a JPEG at
+   * {@link documentCoverPath}, so it is served and scaled like any uploaded
+   * image, and records it in the file's metadata. Named by the file's id, so it
+   * is written only once the row exists. Best-effort: a cover that cannot be
+   * decoded or written is left out.
+   */
+  private async storeDocumentCover(file: File, raw: Buffer): Promise<void> {
+    try {
+      const cover = await (
+        await openRaster(raw, { failOn: 'none', autoOrient: true })
+      )
+        .resize(DOCUMENT_COVER_MAX_SIZE, DOCUMENT_COVER_MAX_SIZE, {
+          fit: 'inside',
+          withoutEnlargement: true,
+        })
+        .flatten({ background: '#ffffff' })
+        .jpeg({ quality: 85 })
+        .toBuffer({ resolveWithObject: true });
+
+      const absolute = join(
+        getUploadsConfig().path,
+        documentCoverPath(file.id),
+      );
+
+      await mkdir(dirname(absolute), { recursive: true });
+      await writeFile(absolute, cover.data);
+
+      const metadata: FileMetadata = {
+        ...(file.metadata ?? {}),
+        cover: documentCoverUrl(file.id),
+        width: cover.info.width,
+        height: cover.info.height,
+        dominant_color: await this.dominantColor(cover.data),
+      };
+
+      await this.files.update(file.id, { metadata });
+      file.metadata = metadata;
+    } catch (error) {
+      this.logger.warn(
+        `could not store the cover of file ${file.id}: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+    }
   }
 
   /**

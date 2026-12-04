@@ -3,3 +3,7 @@
 .attaches {
   @include outer_shadow();
 }
+
+.documents {
+  padding: $gap * 0.5;
+}

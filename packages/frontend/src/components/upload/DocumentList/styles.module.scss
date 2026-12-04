@@ -1,0 +1,9 @@
+@import 'src/styles/variables';
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $gap * 0.5;
+  width: 100%;
+  box-sizing: border-box;
+}

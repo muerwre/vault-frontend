@@ -1,3 +1,5 @@
+import { documentFormatOf } from '@vault/common/constants';
+
 import { FILE_MIMES, UploadType } from '~/constants/uploads';
 import { isMimeOfImage } from '~/utils/validators';
 
@@ -12,12 +14,13 @@ export const uploadGetThumb = async (file) => {
   });
 };
 
-/** returns UploadType by file */
+/** UploadType of a file, by its mime, or by its name for documents. */
 export const getFileType = (file: File): UploadType | undefined =>
   ((file.type &&
     Object.keys(FILE_MIMES).find((mime) =>
       FILE_MIMES[mime].includes(file.type),
-    )) as UploadType) || undefined;
+    )) as UploadType) ||
+  (documentFormatOf(file.name) ? UploadType.Document : undefined);
 
 /** getImageFromPaste returns any images from paste event */
 export const getImageFromPaste = (
@@ -53,4 +56,15 @@ export const getImageFromPaste = (
 
     // resolve(undefined);
   });
+};
+
+/**
+ * A document's file name as people should see it: without the extension, and
+ * without the `-<unix seconds>` stamp the server adds to every stored name.
+ */
+export const documentDisplayName = (name: string): string => {
+  const format = documentFormatOf(name);
+  const base = format ? name.slice(0, -(format.length + 1)) : name;
+
+  return base.replace(/-\d{9,}$/, '');
 };

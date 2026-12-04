@@ -2,6 +2,7 @@ import { basename, extname, join, normalize, resolve, sep } from 'path';
 
 import {
   AUDIO_MIMES,
+  documentFormatOf,
   FILE_TYPES,
   IMAGE_MIMES,
   type FileType,
@@ -29,6 +30,17 @@ export interface GeneratedName {
 /** Prefix on stored URLs, expanded by clients against the static host. */
 const URL_PREFIX = 'REMOTE_CURRENT://';
 
+/** Extensions of more than one part, kept whole when a stamp is inserted. */
+const COMPOUND_EXTENSIONS = ['.fb2.zip'];
+
+const extensionOf = (name: string): string => {
+  const compound = COMPOUND_EXTENSIONS.find((ext) =>
+    name.toLowerCase().endsWith(ext),
+  );
+
+  return compound ? name.slice(-compound.length) : extname(name);
+};
+
 /**
  * `uploads/<year>/<month>/<type>/<base>-<unixSeconds><ext>`.
  *
@@ -49,7 +61,7 @@ export const generateUploadName = (
 
   // Strip any directory component a client may have sent.
   const safe = basename(normalize(originalName || 'file'));
-  const ext = extname(safe);
+  const ext = extensionOf(safe);
   const base = ext ? safe.slice(0, -ext.length) : safe;
   const stamp = Math.floor(now.getTime() / 1000);
 
@@ -68,12 +80,44 @@ const MIMES_BY_TYPE: Record<string, readonly string[]> = {
   [FILE_TYPES.AUDIO]: AUDIO_MIMES,
 };
 
-/** Only `image` and `audio` can be uploaded, and the mime must match. */
+const UPLOADABLE_TYPES: readonly string[] = [
+  FILE_TYPES.IMAGE,
+  FILE_TYPES.AUDIO,
+  FILE_TYPES.DOCUMENT,
+];
+
 export const isUploadTypeAllowed = (type: string): type is FileType =>
-  type === FILE_TYPES.IMAGE || type === FILE_TYPES.AUDIO;
+  UPLOADABLE_TYPES.includes(type);
 
 export const isMimeAllowedForType = (type: string, mime: string): boolean =>
   (MIMES_BY_TYPE[type] ?? []).includes(mime);
+
+/**
+ * Images and audio are accepted by their mime. Documents are accepted by their
+ * name, since browsers rarely know their mime; their contents are verified
+ * separately.
+ */
+export const isUploadAllowedForType = (
+  type: string,
+  mime: string,
+  name: string,
+): boolean =>
+  type === FILE_TYPES.DOCUMENT
+    ? documentFormatOf(name) !== null
+    : isMimeAllowedForType(type, mime);
+
+/**
+ * Covers extracted from documents live at `document-covers/<fileId>.jpg` under
+ * the uploads root, outside the dated upload tree, one per document file.
+ */
+export const DOCUMENT_COVERS_DIR = 'document-covers';
+
+export const documentCoverPath = (fileId: number): string =>
+  `${DOCUMENT_COVERS_DIR}/${fileId}.jpg`;
+
+/** The stored url of a document's cover, as kept in its metadata. */
+export const documentCoverUrl = (fileId: number): string =>
+  `${URL_PREFIX}${documentCoverPath(fileId)}`;
 
 /** Extension to assume when a remote file's URL carries none. */
 const EXTENSION_BY_MIME: Record<string, string> = {

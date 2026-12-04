@@ -26,11 +26,12 @@ import {
 } from '../../wire/serialize';
 import { MediaRefsService } from '../media/media-refs.service';
 import { refsFromText } from '../media/media.rules';
+import { canUseFile, type FileActor } from '../upload/file-access';
 import {
-  applyAudioTitles,
+  applyFileEdits,
   type IncomingFile,
   setFilesTarget,
-} from '../upload/audio-titles';
+} from '../upload/file-edits';
 
 /**
  * A comment as listed under a node.
@@ -182,6 +183,7 @@ export class CommentService {
   private static readonly ATTACHABLE_TYPES = [
     FILE_TYPES.IMAGE,
     FILE_TYPES.AUDIO,
+    FILE_TYPES.DOCUMENT,
   ];
 
   findById(id: number, includeDeleted = false): Promise<Comment | null> {
@@ -220,10 +222,15 @@ export class CommentService {
   }
 
   /**
-   * The files a comment may carry, in the order supplied: images and audio
-   * that exist and are not deleted. Anything else is dropped, not refused.
+   * The files a comment may carry, in the order supplied: images, audio and
+   * documents that exist, are not deleted, and that `actor` may use given the
+   * ids the comment already `held`. Anything else is dropped, not refused.
    */
-  async resolveFiles(ids: number[]): Promise<File[]> {
+  async resolveFiles(
+    ids: number[],
+    actor: FileActor,
+    held: readonly number[],
+  ): Promise<File[]> {
     if (ids.length === 0) {
       return [];
     }
@@ -237,7 +244,11 @@ export class CommentService {
       .andWhere('file.deleted_at IS NULL')
       .getMany();
 
-    const byId = new Map(rows.map((file) => [file.id, file]));
+    const byId = new Map(
+      rows
+        .filter((file) => canUseFile(file, actor, held))
+        .map((file) => [file.id, file]),
+    );
 
     return [...new Set(ids)]
       .map((id) => byId.get(id))
@@ -253,9 +264,14 @@ export class CommentService {
     return setFilesTarget(this.files, fileIds, 'comment', previous);
   }
 
-  /** Persists edited track titles on the comment's audio files. */
-  applyAudioTitles(incoming: IncomingFile[] | undefined, attached: File[]) {
-    return applyAudioTitles(this.files, incoming, attached);
+  /** Persists edited track titles and document details on the comment's files. */
+  applyFileEdits(
+    incoming: IncomingFile[] | undefined,
+    attached: File[],
+    actor: FileActor,
+    held: readonly number[],
+  ) {
+    return applyFileEdits(this.files, incoming, attached, actor, held);
   }
 
   async create(

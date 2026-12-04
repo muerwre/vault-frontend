@@ -1,12 +1,13 @@
 /**
- * File types. The column enum is wider than the `image`/`audio` pair the uploader
- * produces, so all four must be accepted.
+ * File types. The column enum is wider than what the uploader produces, so every
+ * member must be accepted.
  */
 export const FILE_TYPES = {
   IMAGE: 'image',
   TEXT: 'text',
   AUDIO: 'audio',
   VIDEO: 'video',
+  DOCUMENT: 'document',
 } as const;
 
 export type FileType = (typeof FILE_TYPES)[keyof typeof FILE_TYPES];
@@ -17,6 +18,7 @@ export const FILE_TYPE_ENUM_ORDER: readonly FileType[] = [
   FILE_TYPES.TEXT,
   FILE_TYPES.AUDIO,
   FILE_TYPES.VIDEO,
+  FILE_TYPES.DOCUMENT,
 ];
 
 export const IMAGE_MIMES = [
@@ -30,6 +32,43 @@ export const IMAGE_MIMES = [
 ] as const;
 
 export const AUDIO_MIMES = ['audio/mp3', 'audio/mpeg', 'audio/mpeg3'] as const;
+
+/**
+ * Document formats, keyed by the extension a file must end with. A document is
+ * recognised by its name and then verified by its contents; the mime a client
+ * sends is ignored, since browsers rarely know these types.
+ */
+export const DOCUMENT_FORMATS = {
+  TXT: 'txt',
+  FB2: 'fb2',
+  FB2_ZIP: 'fb2.zip',
+  EPUB: 'epub',
+} as const;
+
+export type DocumentFormat = (typeof DOCUMENT_FORMATS)[keyof typeof DOCUMENT_FORMATS];
+
+/** The mime a stored document is recorded with. */
+export const DOCUMENT_MIMES: Record<DocumentFormat, string> = {
+  [DOCUMENT_FORMATS.TXT]: 'text/plain',
+  [DOCUMENT_FORMATS.FB2]: 'application/x-fictionbook+xml',
+  [DOCUMENT_FORMATS.FB2_ZIP]: 'application/x-zip-compressed-fb2',
+  [DOCUMENT_FORMATS.EPUB]: 'application/epub+zip',
+};
+
+/**
+ * The document format a file name declares, or null. Longer extensions are tried
+ * first, so `.fb2.zip` is never mistaken for some other `.zip`.
+ */
+export const documentFormatOf = (name: string): DocumentFormat | null => {
+  const lower = name.toLowerCase();
+
+  return (
+    Object.values(DOCUMENT_FORMATS)
+      .slice()
+      .sort((a, b) => b.length - a.length)
+      .find((format) => lower.endsWith(`.${format}`)) ?? null
+  );
+};
 
 /** Where an upload is filed (`file.target`). */
 export const UPLOAD_TARGETS = {
