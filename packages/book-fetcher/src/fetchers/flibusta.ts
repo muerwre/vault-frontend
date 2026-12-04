@@ -1,4 +1,4 @@
-import { BOOK_FETCHER_TYPES } from '@vault/common/constants';
+import { BOOK_FETCHER_DESCRIPTORS } from '@vault/common/constants';
 
 import {
   absolute,
@@ -13,7 +13,6 @@ import {
 } from './markup';
 import {
   isShelfFormat,
-  SHELF_FORMATS,
   type BookFetcherPlugin,
   type FetcherConfig,
   type Release,
@@ -58,7 +57,11 @@ const ALTERNATE_TITLE = /\s*\[=([^\]]+)\]/g;
 /** Edition notes bracketed onto a title: "[сборник]", "[СИ]". */
 const TITLE_ANNOTATION = /\s*\[[^\]]*\]/g;
 
-const DEFAULT_FORMATS = 'fb2,epub';
+const DEFAULT_FORMATS = String(
+  BOOK_FETCHER_DESCRIPTORS.flibusta.settingsFields.find(
+    (field) => field.key === 'formats',
+  )?.default ?? 'fb2',
+);
 
 interface FlibustaFile {
   id: string;
@@ -78,29 +81,7 @@ interface FlibustaBook {
 }
 
 export const flibusta: BookFetcherPlugin = {
-  type: BOOK_FETCHER_TYPES.FLIBUSTA,
-  label: 'Флибуста',
-  defaultAddresses: ['https://flibusta.is', 'https://flibusta.site'],
-  addressHint:
-    'Зеркала без пути OPDS, через запятую: https://flibusta.is, https://flibusta.site',
-  multipleAddresses: true,
-  usesCredential: false,
-  settingsFields: [
-    {
-      key: 'opdsRoot',
-      type: 'string',
-      label: 'Путь OPDS',
-      hint: 'Обычно /opds',
-      default: '/opds',
-    },
-    {
-      key: 'formats',
-      type: 'string',
-      label: 'Форматы по порядку предпочтения',
-      hint: `Через запятую, из ${SHELF_FORMATS.join(', ')}. Флибуста хранит fb2, остальное конвертирует на лету и часто не успевает.`,
-      default: DEFAULT_FORMATS,
-    },
-  ],
+  ...BOOK_FETCHER_DESCRIPTORS['flibusta'],
 
   async search(query, config, host, signal) {
     // The bare title: Flibusta matches the whole term against titles.

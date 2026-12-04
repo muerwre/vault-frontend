@@ -1,4 +1,4 @@
-import { BOOK_FETCHER_TYPES } from '@vault/common/constants';
+import { BOOK_FETCHER_DESCRIPTORS } from '@vault/common/constants';
 
 import {
   absolute,
@@ -73,34 +73,7 @@ interface LibgenRow {
 }
 
 export const libgen: BookFetcherPlugin = {
-  type: BOOK_FETCHER_TYPES.LIBGEN,
-  label: 'LibGen',
-  defaultAddresses: [
-    'https://libgen.li',
-    'https://libgen.vg',
-    'https://libgen.la',
-    'https://libgen.bz',
-  ],
-  addressHint:
-    'Зеркала LibGen+ (с поиском index.php), через запятую: https://libgen.li, https://libgen.vg',
-  multipleAddresses: true,
-  usesCredential: false,
-  settingsFields: [
-    {
-      key: 'userAgent',
-      type: 'string',
-      label: 'User-Agent',
-      hint: 'Что отправлять в заголовке User-Agent; пусто — Vault',
-      default: '',
-    },
-    {
-      key: 'topics',
-      type: 'string',
-      label: 'Разделы',
-      hint: 'l — нон-фикшн, f — художественная литература; через запятую',
-      default: 'l,f',
-    },
-  ],
+  ...BOOK_FETCHER_DESCRIPTORS['libgen'],
 
   async search(query, config, host) {
     const term = query.title.trim();

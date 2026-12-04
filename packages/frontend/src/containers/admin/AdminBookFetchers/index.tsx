@@ -6,13 +6,14 @@ import useSWR from 'swr';
 import { apiGetBookFetchers } from '~/api/admin';
 import { LoaderCircle } from '~/components/common/LoaderCircle';
 import { API } from '~/constants/api';
+import { getErrorMessage } from '~/utils/errors/getErrorMessage';
 
 import { BookFetcherCard } from './components/BookFetcherCard';
 import styles from './styles.module.scss';
 
 /** The catalogs the shelf searches and downloads from, and their settings. */
 const AdminBookFetchers: FC = () => {
-  const { data, mutate } = useSWR(API.ADMIN.BOOK_FETCHERS, async () => {
+  const { data, error, mutate } = useSWR(API.ADMIN.BOOK_FETCHERS, async () => {
     const result = await apiGetBookFetchers();
     return result.fetchers;
   });
@@ -35,7 +36,13 @@ const AdminBookFetchers: FC = () => {
         всем включённым.
       </div>
 
-      {!data && (
+      {!!error && (
+        <div className={styles.muted}>
+          Сервис книжных источников не отвечает: {getErrorMessage(error)}
+        </div>
+      )}
+
+      {!data && !error && (
         <div className={styles.loading}>
           <LoaderCircle size={32} />
         </div>

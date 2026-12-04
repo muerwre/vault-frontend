@@ -18,6 +18,7 @@ WORKDIR /app
 
 # Manifests first, so a source-only change reuses the cached install layer.
 COPY package.json yarn.lock ./
+COPY packages/book-fetcher/package.json ./packages/book-fetcher/
 COPY packages/backend/package.json ./packages/backend/
 COPY packages/common/package.json ./packages/common/
 COPY packages/frontend/package.json ./packages/frontend/

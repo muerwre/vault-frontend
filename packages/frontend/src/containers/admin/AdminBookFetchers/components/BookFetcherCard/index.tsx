@@ -139,6 +139,21 @@ const BookFetcherCard: FC<Props> = ({ fetcher, onSaved }) => {
       <div className={styles.head}>
         <Toggle value={form.enabled} handler={set('enabled')} />
         <h3 className={styles.title}>{fetcher.label}</h3>
+
+        {fetcher.available !== null && (
+          <span
+            className={classNames(styles.availability, {
+              [styles.down]: !fetcher.available,
+            })}
+            title={
+              fetcher.checked_at
+                ? `Проверено ${new Date(fetcher.checked_at).toLocaleString('ru-RU')}`
+                : undefined
+            }
+          >
+            {fetcher.available ? 'отвечает' : 'не отвечает'}
+          </span>
+        )}
       </div>
 
       <div className={styles.field}>

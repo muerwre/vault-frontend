@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { mkdtempSync } from 'fs';
 import { createServer, type Server } from 'http';
 import type { AddressInfo } from 'net';
@@ -14,6 +15,7 @@ import { strToU8, zipSync } from 'fflate';
 import request from 'supertest';
 import type { DataSource } from 'typeorm';
 
+import { BookFetcherClient } from '../src/modules/shelf/book-fetcher.client';
 import { ShelfBackfillService } from '../src/modules/shelf/shelf-backfill.service';
 import { ShelfRequestsService } from '../src/modules/shelf/shelf-requests.service';
 
@@ -31,28 +33,90 @@ const FB2 = `<?xml version="1.0" encoding="utf-8"?>
   <body><section><p>Текст.</p></section></body>
 </FictionBook>`;
 
-/** A one-book Flibusta: root, flat search, and a zipped fb2 download. */
-const catalog = (): Server =>
-  createServer((req, res) => {
-    const url = new URL(req.url ?? '/', 'http://local');
+const FETCHER_KEY = 'shelf-spec-fetcher-key';
 
-    if (url.pathname === '/opds/search') {
-      res.end(`<feed><title>Результат поиска</title>
-<entry><title>Куджо</title><author><name>Кинг Стивен</name></author>
-<dc:language>ru</dc:language><content type="text/html">Размер: 1 Kb</content>
-<link href="/b/1/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip"/>
-</entry></feed>`);
-      return;
+const RELEASE = {
+  address: 'https://flibusta.example',
+  guid: '1',
+  title: 'Куджо',
+  author: 'Кинг Стивен',
+  downloadUrl: 'https://flibusta.example/b/1/fb2',
+  sizeBytes: 1024,
+  format: 'fb2',
+  language: 'ru',
+};
+
+const RELEASE_KEY = `flibusta:1@${RELEASE.address}`;
+
+interface FakeFetcher {
+  available: boolean;
+  /** Refuses the next download it is offered. */
+  refuseNext?: boolean;
+  downloads: { request_id: number; fetcher: string; release: unknown }[];
+  calls: string[];
+}
+
+/** The book fetcher as the backend sees it: its contract, and nothing behind it. */
+const fakeFetcher = (state: FakeFetcher): Server =>
+  createServer(async (req, res) => {
+    const chunks: Buffer[] = [];
+    for await (const chunk of req) chunks.push(chunk as Buffer);
+    const body = chunks.length
+      ? JSON.parse(Buffer.concat(chunks).toString())
+      : {};
+    const route = `${req.method} ${req.url}`;
+
+    state.calls.push(route);
+
+    const send = (status: number, payload: unknown) => {
+      res.writeHead(status, { 'content-type': 'application/json' });
+      res.end(JSON.stringify(payload));
+    };
+
+    if (req.headers.authorization !== `Bearer ${FETCHER_KEY}`) {
+      return send(401, { error: 'unauthorized' });
     }
 
-    if (url.pathname === '/b/1/fb2') {
-      res.end(Buffer.from(zipSync({ 'kujo.fb2': strToU8(FB2) })));
-      return;
-    }
+    switch (route) {
+      case 'GET /health':
+        return send(200, {
+          ok: true,
+          available: state.available,
+          downloads: 0,
+        });
+      case 'POST /search':
+        return send(200, {
+          results: [
+            { fetcher: 'flibusta', label: 'Флибуста', releases: [RELEASE] },
+            {
+              fetcher: 'libgen',
+              label: 'LibGen',
+              releases: [],
+              error: 'did not answer in time',
+            },
+          ],
+        });
+      case 'GET /fetchers':
+        return send(200, {
+          fetchers: [{ type: 'flibusta', label: 'Флибуста' }],
+        });
+      case 'PATCH /fetchers/flibusta':
+        return body.addresses?.[0]?.startsWith('ftp')
+          ? send(400, { error: 'Неверный адрес: ftp://x' })
+          : send(200, { fetcher: { type: 'flibusta', ...body } });
+      case 'POST /fetchers/flibusta/test':
+        return send(200, { results: [{ address: 'x', success: true }] });
+      case 'POST /downloads':
+        if (state.refuseNext) {
+          state.refuseNext = false;
+          return send(400, { error: 'release is missing' });
+        }
 
-    res.end(
-      '<feed><title>Flibusta</title><link href="/opds/search?searchTerm={searchTerms}" rel="search"/></feed>',
-    );
+        state.downloads.push(body);
+        return send(202, { accepted: true });
+      default:
+        return send(404, { error: 'no route' });
+    }
   });
 
 describe('shelf (integration)', () => {
@@ -60,7 +124,7 @@ describe('shelf (integration)', () => {
   let db: DataSource;
   let http: () => ReturnType<typeof request>;
   let server: Server;
-  let flibustaBefore: Record<string, unknown>;
+  const fetcher: FakeFetcher = { available: true, downloads: [], calls: [] };
 
   const users: number[] = [];
   const files: number[] = [];
@@ -115,31 +179,17 @@ describe('shelf (integration)', () => {
     other = await makeUser();
     admin = await makeUser('admin');
 
-    server = catalog();
+    server = fakeFetcher(fetcher);
     await new Promise<void>((resolve) =>
       server.listen(0, '127.0.0.1', resolve),
     );
 
-    [flibustaBefore] = await db.query(
-      "SELECT * FROM book_fetcher WHERE type = 'flibusta'",
-    );
+    // Read on every call, so setting it now reaches the running app.
+    process.env.BOOK_FETCHER_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    process.env.BOOK_FETCHER_KEY = FETCHER_KEY;
   });
 
   afterAll(async () => {
-    if (flibustaBefore) {
-      await db.query(
-        `UPDATE book_fetcher SET enabled = ?, addresses = ?, last_working_address = ?, proxy_url = ?, settings = ?
-         WHERE type = 'flibusta'`,
-        [
-          flibustaBefore.enabled,
-          flibustaBefore.addresses,
-          flibustaBefore.last_working_address,
-          flibustaBefore.proxy_url,
-          flibustaBefore.settings,
-        ],
-      );
-    }
-
     const nodes = (
       await db.query(
         `SELECT id FROM node WHERE userId IN (${users.map(() => '?').join(',')})`,
@@ -640,155 +690,166 @@ describe('shelf (integration)', () => {
         .expect(404);
     });
 
-    it('lists every catalog without credentials', async () => {
+    it('passes an admin’s requests to the fetcher and its refusals back', async () => {
       const { body } = await http()
         .get('/api/admin/book-fetchers')
         .set(authHeader(admin, 'admin'))
         .expect(200);
 
-      expect(
-        body.fetchers.map((it: { type: string }) => it.type).sort(),
-      ).toEqual(['flibusta', 'inpx-web', 'libgen']);
-      expect(JSON.stringify(body)).not.toContain('"credential"');
-    });
+      expect(body.fetchers[0].type).toBe('flibusta');
 
-    it('validates addresses and proxies', async () => {
       await http()
         .patch('/api/admin/book-fetchers/flibusta')
         .set(authHeader(admin, 'admin'))
-        .send({ addresses: ['ftp://nope'] })
-        .expect(400);
-      await http()
+        .send({ addresses: ['https://a.example'] })
+        .expect(200);
+
+      const refused = await http()
         .patch('/api/admin/book-fetchers/flibusta')
         .set(authHeader(admin, 'admin'))
-        .send({ proxy_url: 'gopher://x' })
+        .send({ addresses: ['ftp://x'] })
         .expect(400);
+
+      expect(refused.body.message).toContain('Неверный адрес');
+
       await http()
-        .patch('/api/admin/book-fetchers/inpx-web')
+        .post('/api/admin/book-fetchers/flibusta/test')
         .set(authHeader(admin, 'admin'))
-        .send({ addresses: ['https://a.example', 'https://b.example'] })
-        .expect(400);
+        .expect(201);
+      await http()
+        .patch('/api/admin/book-fetchers/unknown')
+        .set(authHeader(admin, 'admin'))
+        .send({})
+        .expect(404);
     });
   });
 
   describe('search and requests', () => {
-    let base: string;
-
-    beforeAll(async () => {
-      base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-
-      // Only the local catalog answers: a dead mirror first, then the live one.
-      await db.query(
-        "UPDATE book_fetcher SET enabled = 0 WHERE type <> 'flibusta'",
-      );
-      await http()
-        .patch('/api/admin/book-fetchers/flibusta')
-        .set(authHeader(admin, 'admin'))
-        .send({
-          enabled: true,
-          addresses: ['http://127.0.0.1:1', base],
-          proxy_url: '',
-          settings: { formats: 'fb2' },
-        })
-        .expect(200);
+    const internal = (path: string, key = FETCHER_KEY) => ({
+      status: (payload: object, release = RELEASE_KEY) =>
+        http()
+          .post(`/api/internal/shelf/requests/${path}/status`)
+          .set('Authorization', `Bearer ${key}`)
+          .send({ release, ...payload }),
+      file: (contents: Buffer, name: string, release = RELEASE_KEY) =>
+        http()
+          .put(`/api/internal/shelf/requests/${path}/file`)
+          .set('Authorization', `Bearer ${key}`)
+          .set('content-type', 'application/octet-stream')
+          .set(
+            'x-book-sha256',
+            createHash('sha256').update(contents).digest('hex'),
+          )
+          .set('x-book-file-name', encodeURIComponent(name))
+          .set('x-book-release', encodeURIComponent(release))
+          .send(contents),
     });
 
-    afterAll(async () => {
-      await db.query(
-        "UPDATE book_fetcher SET enabled = 1 WHERE type = 'inpx-web'",
-      );
-    });
+    const book = () => Buffer.from(zipSync({ 'kujo.fb2': strToU8(FB2) }));
 
-    it('finds through the mirror that answers and remembers it', async () => {
+    const searchAs = async (uid: number) =>
+      (
+        await http()
+          .get('/api/shelf/search?q=Куджо')
+          .set(authHeader(uid))
+          .expect(200)
+      ).body;
+
+    const requestAs = async (uid: number) => {
+      const { releases } = await searchAs(uid);
       const { body } = await http()
-        .get('/api/shelf/search?q=Куджо')
+        .post('/api/shelf/requests')
+        .set(authHeader(uid))
+        .send({ query: 'Куджо', token: releases[0].token })
+        .expect(201);
+
+      return body.request.id as number;
+    };
+
+    const statusOf = async (id: number) =>
+      (
+        await db.query(
+          'SELECT status, error, attempts, next_attempt_at, node_id FROM book_request WHERE id = ?',
+          [id],
+        )
+      )[0];
+
+    it('tells whether search can work', async () => {
+      const { body } = await http()
+        .get('/api/shelf/status')
         .set(authHeader(owner))
         .expect(200);
 
-      expect(body.errors).toEqual([]);
+      expect(body).toEqual({ search_available: true });
+    });
+
+    it('signs what the fetcher found and lists catalogs that failed', async () => {
+      const body = await searchAs(owner);
+
       expect(body.releases).toHaveLength(1);
       expect(body.releases[0]).toMatchObject({
         fetcher: 'flibusta',
+        fetcher_label: 'Флибуста',
         title: 'Куджо',
         author: 'Кинг Стивен',
         format: 'fb2',
         size: 1024,
       });
-
-      const [row] = await db.query(
-        "SELECT last_working_address FROM book_fetcher WHERE type = 'flibusta'",
-      );
-      expect(row.last_working_address).toBe(base);
+      expect(typeof body.releases[0].token).toBe('string');
+      expect(body.errors).toEqual([
+        {
+          fetcher: 'libgen',
+          fetcher_label: 'LibGen',
+          error: 'did not answer in time',
+        },
+      ]);
     });
 
     it('refuses a forged or foreign token', async () => {
-      const { body } = await http()
-        .get('/api/shelf/search?q=Куджо')
-        .set(authHeader(owner))
-        .expect(200);
+      const { releases } = await searchAs(owner);
 
       await http()
         .post('/api/shelf/requests')
         .set(authHeader(other))
-        .send({ query: 'Куджо', token: body.releases[0].token })
+        .send({ query: 'Куджо', token: releases[0].token })
         .expect(400);
       await http()
         .post('/api/shelf/requests')
         .set(authHeader(owner))
-        .send({ query: 'Куджо', token: `${body.releases[0].token}x` })
+        .send({ query: 'Куджо', token: `${releases[0].token}x` })
         .expect(400);
     });
 
-    it('downloads a request into a private book', async () => {
-      const { body } = await http()
-        .get('/api/shelf/search?q=Куджо')
-        .set(authHeader(owner))
-        .expect(200);
-
-      const created = await http()
-        .post('/api/shelf/requests')
-        .set(authHeader(owner))
-        .send({ query: 'Куджо', token: body.releases[0].token })
-        .expect(201);
-
-      const id = created.body.request.id;
-
-      expect(created.body.request.release).toMatchObject({
-        title: 'Куджо',
-        fetcher: 'flibusta',
-      });
+    it('hands a request to the fetcher and keeps the book it delivers', async () => {
+      const id = await requestAs(owner);
 
       await app.get(ShelfRequestsService).tick();
 
-      let status = '';
-      let nodeId: number | null = null;
+      expect(fetcher.downloads.at(-1)).toMatchObject({
+        request_id: id,
+        fetcher: 'flibusta',
+        release: { guid: '1', address: RELEASE.address },
+      });
+      expect((await statusOf(id)).status).toBe('downloading');
 
-      for (let attempt = 0; attempt < 50 && status !== 'done'; attempt += 1) {
-        const [row] = await db.query(
-          'SELECT status, node_id, error FROM book_request WHERE id = ?',
-          [id],
-        );
+      await internal(String(id)).status({ status: 'downloading' }).expect(204);
+      await internal(String(id))
+        .file(
+          Buffer.from(zipSync({ 'kujo.fb2': strToU8(FB2) })),
+          'Кинг Стивен - Куджо.fb2.zip',
+        )
+        .expect(204);
 
-        status = row.status;
-        nodeId = row.node_id;
+      const done = await statusOf(id);
 
-        if (status === 'failed') {
-          throw new Error(row.error);
-        }
-
-        if (status !== 'done') {
-          await new Promise((resolve) => setTimeout(resolve, 200));
-        }
-      }
-
-      expect(status).toBe('done');
+      expect(done.status).toBe('done');
 
       const mine = await http()
-        .get('/api/shelf/books?scope=mine')
+        .get('/api/shelf/books?scope=mine&limit=100')
         .set(authHeader(owner))
         .expect(200);
       const book = mine.body.books.find(
-        (it: { id: number }) => it.id === nodeId,
+        (it: { id: number }) => it.id === Number(done.node_id),
       );
 
       expect(book).toMatchObject({
@@ -797,23 +858,174 @@ describe('shelf (integration)', () => {
         is_public: false,
       });
       expect(book.file.metadata.document_format).toBe('fb2.zip');
+    });
 
-      const open = await http()
-        .get('/api/shelf/requests')
+    it('makes one book of a file sent twice', async () => {
+      const id = await requestAs(owner);
+
+      await app.get(ShelfRequestsService).tick();
+
+      const [first, second] = await Promise.all([
+        internal(String(id)).file(book(), 'k.fb2.zip'),
+        internal(String(id)).file(book(), 'k.fb2.zip'),
+      ]);
+
+      expect([first.status, second.status]).toEqual([204, 204]);
+
+      const [{ count }] = await db.query(
+        `SELECT COUNT(*) AS count FROM node n
+           JOIN book_request r ON r.node_id = n.id
+         WHERE r.id = ?`,
+        [id],
+      );
+      const [{ books }] = await db.query(
+        `SELECT COUNT(*) AS books FROM node
+         WHERE userId = ? AND type = 'document' AND deleted_at IS NULL
+           AND created_at >= NOW() - INTERVAL 1 MINUTE AND title = 'Куджо'`,
+        [owner],
+      );
+
+      expect(Number(count)).toBe(1);
+      expect((await statusOf(id)).status).toBe('done');
+      expect(Number(books)).toBeGreaterThanOrEqual(1);
+    });
+
+    it('ignores reports about a release the requester replaced', async () => {
+      const id = await requestAs(owner);
+
+      await app.get(ShelfRequestsService).tick();
+      await internal(String(id))
+        .status(
+          { status: 'failed', error: 'old', retryable: false },
+          'flibusta:99@https://elsewhere.example',
+        )
+        .expect(204);
+      await internal(String(id))
+        .file(book(), 'k.fb2.zip', 'flibusta:99@https://elsewhere.example')
+        .expect(204);
+
+      expect((await statusOf(id)).status).toBe('downloading');
+
+      await db.query("UPDATE book_request SET status = 'failed' WHERE id = ?", [
+        id,
+      ]);
+    });
+
+    it('fails a request the fetcher refuses, and hands over the rest', async () => {
+      fetcher.refuseNext = true;
+
+      const refused = await requestAs(owner);
+      const next = await requestAs(other);
+
+      await app.get(ShelfRequestsService).tick();
+
+      expect(await statusOf(refused)).toMatchObject({ status: 'failed' });
+      expect((await statusOf(refused)).error).toContain('release is missing');
+      expect((await statusOf(next)).status).toBe('downloading');
+
+      await db.query(
+        "UPDATE book_request SET status = 'failed' WHERE id IN (?, ?)",
+        [refused, next],
+      );
+    });
+
+    it('turns a file that is not a book into the request’s error', async () => {
+      const id = await requestAs(owner);
+
+      await app.get(ShelfRequestsService).tick();
+      await internal(String(id))
+        .file(Buffer.from('not a book'), 'x.fb2')
+        .expect(204);
+
+      expect(await statusOf(id)).toMatchObject({
+        status: 'failed',
+        error: 'Скачанный файл не читается как книга',
+      });
+    });
+
+    it('retries network failures later, then gives up, then retries on request', async () => {
+      const id = await requestAs(owner);
+
+      for (const attempt of [1, 2, 3]) {
+        await db.query(
+          'UPDATE book_request SET next_attempt_at = NULL WHERE id = ?',
+          [id],
+        );
+        await app.get(ShelfRequestsService).tick();
+        await internal(String(id))
+          .status({
+            status: 'failed',
+            error: 'Источник недоступен',
+            retryable: true,
+          })
+          .expect(204);
+
+        const waiting = await statusOf(id);
+
+        expect(waiting).toMatchObject({
+          status: 'pending',
+          attempts: attempt,
+          error: 'Источник недоступен',
+        });
+        expect(waiting.next_attempt_at).not.toBeNull();
+      }
+
+      await db.query(
+        'UPDATE book_request SET next_attempt_at = NULL WHERE id = ?',
+        [id],
+      );
+      await app.get(ShelfRequestsService).tick();
+      await internal(String(id))
+        .status({
+          status: 'failed',
+          error: 'Источник недоступен',
+          retryable: true,
+        })
+        .expect(204);
+
+      expect((await statusOf(id)).status).toBe('failed');
+
+      const { body } = await http()
+        .post(`/api/shelf/requests/${id}/retry`)
         .set(authHeader(owner))
-        .expect(200);
+        .expect(201);
 
-      expect(
-        open.body.requests.map((it: { id: number }) => it.id),
-      ).not.toContain(id);
+      expect(body.request).toMatchObject({ status: 'pending', error: null });
+      expect((await statusOf(id)).attempts).toBe(0);
+    });
+
+    it('fails at once on what another attempt will not fix', async () => {
+      const id = await requestAs(owner);
+
+      await app.get(ShelfRequestsService).tick();
+      await internal(String(id))
+        .status({
+          status: 'failed',
+          error: 'Файл больше 20 МБ',
+          retryable: false,
+        })
+        .expect(204);
+
+      expect(await statusOf(id)).toMatchObject({
+        status: 'failed',
+        error: 'Файл больше 20 МБ',
+      });
+    });
+
+    it('admits only the fetcher to its routes', async () => {
+      await internal('1', 'wrong')
+        .status({ status: 'downloading' })
+        .expect(401);
+      await http()
+        .post('/api/internal/shelf/requests/1/status')
+        .set(authHeader(admin, 'admin'))
+        .send({ status: 'downloading' })
+        .expect(401);
     });
 
     it('changes the source of a failed request and withdraws it', async () => {
-      const { body } = await http()
-        .get('/api/shelf/search?q=Куджо')
-        .set(authHeader(other))
-        .expect(200);
-      const token = body.releases[0].token;
+      const { releases } = await searchAs(other);
+      const token = releases[0].token;
 
       const created = await http()
         .post('/api/shelf/requests')
@@ -846,6 +1058,16 @@ describe('shelf (integration)', () => {
         .delete(`/api/shelf/requests/${id}`)
         .set(authHeader(other))
         .expect(204);
+    });
+
+    it('reports search unavailable when no catalog answers', async () => {
+      fetcher.available = false;
+
+      // The answer is cached; a fresh client would ask again.
+      const client = app.get(BookFetcherClient);
+      expect(await client.isAvailable(Date.now() + 60_000)).toBe(false);
+
+      fetcher.available = true;
     });
   });
 });

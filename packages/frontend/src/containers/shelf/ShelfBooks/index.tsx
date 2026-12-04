@@ -23,7 +23,7 @@ interface Props {
 
 /** The viewer's download requests; finished ones refresh the shelf. */
 const ShelfRequests: FC<{ onFinished: () => void }> = ({ onFinished }) => {
-  const { requests, remove } = useShelfRequests(onFinished);
+  const { requests, remove, revalidate } = useShelfRequests(onFinished);
 
   if (!requests.length) {
     return null;
@@ -38,6 +38,7 @@ const ShelfRequests: FC<{ onFinished: () => void }> = ({ onFinished }) => {
           key={request.id}
           request={request}
           onDelete={remove}
+          onChanged={revalidate}
         />
       ))}
     </div>

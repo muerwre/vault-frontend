@@ -1,4 +1,4 @@
-import { BOOK_FETCHER_TYPES } from '@vault/common/constants';
+import { BOOK_FETCHER_DESCRIPTORS } from '@vault/common/constants';
 
 import { opdsUrl } from './flibusta';
 import {
@@ -81,28 +81,7 @@ interface InpxDetail {
 }
 
 export const inpxWeb: BookFetcherPlugin = {
-  type: BOOK_FETCHER_TYPES.INPX_WEB,
-  label: 'books.vault48.org',
-  defaultAddresses: ['https://books.vault48.org'],
-  addressHint: 'Адрес inpx-web без пути OPDS',
-  multipleAddresses: false,
-  usesCredential: true,
-  settingsFields: [
-    {
-      key: 'opdsRoot',
-      type: 'string',
-      label: 'Путь OPDS',
-      hint: 'Настройка opds.root в inpx-web, обычно /opds',
-      default: '/opds',
-    },
-    {
-      key: 'downloadCompressed',
-      type: 'boolean',
-      label: 'Скачивать сжатую копию',
-      hint: 'Меньше по размеру; архив распаковывается после загрузки',
-      default: true,
-    },
-  ],
+  ...BOOK_FETCHER_DESCRIPTORS['inpx-web'],
 
   async search(query, config, host, signal) {
     const term = query.title.trim();

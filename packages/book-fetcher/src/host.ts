@@ -1,9 +1,9 @@
+import { parseProxyUrl } from '@vault/common/utils';
 import { fetch as undiciFetch, type Dispatcher } from 'undici';
-
-import { parseProxyUrl, proxyDispatcher } from '../../globals/proxy';
 
 import { FetcherFailure, type FetcherHost } from './fetchers';
 import { asFailure, USER_AGENT } from './fetchers/markup';
+import { proxyDispatcher } from './proxy';
 
 const dispatchers = new Map<string, Dispatcher>();
 

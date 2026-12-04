@@ -6,3 +6,4 @@ export * from './oauth';
 export * from './user';
 export * from './registration';
 export * from './shelf';
+export * from './book-fetchers';

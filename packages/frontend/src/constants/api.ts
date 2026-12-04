@@ -103,6 +103,8 @@ export const API = {
     SEARCH: '/shelf/search',
     REQUESTS: '/shelf/requests',
     REQUEST: (id: number) => `/shelf/requests/${id}`,
+    RETRY: (id: number) => `/shelf/requests/${id}/retry`,
+    STATUS: '/shelf/status',
   },
   NOTIFICATIONS: {
     LIST: '/notifications/',

@@ -57,7 +57,7 @@ export const useShelfRequests = (onFinished?: () => void) => {
     [mutate],
   );
 
-  return { requests: data ?? [], remove };
+  return { requests: data ?? [], remove, revalidate: mutate };
 };
 
 /** Refetches the viewer's requests from anywhere, e.g. a dialog. */

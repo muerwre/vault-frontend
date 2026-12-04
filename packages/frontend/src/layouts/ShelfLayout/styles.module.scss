@@ -22,3 +22,9 @@
 .card {
   min-width: 0;
 }
+
+.unavailable {
+  padding: $gap * 2;
+  text-align: center;
+  opacity: 0.6;
+}

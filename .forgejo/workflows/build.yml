@@ -48,6 +48,13 @@ jobs:
           images: git.vault48.org/${{ github.repository_owner }}/vault-media-fetcher
           tags: type=ref,event=branch
 
+      - name: Book fetcher metadata
+        id: book_fetcher_meta
+        uses: docker/metadata-action@9ec57ed1fcdbf14dcef7dfbe97b2010124a938b7
+        with:
+          images: git.vault48.org/${{ github.repository_owner }}/vault-book-fetcher
+          tags: type=ref,event=branch
+
       # Repo root as context for both: the lockfile and hoisted dependencies
       # live there, and the backend builds @vault/common alongside itself.
       - name: Build frontend
@@ -82,6 +89,15 @@ jobs:
           tags: ${{ steps.fetcher_meta.outputs.tags }}
           labels: ${{ steps.fetcher_meta.outputs.labels }}
 
+      - name: Build book fetcher
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./ci/book-fetcher.Dockerfile
+          push: false
+          tags: ${{ steps.book_fetcher_meta.outputs.tags }}
+          labels: ${{ steps.book_fetcher_meta.outputs.labels }}
+
       # Reached only when every build succeeded.
       - name: Push frontend
         uses: docker/build-push-action@v6
@@ -113,6 +129,15 @@ jobs:
           push: true
           tags: ${{ steps.fetcher_meta.outputs.tags }}
           labels: ${{ steps.fetcher_meta.outputs.labels }}
+
+      - name: Push book fetcher
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./ci/book-fetcher.Dockerfile
+          push: true
+          tags: ${{ steps.book_fetcher_meta.outputs.tags }}
+          labels: ${{ steps.book_fetcher_meta.outputs.labels }}
 
   backend_tests:
     name: Unit tests
@@ -166,3 +191,7 @@ jobs:
       # Child processes and the backend are faked; nothing reaches YouTube.
       - name: Run media fetcher unit tests
         run: yarn fetcher:test
+
+      # Catalogs and the backend are faked; nothing leaves the runner.
+      - name: Run book fetcher unit tests
+        run: yarn bookfetcher:test

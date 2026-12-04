@@ -1,3 +1,5 @@
+import { createHash } from 'crypto';
+
 import {
   HttpStatus,
   Injectable,
@@ -7,41 +9,52 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
+  BOOK_FETCHER_DESCRIPTORS,
+  BOOK_REQUEST_RETRY_DELAYS_MS,
   BOOK_REQUEST_STATUSES,
-  documentFormatOf,
+  bookReleaseKey,
   ERROR_CODES,
   FILE_TYPES,
+  isBookFetcherType,
   SHELF_DOWNLOAD_MAX_BYTES,
   SHELF_MAX_OPEN_REQUESTS,
   UPLOAD_TARGETS,
 } from '@vault/common/constants';
-import type { IBookRequest } from '@vault/common/types';
-import { In, Not, Repository } from 'typeorm';
+import type { BookFetcherStatus, IBookRequest } from '@vault/common/types';
+import {
+  In,
+  IsNull,
+  LessThan,
+  LessThanOrEqual,
+  Not,
+  Repository,
+} from 'typeorm';
 
 import { getJwtSecret } from '../../config/env';
-import { BookRequest, type StoredRelease } from '../../entities/shelf.entity';
+import { BookRequest } from '../../entities/shelf.entity';
 import { User } from '../../entities/user.entity';
 import { VaultException } from '../../globals/exceptions';
-import { toWireDate } from '../../wire/serialize';
-import { isZip, listZip, readZipEntry } from '../upload/documents/zip';
+import { toWireDate, toWireDateOrNull } from '../../wire/serialize';
 import { UploadService } from '../upload/upload.service';
 import { toStoredText } from '../upload/utf8mb3';
 
-import { downloadCapped, DownloadTooBigError } from './fetcher-host';
-import { FETCHER_PLUGINS, isShelfFormat, type ShelfFormat } from './fetchers';
+import { BookFetcherClient } from './book-fetcher.client';
+import { asDocument, DownloadedBookError } from './downloaded-book';
 import { verifyRelease } from './release-token';
 import { ShelfBooksService } from './shelf-books.service';
-import {
-  AllAddressesFailedError,
-  ShelfFetchersService,
-} from './shelf-fetchers.service';
 
-const POLL_MS = 3_000;
+const POLL_MS = 5_000;
 
-/** Per request while downloading; the file itself may be slow to arrive. */
-const DOWNLOAD_TIMEOUT_MS = 120_000;
+/**
+ * Most downloads the fetcher holds at once. Kept small, so nothing waits in
+ * its queue long enough to look stale here.
+ */
+const FETCHER_CAPACITY = 4;
 
-/** Statuses a request can still be changed or withdrawn in. */
+/** A download the fetcher has not reported on for this long is handed over again. */
+const STALE_MS = 15 * 60 * 1000;
+
+/** Statuses a request can still be changed, retried or withdrawn in. */
 const EDITABLE = [BOOK_REQUEST_STATUSES.PENDING, BOOK_REQUEST_STATUSES.FAILED];
 
 const OPEN = [BOOK_REQUEST_STATUSES.PENDING, BOOK_REQUEST_STATUSES.DOWNLOADING];
@@ -56,12 +69,10 @@ const incorrect = (message: string): VaultException =>
     message,
   );
 
-/** A failure worth showing to the requester as is. */
-class RequestFailure extends Error {}
-
 /**
- * Download requests and the queue working them, one at a time. A finished
- * download becomes a private shelf book of its requester.
+ * Download requests. The book fetcher downloads; the backend keeps the queue:
+ * hands requests over fairly between users, retries network failures a few
+ * times, and turns a delivered file into its requester's private book.
  */
 @Injectable()
 export class ShelfRequestsService
@@ -75,18 +86,12 @@ export class ShelfRequestsService
     @InjectRepository(BookRequest)
     private readonly requests: Repository<BookRequest>,
     @InjectRepository(User) private readonly users: Repository<User>,
-    private readonly fetchers: ShelfFetchersService,
+    private readonly fetcher: BookFetcherClient,
     private readonly books: ShelfBooksService,
     private readonly uploads: UploadService,
   ) {}
 
-  /** A download cut short by a restart starts over. */
-  async onApplicationBootstrap(): Promise<void> {
-    await this.requests.update(
-      { status: BOOK_REQUEST_STATUSES.DOWNLOADING },
-      { status: BOOK_REQUEST_STATUSES.PENDING, startedAt: null },
-    );
-
+  onApplicationBootstrap(): void {
     this.timer = setInterval(() => void this.tick(), POLL_MS);
     this.timer.unref();
   }
@@ -140,6 +145,8 @@ export class ShelfRequestsService
         error: null,
         nodeId: null,
         startedAt: null,
+        attempts: 0,
+        nextAttemptAt: null,
       }),
     );
 
@@ -148,37 +155,23 @@ export class ShelfRequestsService
     return toWireRequest(saved);
   }
 
-  /** Another release for a request not yet downloaded; it rejoins the queue. */
+  /** Another release for a request not yet downloading; it rejoins the queue. */
   async changeSource(
     uid: number,
     id: number,
     token: unknown,
   ): Promise<IBookRequest> {
     const claim = this.verify(uid, token);
-    const request = await this.owned(uid, id);
 
-    if (!(EDITABLE as string[]).includes(request.status)) {
-      throw incorrect('Книга уже скачивается');
-    }
+    return this.requeue(uid, id, {
+      fetcher: claim.fetcher,
+      release: claim.release,
+    });
+  }
 
-    const result = await this.requests.update(
-      { id, status: In(EDITABLE) },
-      {
-        fetcher: claim.fetcher,
-        release: claim.release,
-        status: BOOK_REQUEST_STATUSES.PENDING,
-        error: null,
-        startedAt: null,
-      },
-    );
-
-    if (!result.affected) {
-      throw incorrect('Книга уже скачивается');
-    }
-
-    void this.tick();
-
-    return toWireRequest(await this.owned(uid, id));
+  /** The same release again, from a fresh round of attempts. */
+  retry(uid: number, id: number): Promise<IBookRequest> {
+    return this.requeue(uid, id, {});
   }
 
   async remove(uid: number, id: number): Promise<void> {
@@ -191,10 +184,110 @@ export class ShelfRequestsService
     }
   }
 
-  /** Works the queue until it is empty; a tick while one runs is a no-op. */
+  /** The fetcher's word on a download it holds. */
+  async onStatus(id: number, report: BookFetcherStatus): Promise<void> {
+    const request = await this.reportedOn(id, report.release);
+
+    if (!request) {
+      return;
+    }
+
+    if (report.status === 'downloading') {
+      await this.requests.update(
+        { id, status: BOOK_REQUEST_STATUSES.DOWNLOADING },
+        { startedAt: new Date() },
+      );
+      return;
+    }
+
+    await this.fail(request, String(report.error ?? ''), !!report.retryable);
+  }
+
+  /**
+   * A downloaded file: checked to be a book and kept as its requester's
+   * private one. A file that is not becomes the request's error.
+   */
+  async onFile(
+    id: number,
+    contents: Buffer,
+    meta: { fileName: string; sha256: string | undefined; release: string },
+  ): Promise<void> {
+    const request = await this.reportedOn(id, meta.release);
+
+    if (!request) {
+      return;
+    }
+
+    if (meta.sha256 !== createHash('sha256').update(contents).digest('hex')) {
+      // Mangled on the way; the fetcher may well get it right next time.
+      await this.fail(request, 'Файл повредился при передаче', true);
+      return;
+    }
+
+    // Claimed before the slow part, so a file sent twice makes one book.
+    const claimed = await this.requests.update(
+      { id, status: BOOK_REQUEST_STATUSES.DOWNLOADING },
+      { status: BOOK_REQUEST_STATUSES.DONE },
+    );
+
+    if (!claimed.affected) {
+      return;
+    }
+
+    try {
+      const nodeId = await this.keep(request, meta.fileName, contents);
+
+      await this.requests.update(id, { nodeId, error: null });
+    } catch (error) {
+      if (
+        !(error instanceof DownloadedBookError) &&
+        !(error instanceof VaultException)
+      ) {
+        // Our trouble, not the file's: handed back, for the fetcher to send again.
+        await this.requests.update(
+          { id, status: BOOK_REQUEST_STATUSES.DONE },
+          { status: BOOK_REQUEST_STATUSES.DOWNLOADING },
+        );
+        throw error;
+      }
+
+      const message =
+        error instanceof DownloadedBookError
+          ? error.message
+          : 'Скачанный файл не читается как книга';
+
+      this.logger.warn(`request ${id} delivered no book: ${message}`);
+      await this.requests.update(
+        { id, status: BOOK_REQUEST_STATUSES.DONE },
+        {
+          status: BOOK_REQUEST_STATUSES.FAILED,
+          startedAt: null,
+          error: message,
+        },
+      );
+    }
+  }
+
+  /**
+   * The request a report is about, while it is downloading that release;
+   * null for anything changed or withdrawn meanwhile.
+   */
+  private async reportedOn(
+    id: number,
+    release: string,
+  ): Promise<BookRequest | null> {
+    const request = await this.requests.findOne({ where: { id } });
+
+    return request?.status === BOOK_REQUEST_STATUSES.DOWNLOADING &&
+      bookReleaseKey(request.fetcher, request.release) === release
+      ? request
+      : null;
+  }
+
+  /** Hands what is due to the fetcher; a tick while one runs is a no-op. */
   tick(): Promise<void> {
     if (!this.current) {
-      this.current = this.drain()
+      this.current = this.dispatch()
         .catch((error) =>
           this.logger.error(
             `queue stopped: ${error instanceof Error ? error.message : error}`,
@@ -208,20 +301,30 @@ export class ShelfRequestsService
     return this.current;
   }
 
-  private async drain(): Promise<void> {
-    for (;;) {
-      const next = await this.requests.findOne({
-        where: { status: BOOK_REQUEST_STATUSES.PENDING },
-        order: { id: 'ASC' },
-      });
+  private async dispatch(): Promise<void> {
+    // The fetcher restarted or lost it: it goes back in line.
+    await this.requests.update(
+      {
+        status: BOOK_REQUEST_STATUSES.DOWNLOADING,
+        startedAt: LessThan(new Date(Date.now() - STALE_MS)),
+      },
+      { status: BOOK_REQUEST_STATUSES.PENDING, startedAt: null },
+    );
 
-      if (!next) {
-        return;
-      }
+    if (!this.fetcher.isConfigured) {
+      return;
+    }
 
-      // Claimed atomically: a request changed or withdrawn meanwhile is skipped.
+    const held = await this.fetcher.downloads();
+
+    if (held === null || held >= FETCHER_CAPACITY) {
+      return;
+    }
+
+    for (const request of await this.due(FETCHER_CAPACITY - held)) {
+      // Claimed first: a request changed or withdrawn meanwhile is skipped.
       const claimed = await this.requests.update(
-        { id: next.id, status: BOOK_REQUEST_STATUSES.PENDING },
+        { id: request.id, status: BOOK_REQUEST_STATUSES.PENDING },
         { status: BOOK_REQUEST_STATUSES.DOWNLOADING, startedAt: new Date() },
       );
 
@@ -229,133 +332,175 @@ export class ShelfRequestsService
         continue;
       }
 
-      await this.process(next);
-    }
-  }
-
-  private async process(request: BookRequest): Promise<void> {
-    try {
-      const nodeId = await this.download(request);
-
-      await this.requests.update(request.id, {
-        status: BOOK_REQUEST_STATUSES.DONE,
-        nodeId,
-        error: null,
-      });
-    } catch (error) {
-      const message = failureText(error);
-
-      this.logger.warn(`request ${request.id} failed: ${message}`);
-
-      // Left alone when the request was changed while downloading. Should
-      // this fail too, a restart puts the request back in the queue.
-      await this.requests
-        .update(
-          { id: request.id, status: BOOK_REQUEST_STATUSES.DOWNLOADING },
-          { status: BOOK_REQUEST_STATUSES.FAILED, error: message },
-        )
-        .catch((failure) =>
-          this.logger.error(
-            `request ${request.id} not marked failed: ${failure}`,
-          ),
-        );
-    }
-  }
-
-  private async download(request: BookRequest): Promise<number> {
-    const plugin = FETCHER_PLUGINS[request.fetcher];
-    const row = plugin ? await this.fetchers.get(request.fetcher) : null;
-
-    if (!plugin || !row?.enabled) {
-      throw new RequestFailure('Источник отключён, выберите другой');
-    }
-
-    const stored = request.release;
-
-    if (!isShelfFormat(stored.format)) {
-      throw new RequestFailure(`Формат ${stored.format} не поддерживается`);
-    }
-
-    const release = { ...stored, format: stored.format as ShelfFormat };
-
-    const { result } = await this.fetchers.acrossAddresses(
-      row,
-      DOWNLOAD_TIMEOUT_MS,
-      async (config, host, address) => {
-        // Another mirror rebuilds the link from the release's id.
-        const resolved = await plugin.resolveFile(
-          address === stored.address
-            ? release
-            : { ...release, downloadUrl: null },
-          config,
-          host,
-        );
-
-        try {
-          const file = await downloadCapped(
-            host,
-            resolved.url,
-            resolved.headers,
-            SHELF_DOWNLOAD_MAX_BYTES,
+      try {
+        await this.fetcher.enqueue({
+          request_id: request.id,
+          fetcher: request.fetcher,
+          release: request.release,
+        });
+      } catch (error) {
+        if (
+          error instanceof VaultException &&
+          error.getStatus() !== HttpStatus.SERVICE_UNAVAILABLE
+        ) {
+          // Refused for what it is: it fails alone and the queue moves on.
+          await this.fail(
+            request,
+            `Не удалось начать загрузку: ${error.text ?? error.message}`,
+            false,
           );
-
-          return { resolved, file, tooBig: false };
-        } catch (error) {
-          // The same file is as big on every mirror.
-          if (error instanceof DownloadTooBigError) {
-            return { resolved, file: null, tooBig: true };
-          }
-
-          throw error;
+          continue;
         }
-      },
-      stored.address,
-    );
 
-    if (result.tooBig || !result.file) {
-      throw new RequestFailure(
+        // The fetcher is away; this waits its turn and is offered again.
+        await this.requests.update(
+          { id: request.id, status: BOOK_REQUEST_STATUSES.DOWNLOADING },
+          { status: BOOK_REQUEST_STATUSES.PENDING, startedAt: null },
+        );
+
+        return;
+      }
+    }
+  }
+
+  /**
+   * Pending requests whose time has come, oldest first, taking turns between
+   * users: one user's long list never holds up everyone else's.
+   */
+  private async due(limit: number): Promise<BookRequest[]> {
+    const now = new Date();
+    const waiting = await this.requests.find({
+      where: [
+        { status: BOOK_REQUEST_STATUSES.PENDING, nextAttemptAt: IsNull() },
+        {
+          status: BOOK_REQUEST_STATUSES.PENDING,
+          nextAttemptAt: LessThanOrEqual(now),
+        },
+      ],
+      order: { id: 'ASC' },
+      take: 200,
+    });
+    const byUser = new Map<number, BookRequest[]>();
+
+    for (const request of waiting) {
+      byUser.set(request.userId, [
+        ...(byUser.get(request.userId) ?? []),
+        request,
+      ]);
+    }
+
+    const turns: BookRequest[] = [];
+
+    for (let round = 0; turns.length < limit; round += 1) {
+      const taken = [...byUser.values()]
+        .map((list) => list[round])
+        .filter((it): it is BookRequest => !!it);
+
+      if (taken.length === 0) {
+        break;
+      }
+
+      turns.push(...taken);
+    }
+
+    return turns.slice(0, limit);
+  }
+
+  /** A network failure waits and goes again, a few times; anything else is final. */
+  private async fail(
+    request: BookRequest,
+    message: string,
+    retryable: boolean,
+  ): Promise<void> {
+    const delay = BOOK_REQUEST_RETRY_DELAYS_MS[request.attempts];
+    const error = toStoredText(message || 'Ошибка загрузки', 2000);
+
+    if (retryable && delay !== undefined) {
+      await this.requests.update(
+        { id: request.id, status: BOOK_REQUEST_STATUSES.DOWNLOADING },
+        {
+          status: BOOK_REQUEST_STATUSES.PENDING,
+          attempts: request.attempts + 1,
+          nextAttemptAt: new Date(Date.now() + delay),
+          startedAt: null,
+          error,
+        },
+      );
+      return;
+    }
+
+    await this.requests.update(
+      { id: request.id, status: BOOK_REQUEST_STATUSES.DOWNLOADING },
+      { status: BOOK_REQUEST_STATUSES.FAILED, startedAt: null, error },
+    );
+  }
+
+  private async keep(
+    request: BookRequest,
+    fileName: string,
+    raw: Buffer,
+  ): Promise<number> {
+    if (raw.length > SHELF_DOWNLOAD_MAX_BYTES) {
+      throw new DownloadedBookError(
         `Файл больше ${SHELF_DOWNLOAD_MAX_BYTES / 1024 / 1024} МБ`,
       );
     }
 
-    const { name, contents } = asDocument(
-      result.resolved.fileName,
-      result.file.contents,
-    );
+    const { name, contents } = asDocument(fileName, raw);
     const user = await this.users.findOne({ where: { id: request.userId } });
 
     if (!user) {
-      throw new RequestFailure('Пользователь не найден');
+      throw new DownloadedBookError('Пользователь не найден');
     }
 
-    let fileId: number;
+    const stored = await this.uploads.store(
+      contents,
+      name,
+      'application/octet-stream',
+      FILE_TYPES.DOCUMENT,
+      UPLOAD_TARGETS.NODES,
+      user,
+    );
 
-    try {
-      fileId = (
-        await this.uploads.store(
-          contents,
-          name,
-          'application/octet-stream',
-          FILE_TYPES.DOCUMENT,
-          UPLOAD_TARGETS.NODES,
-          user,
-        )
-      ).id;
-    } catch (error) {
-      if (error instanceof VaultException) {
-        throw new RequestFailure('Скачанный файл не читается как книга');
-      }
+    return (await this.books.create(user, stored.id, false)).id;
+  }
 
-      throw error;
+  private async requeue(
+    uid: number,
+    id: number,
+    changes: Partial<Pick<BookRequest, 'fetcher' | 'release'>>,
+  ): Promise<IBookRequest> {
+    const request = await this.owned(uid, id);
+
+    if (!(EDITABLE as string[]).includes(request.status)) {
+      throw incorrect('Книга уже скачивается');
     }
 
-    return (await this.books.create(user, fileId, false)).id;
+    const result = await this.requests.update(
+      { id, status: In(EDITABLE) },
+      {
+        ...changes,
+        status: BOOK_REQUEST_STATUSES.PENDING,
+        error: null,
+        startedAt: null,
+        attempts: 0,
+        nextAttemptAt: null,
+      },
+    );
+
+    if (!result.affected) {
+      throw incorrect('Книга уже скачивается');
+    }
+
+    void this.tick();
+
+    return toWireRequest(await this.owned(uid, id));
   }
 
   private verify(uid: number, token: unknown) {
     const claim = verifyRelease(token, uid, getJwtSecret());
 
-    if (!claim || !(claim.fetcher in FETCHER_PLUGINS)) {
+    if (!claim || !isBookFetcherType(claim.fetcher)) {
       throw incorrect('Результат поиска устарел, поищите ещё раз');
     }
 
@@ -373,81 +518,8 @@ export class ShelfRequestsService
   }
 }
 
-/**
- * The bytes and a name the uploader recognises: a zip holding one book is
- * unpacked (a zipped fb2 is kept as `.fb2.zip`, which the uploader reads).
- */
-export const asDocument = (
-  fileName: string,
-  contents: Buffer,
-): { name: string; contents: Buffer } => {
-  const base = fileName.replace(/(\.(fb2|epub|txt|zip))+$/i, '') || 'book';
-
-  if (!isZip(contents)) {
-    // A catalog may promise a zip and send the file itself.
-    const declared = documentFormatOf(fileName.replace(/\.zip$/i, ''));
-
-    if (!declared || declared === 'fb2.zip') {
-      throw new RequestFailure('Скачанный файл не похож на книгу');
-    }
-
-    return { name: `${base}.${declared}`, contents };
-  }
-
-  const declared = documentFormatOf(fileName);
-
-  if (declared === 'epub' || declared === 'fb2.zip') {
-    return { name: fileName, contents };
-  }
-
-  const books = listZip(contents).filter((entry) => {
-    const name = entry.name.split('/').pop() ?? '';
-    const format = documentFormatOf(entry.name);
-
-    // macOS adds resource forks next to every packed file.
-    return (
-      !entry.name.startsWith('__MACOSX/') &&
-      !name.startsWith('._') &&
-      format !== null &&
-      format !== 'fb2.zip'
-    );
-  });
-
-  if (books.length !== 1) {
-    throw new RequestFailure(
-      books.length === 0
-        ? 'В архиве нет книги'
-        : 'В архиве несколько книг, выберите другой источник',
-    );
-  }
-
-  const [entry] = books;
-
-  if (documentFormatOf(entry.name) === 'fb2') {
-    return { name: `${base}.fb2.zip`, contents };
-  }
-
-  return {
-    name: `${base}.${documentFormatOf(entry.name)}`,
-    contents: readZipEntry(contents, entry.name),
-  };
-};
-
-const failureText = (error: unknown): string => {
-  if (error instanceof RequestFailure) {
-    return error.message;
-  }
-
-  if (error instanceof AllAddressesFailedError) {
-    return `Источник недоступен: ${error.message}`;
-  }
-
-  return error instanceof Error ? error.message : String(error);
-};
-
 const toWireRequest = (request: BookRequest): IBookRequest => {
-  const release: StoredRelease = request.release;
-  const plugin = FETCHER_PLUGINS[request.fetcher];
+  const release = request.release;
 
   return {
     id: request.id,
@@ -456,13 +528,15 @@ const toWireRequest = (request: BookRequest): IBookRequest => {
     error: request.error,
     release: {
       fetcher: request.fetcher,
-      fetcher_label: plugin?.label ?? request.fetcher,
+      fetcher_label:
+        BOOK_FETCHER_DESCRIPTORS[request.fetcher]?.label ?? request.fetcher,
       title: release?.bookTitle ?? release?.title ?? '',
       author: release?.author ?? null,
       format: release?.format ?? '',
       size: release?.sizeBytes ?? null,
     },
     node_id: request.nodeId,
+    next_attempt_at: toWireDateOrNull(request.nextAttemptAt),
     created_at: toWireDate(request.createdAt),
     updated_at: toWireDate(request.updatedAt),
   };

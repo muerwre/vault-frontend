@@ -83,3 +83,14 @@
 .fail {
   color: $color_danger;
 }
+
+.availability {
+  font: $font_12_regular;
+  padding: 2px 8px;
+  border-radius: 1em;
+  background: $content_bg_success;
+
+  &.down {
+    background: $color_danger;
+  }
+}

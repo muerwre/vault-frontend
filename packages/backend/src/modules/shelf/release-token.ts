@@ -1,8 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from 'crypto';
 
 import type { BookFetcherType } from '@vault/common/constants';
-
-import type { StoredRelease } from '../../entities/shelf.entity';
+import type { StoredRelease } from '@vault/common/types';
 
 /** How long a search result may be turned into a request. */
 export const RELEASE_TOKEN_TTL_MS = 24 * 60 * 60 * 1000;

@@ -35,3 +35,10 @@ export const SHELF_MAX_OPEN_REQUESTS = 10;
 
 /** Shortest search string the catalogs are asked about. */
 export const SHELF_SEARCH_MIN_LENGTH = 2;
+
+/** Pauses before each automatic retry of a download that failed on the network. */
+export const BOOK_REQUEST_RETRY_DELAYS_MS = [
+  60 * 1000,
+  5 * 60 * 1000,
+  15 * 60 * 1000,
+] as const;

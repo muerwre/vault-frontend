@@ -28,6 +28,7 @@ import type {
 import { getJwtSecret } from '../../config/env';
 import type { User } from '../../entities/user.entity';
 import { VaultException } from '../../globals/exceptions';
+import { RateLimiter } from '../../globals/rate-limiter';
 import {
   MembersOnlyGuard,
   Uid,
@@ -35,13 +36,20 @@ import {
   WithUserGuard,
 } from '../auth/auth.guards';
 
+import { BookFetcherClient } from './book-fetcher.client';
+import { signRelease } from './release-token';
 import {
   SHELF_DEFAULT_LIMIT,
   SHELF_MAX_LIMIT,
   ShelfBooksService,
 } from './shelf-books.service';
-import { ShelfFetchersService } from './shelf-fetchers.service';
 import { ShelfRequestsService } from './shelf-requests.service';
+
+/** Results asked of each catalog. */
+const SEARCH_LIMIT = 30;
+
+const SEARCHES_PER_HOUR = 20;
+const HOUR_MS = 60 * 60 * 1000;
 
 const toInt = (
   raw: string | undefined,
@@ -58,12 +66,19 @@ const toInt = (
 export class ShelfController {
   /** One search at a time per user: each fans out to every catalog. */
   private readonly searching = new Set<number>();
+  private readonly searches = new RateLimiter(SEARCHES_PER_HOUR, HOUR_MS);
 
   constructor(
     private readonly books: ShelfBooksService,
-    private readonly fetchers: ShelfFetchersService,
+    private readonly fetcher: BookFetcherClient,
     private readonly requests: ShelfRequestsService,
   ) {}
+
+  /** Whether Find can work now: the fetcher answers and a catalog does. */
+  @Get('status')
+  async status(): Promise<{ search_available: boolean }> {
+    return { search_available: await this.fetcher.isAvailable() };
+  }
 
   @Get('books')
   async listBooks(
@@ -150,13 +165,57 @@ export class ShelfController {
       );
     }
 
+    // Only answered searches count: a busy or absent fetcher costs nothing.
+    if (this.searches.isLimited(String(uid))) {
+      throw new VaultException(
+        ERROR_CODES.TooManyRequests,
+        HttpStatus.TOO_MANY_REQUESTS,
+        'Слишком много поисков, попробуйте через час',
+      );
+    }
+
     this.searching.add(uid);
 
     try {
-      return await this.fetchers.search(query, uid, getJwtSecret());
+      const result = await this.signed(query, uid);
+
+      this.searches.hit(String(uid));
+
+      return result;
     } finally {
       this.searching.delete(uid);
     }
+  }
+
+  /**
+   * The fetcher's results, each release signed for this user, so a request
+   * can only name a file a catalog offered.
+   */
+  private async signed(query: string, uid: number): Promise<IBookSearchResult> {
+    const { results } = await this.fetcher.search(query, SEARCH_LIMIT);
+    const secret = getJwtSecret();
+
+    return {
+      releases: results.flatMap((result) =>
+        result.releases.map((release) => ({
+          fetcher: result.fetcher,
+          fetcher_label: result.label,
+          title: release.bookTitle ?? release.title,
+          author: release.author ?? null,
+          format: release.format,
+          size: release.sizeBytes,
+          language: release.language ?? null,
+          token: signRelease({ fetcher: result.fetcher, uid, release }, secret),
+        })),
+      ),
+      errors: results
+        .filter((result) => !!result.error)
+        .map((result) => ({
+          fetcher: result.fetcher,
+          fetcher_label: result.label,
+          error: result.error ?? '',
+        })),
+    };
   }
 
   @Get('requests')
@@ -183,6 +242,15 @@ export class ShelfController {
     @Body() body: { token?: unknown },
   ): Promise<{ request: IBookRequest }> {
     return { request: await this.requests.changeSource(uid, id, body?.token) };
+  }
+
+  /** A failed request, again from the same source. */
+  @Post('requests/:id/retry')
+  async retryRequest(
+    @Uid() uid: number,
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<{ request: IBookRequest }> {
+    return { request: await this.requests.retry(uid, id) };
   }
 
   @Delete('requests/:id')

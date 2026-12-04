@@ -76,3 +76,9 @@ export const apiUpdateDocument = (id: number, patch: IDocumentPatch) =>
 /** Copies a comment's document onto the viewer's shelf; returns the copy. */
 export const apiShelveDocument = (id: number) =>
   api.post<{ document: IDocument }>(API.DOCUMENTS.SHELF(id)).then(unwrap);
+
+export const apiRetryBookRequest = (id: number) =>
+  api.post<{ request: IBookRequest }>(API.SHELF.RETRY(id)).then(unwrap);
+
+export const apiGetShelfStatus = () =>
+  api.get<{ search_available: boolean }>(API.SHELF.STATUS).then(unwrap);

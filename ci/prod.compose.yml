@@ -64,6 +64,8 @@ services:
       # Uploaded files are addressed relative to this; changing it breaks every
       # historical URL.
       UPLOADS_PATH: /var/lib/vault/uploads
+      # The book fetcher container; BOOK_FETCHER_KEY comes from .env.
+      BOOK_FETCHER_URL: http://book-fetcher:7780
     volumes:
       # A directory on the host, so uploads outlive the container and can be
       # backed up or inspected directly; losing it loses every image ever
@@ -74,6 +76,22 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  book-fetcher:
+    # Built from ci/book-fetcher.Dockerfile.
+    image: git.vault48.org/muerwre/vault-book-fetcher:${VAULT_TAG:-master}
+    restart: unless-stopped
+    environment:
+      # The backend calls it with this key and it reports back with it; the
+      # same secret as the backend's BOOK_FETCHER_KEY in .env.
+      BOOK_FETCHER_KEY: ${BOOK_FETCHER_KEY:?set BOOK_FETCHER_KEY in .env}
+      BOOK_FETCHER_BACKEND_URL: http://backend:8000/api
+      # Downloads at a time.
+      BOOK_FETCHER_CONCURRENCY: ${BOOK_FETCHER_CONCURRENCY:-2}
+    volumes:
+      # The catalogs' settings, as the admin page edits them.
+      - book_fetcher_data:/data
+    # Not published: reached only by the backend, as BOOK_FETCHER_URL.
 
   frontend:
     # TELEGRAM_BOT_USERNAME is baked into this image at build time; it must match
@@ -97,3 +115,4 @@ services:
 
 volumes:
   db_data:
+  book_fetcher_data:

@@ -319,6 +319,18 @@ export const getMediaCacheConfig = (): MediaCacheConfig => {
 export const getMediaFetcherKeys = (): string =>
   process.env.MEDIA_FETCHER_KEYS ?? '';
 
+export interface BookFetcherConfig {
+  /** The book fetcher's root, e.g. `http://book-fetcher:7780`. Empty turns the shelf's search off. */
+  url: string;
+  /** Shared with the fetcher, both ways. */
+  key: string;
+}
+
+export const getBookFetcherConfig = (): BookFetcherConfig => ({
+  url: (process.env.BOOK_FETCHER_URL ?? '').trim().replace(/\/+$/, ''),
+  key: (process.env.BOOK_FETCHER_KEY ?? '').trim(),
+});
+
 /**
  * When linked videos are re-scanned, as a six-field cron expression (seconds
  * first) in the process's time zone.

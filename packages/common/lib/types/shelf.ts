@@ -143,6 +143,8 @@ export interface IBookRequest {
   release: IBookRequestRelease;
   /** The book it became, once `done`. */
   node_id: number | null;
+  /** A pending request retried after a network failure waits until then. */
+  next_attempt_at: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -172,6 +174,9 @@ export interface IBookFetcher {
   has_credential: boolean;
   settings: Record<string, string | boolean>;
   fields: IBookFetcherField[];
+  /** Whether a mirror answered the last check; null before the first. */
+  available: boolean | null;
+  checked_at: string | null;
 }
 
 export interface IBookFetcherPatch {

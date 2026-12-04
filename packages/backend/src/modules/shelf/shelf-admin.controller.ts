@@ -8,7 +8,11 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { ERROR_CODES, type BookFetcherType } from '@vault/common/constants';
+import {
+  ERROR_CODES,
+  isBookFetcherType,
+  type BookFetcherType,
+} from '@vault/common/constants';
 import type {
   IBookFetcher,
   IBookFetcherPatch,
@@ -22,26 +26,28 @@ import {
   WithUserGuard,
 } from '../auth/auth.guards';
 
-import { isFetcherType } from './fetchers';
-import { ShelfFetchersService } from './shelf-fetchers.service';
+import { BookFetcherClient } from './book-fetcher.client';
 
 const typeOf = (raw: string): BookFetcherType => {
-  if (!isFetcherType(raw)) {
+  if (!isBookFetcherType(raw)) {
     throw new VaultException(ERROR_CODES.EmptyRequest, HttpStatus.NOT_FOUND);
   }
 
   return raw;
 };
 
-/** The catalogs the shelf searches. Anyone but an admin gets a 404. */
+/**
+ * The catalogs the shelf searches. The book fetcher keeps them; this only
+ * passes an admin's requests on. Anyone but an admin gets a 404.
+ */
 @Controller('admin/book-fetchers')
 @UseGuards(MembersOnlyGuard, WithUserGuard, AdminOnlyGuard)
 export class ShelfAdminController {
-  constructor(private readonly fetchers: ShelfFetchersService) {}
+  constructor(private readonly fetcher: BookFetcherClient) {}
 
   @Get()
   async list(): Promise<{ fetchers: IBookFetcher[] }> {
-    return { fetchers: await this.fetchers.list() };
+    return { fetchers: await this.fetcher.fetchers() };
   }
 
   @Patch(':type')
@@ -49,11 +55,13 @@ export class ShelfAdminController {
     @Param('type') type: string,
     @Body() body: IBookFetcherPatch,
   ): Promise<{ fetcher: IBookFetcher }> {
-    return { fetcher: await this.fetchers.patch(typeOf(type), body ?? {}) };
+    return {
+      fetcher: await this.fetcher.patchFetcher(typeOf(type), body ?? {}),
+    };
   }
 
   @Post(':type/test')
   async test(@Param('type') type: string): Promise<IBookFetcherTestResult> {
-    return this.fetchers.test(typeOf(type));
+    return this.fetcher.testFetcher(typeOf(type));
   }
 }
