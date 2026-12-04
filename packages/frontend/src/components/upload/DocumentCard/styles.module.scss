@@ -113,3 +113,11 @@
 .link .info {
   padding-right: $gap * 1.5;
 }
+
+.button {
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}

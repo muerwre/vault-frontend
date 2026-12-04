@@ -22,6 +22,8 @@ export interface FileMetadata {
   /** Primary language subtag such as `ru`. */
   document_language?: string;
   document_genres?: string[];
+  /** The document this one was copied from onto someone's shelf. */
+  document_source_id?: number;
   /** Which reading of the document the `document_*` fields come from. */
   document_details_version?: number;
   /** `REMOTE_CURRENT://` url of the cover image extracted from a document. */

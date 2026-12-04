@@ -21,14 +21,9 @@ import { File } from '../../entities/file.entity';
 import { Node } from '../../entities/node.entity';
 import { VaultException } from '../../globals/exceptions';
 import { toWireDate } from '../../wire/serialize';
-import {
-  FB2_GENRE_NAMES,
-  MAX_DESCRIPTION_LENGTH,
-  uniqueGenres,
-} from '../upload/documents/details';
+import { FB2_GENRE_NAMES } from '../upload/documents/details';
 import { canUseFile, type FileActor } from '../upload/file-access';
 import { setFilesTarget } from '../upload/file-edits';
-import { DOCUMENT_DETAILS_VERSION } from '../upload/upload.service';
 import { toStoredText } from '../upload/utf8mb3';
 
 export const SHELF_DEFAULT_LIMIT = 20;
@@ -251,15 +246,17 @@ export class ShelfBooksService {
     return this.getBook(id);
   }
 
-  /** A book its owner may see, or anyone once it is published. */
-  async getVisible(id: number, uid: number): Promise<IShelfBook> {
-    const book = await this.getBook(id);
+  /** Whether a live comment on a live post holds the file. */
+  async isInComment(fileId: number): Promise<boolean> {
+    const [{ count }] = await this.dataSource.query(
+      `SELECT COUNT(*) AS count FROM comment_files_file cf
+         JOIN comment c ON c.id = cf.commentId
+         JOIN node n ON n.id = c.nodeId
+       WHERE cf.fileId = ? AND c.deleted_at IS NULL AND n.deleted_at IS NULL`,
+      [fileId],
+    );
 
-    if (!book.is_public && book.user.id !== uid) {
-      throw notFound();
-    }
-
-    return book;
+    return Number(count) > 0;
   }
 
   async getBook(id: number): Promise<IShelfBook> {
@@ -283,20 +280,7 @@ export class ShelfBooksService {
       throw notFound();
     }
 
-    const file = node.files?.find((it) => !it.deletedAt) ?? null;
-    // Validated before anything is written, so a refused patch changes nothing.
-    const details = detailsPatch(patch);
     const updates: Partial<Node> = {};
-
-    if (typeof patch.title === 'string') {
-      const title = toStoredText(patch.title, TEXT_MAX_LENGTH);
-
-      if (!title) {
-        throw incorrect('Укажите название');
-      }
-
-      updates.title = title;
-    }
 
     if (typeof patch.is_public === 'boolean') {
       updates.isPublic = patch.is_public;
@@ -320,18 +304,6 @@ export class ShelfBooksService {
       await setFilesTarget(this.files, [], UPLOAD_TARGETS.NODES, [
         node.coverId,
       ]);
-    }
-
-    if (file && (updates.title !== undefined || details)) {
-      const metadata: FileMetadata = {
-        ...((file.metadata ?? {}) as FileMetadata),
-        ...(updates.title !== undefined
-          ? { document_title: updates.title }
-          : {}),
-        ...(details ?? {}),
-      };
-
-      await this.files.update(file.id, { metadata });
     }
 
     return this.getBook(node.id);
@@ -379,56 +351,6 @@ export class ShelfBooksService {
   }
 }
 
-/**
- * The owner's edits to what the book file says about itself, or null when the
- * patch has none. Empty values clear a field.
- */
-export const detailsPatch = (patch: IShelfBookPatch): FileMetadata | null => {
-  const details: FileMetadata = {};
-
-  if (typeof patch.author === 'string') {
-    details.document_author = toStoredText(patch.author, TEXT_MAX_LENGTH);
-  }
-
-  if (typeof patch.description === 'string') {
-    details.document_description = toStoredText(
-      patch.description,
-      MAX_DESCRIPTION_LENGTH,
-    );
-  }
-
-  if (typeof patch.year === 'string') {
-    const year = patch.year.trim();
-
-    if (year && !/^\d{1,4}$/.test(year)) {
-      throw incorrect('Год — это до четырёх цифр');
-    }
-
-    details.document_year = year;
-  }
-
-  if (typeof patch.language === 'string') {
-    details.document_language = toStoredText(patch.language, 8).toLowerCase();
-  }
-
-  if (Array.isArray(patch.genres)) {
-    details.document_genres = uniqueGenres(
-      patch.genres
-        .filter((genre): genre is string => typeof genre === 'string')
-        .map((genre) => toStoredText(genre, 64)),
-    );
-  }
-
-  if (Object.keys(details).length === 0) {
-    return null;
-  }
-
-  // What the owner set is final; the file is not read over it again.
-  details.document_details_version = DOCUMENT_DETAILS_VERSION;
-
-  return details;
-};
-
 /** Null for a book whose file is gone. */
 export const toShelfBook = (node: Node): IShelfBook | null => {
   const file = node.files?.find((it) => !it.deletedAt) ?? null;
@@ -442,7 +364,7 @@ export const toShelfBook = (node: Node): IShelfBook | null => {
 
   return {
     id: node.id,
-    title: node.title,
+    title: metadata.document_title || node.title,
     author: metadata.document_author ?? '',
     description: metadata.document_description ?? '',
     year: metadata.document_year ?? '',
@@ -455,6 +377,7 @@ export const toShelfBook = (node: Node): IShelfBook | null => {
     is_public: !!node.isPublic,
     file: {
       id: file.id,
+      type: 'document',
       url: file.url ?? '',
       size: Number(file.size ?? 0),
       mime: file.mime ?? '',

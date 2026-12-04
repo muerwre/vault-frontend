@@ -96,14 +96,6 @@ export class ShelfController {
     };
   }
 
-  @Get('books/:id')
-  async getBook(
-    @Param('id', ParseIntPipe) id: number,
-    @Uid() uid: number,
-  ): Promise<{ book: IShelfBook }> {
-    return { book: await this.books.getVisible(id, uid) };
-  }
-
   @Patch('books/:id')
   async patchBook(
     @Param('id', ParseIntPipe) id: number,

@@ -1,9 +1,10 @@
 import { useCallback, VFC } from 'react';
 
+import type { IDocument } from '@vault/common/types';
 import { FrownIcon } from 'lucide-react';
 import useSWR from 'swr';
 
-import { apiGetShelfBook } from '~/api/shelf';
+import { apiGetDocument } from '~/api/shelf';
 import { LoaderCircle } from '~/components/common/LoaderCircle';
 import { SidebarStack } from '~/components/sidebar/SidebarStack';
 import { SidebarStackCard } from '~/components/sidebar/SidebarStackCard';
@@ -11,49 +12,55 @@ import { SidebarWrapper } from '~/components/sidebar/SidebarWrapper';
 import { API } from '~/constants/api';
 import { SidebarName } from '~/constants/sidebar';
 import { ShelfBookView } from '~/containers/shelf/ShelfBookView';
-import { useAuth } from '~/hooks/auth/useAuth';
 import { SidebarComponentProps } from '~/types/sidebar';
-import { bookTitle } from '~/utils/shelf';
 import { shelfEvents } from '~/utils/shelf/events';
 
 import styles from './styles.module.scss';
 
 interface ShelfBookSidebarProps
   extends SidebarComponentProps<SidebarName.ShelfBook> {
-  /** The book's id, as the url carries it. */
-  book: string;
+  /** The document's file id, as the url carries it. */
+  document: string;
 }
 
-/** A shelf book, editable by its owner; others only see a published one. */
+/** A document from the shelf or a comment, by its file. */
 const ShelfBookSidebar: VFC<ShelfBookSidebarProps> = ({
-  book: id,
+  document: id,
   onRequestClose,
+  openSidebar,
 }) => {
-  const { user } = useAuth();
   const { data, error, mutate } = useSWR(
-    id ? API.SHELF.BOOK(Number(id)) : null,
-    async () => (await apiGetShelfBook(Number(id))).book,
+    id ? API.DOCUMENTS.ONE(Number(id)) : null,
+    async () => (await apiGetDocument(Number(id))).document,
   );
 
   const onChange = useCallback(
-    (next: typeof data) => {
-      if (!next) return;
-      void mutate(next, false);
-      shelfEvents.changed(next);
+    (next: IDocument) => {
+      if (next.id === data?.id) {
+        void mutate(next, false);
+      }
+
+      shelfEvents.changed();
     },
-    [mutate],
+    [mutate, data?.id],
   );
 
-  const onDelete = useCallback((deleted: number) => {
-    shelfEvents.deleted(deleted);
+  const onDelete = useCallback((bookId: number) => {
+    shelfEvents.deleted(bookId);
   }, []);
+
+  const onOpen = useCallback(
+    (next: number) =>
+      openSidebar(SidebarName.ShelfBook, { document: String(next) }),
+    [openSidebar],
+  );
 
   return (
     <SidebarWrapper onClose={onRequestClose}>
       <SidebarStack>
         <SidebarStackCard
           headerFeature="close"
-          title={data ? bookTitle(data) : 'Книга'}
+          title={data?.title ?? 'Книга'}
           onBackPress={onRequestClose}
         >
           <div className={styles.wrap}>
@@ -74,10 +81,10 @@ const ShelfBookSidebar: VFC<ShelfBookSidebarProps> = ({
               {!!data && (
                 <ShelfBookView
                   key={data.id}
-                  book={data}
-                  isOwner={data.user.id === user.id}
+                  document={data}
                   onChange={onChange}
                   onDelete={onDelete}
+                  onOpen={onOpen}
                   onRequestClose={onRequestClose}
                 />
               )}

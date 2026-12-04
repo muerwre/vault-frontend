@@ -4,7 +4,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 
 import { CONFIG } from './config/env';
 import { DATABASE } from './database/database.module';
-import { GuestAudioInterceptor } from './globals/guest-audio';
+import { GuestFilesInterceptor } from './globals/guest-files';
 import { JWT } from './globals/jwt';
 import { HealthController } from './health.controller';
 import { AdminModule } from './modules/admin/admin.module';
@@ -53,8 +53,8 @@ import { VkModule } from './modules/vk/vk.module';
   ],
   controllers: [HealthController],
   providers: [
-    // guests get songs without the address to play them from
-    { provide: APP_INTERCEPTOR, useClass: GuestAudioInterceptor },
+    // guests get songs and books without the address to fetch them from
+    { provide: APP_INTERCEPTOR, useClass: GuestFilesInterceptor },
   ],
 })
 export class AppModule {}

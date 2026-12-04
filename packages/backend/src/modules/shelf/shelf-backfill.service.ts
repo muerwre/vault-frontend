@@ -7,13 +7,12 @@ import {
   type OnModuleDestroy,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { NODE_TYPES } from '@vault/common/constants';
+import { FILE_TYPES } from '@vault/common/constants';
 import type { FileMetadata } from '@vault/common/types';
 import { Repository } from 'typeorm';
 
 import { getUploadsConfig } from '../../config/env';
 import { File } from '../../entities/file.entity';
-import { Node } from '../../entities/node.entity';
 import { parseDocumentIsolated } from '../upload/documents';
 import { resolveUploadPath } from '../upload/upload.paths';
 import {
@@ -24,7 +23,7 @@ import {
 const BATCH = 20;
 
 /**
- * Reads description, year, language and genres out of shelf books stored
+ * Reads description, year, language and genres out of documents stored
  * before those were kept. User edits win: a field already set stays as is.
  */
 @Injectable()
@@ -36,7 +35,6 @@ export class ShelfBackfillService
   private stopped = false;
 
   constructor(
-    @InjectRepository(Node) private readonly nodes: Repository<Node>,
     @InjectRepository(File) private readonly files: Repository<File>,
   ) {}
 
@@ -75,34 +73,30 @@ export class ShelfBackfillService
     }
 
     if (updated > 0) {
-      this.logger.log(`read details of ${updated} shelf books`);
+      this.logger.log(`read details of ${updated} documents`);
     }
 
     return updated;
   }
 
-  /** Files of live shelf books not yet read at the current version. */
+  /** Stored documents, on the shelf or in comments, not yet read at the current version. */
   private async pending(skip: number[]): Promise<File[]> {
-    const query = this.nodes
-      .createQueryBuilder('node')
-      .innerJoinAndSelect('node.files', 'file')
-      .where('node.type = :type AND node.deleted_at IS NULL', {
-        type: NODE_TYPES.DOCUMENT,
+    const query = this.files
+      .createQueryBuilder('file')
+      .where('file.type = :type AND file.deleted_at IS NULL', {
+        type: FILE_TYPES.DOCUMENT,
       })
-      .andWhere('file.deleted_at IS NULL')
       .andWhere(`(file.metadata NOT LIKE :marker OR file.metadata IS NULL)`, {
         marker: `%"document_details_version":${DOCUMENT_DETAILS_VERSION}%`,
       })
-      .orderBy('node.id', 'ASC')
+      .orderBy('file.id', 'ASC')
       .take(BATCH);
 
     if (skip.length > 0) {
       query.andWhere('file.id NOT IN (:...skip)', { skip });
     }
 
-    const nodes = await query.getMany();
-
-    return nodes.flatMap((node) => node.files ?? []);
+    return query.getMany();
   }
 
   /**

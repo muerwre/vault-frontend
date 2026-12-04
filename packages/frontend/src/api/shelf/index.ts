@@ -1,6 +1,8 @@
 import { ShelfScope } from '@vault/common/constants';
 import type {
   IBookRequest,
+  IDocument,
+  IDocumentPatch,
   IBookSearchResult,
   IShelfBook,
   IShelfBookList,
@@ -65,5 +67,12 @@ export const apiGetShelfGenres = (search: string, exclude: string[]) =>
     })
     .then(unwrap);
 
-export const apiGetShelfBook = (id: number) =>
-  api.get<{ book: IShelfBook }>(API.SHELF.BOOK(id)).then(unwrap);
+export const apiGetDocument = (id: number) =>
+  api.get<{ document: IDocument }>(API.DOCUMENTS.ONE(id)).then(unwrap);
+
+export const apiUpdateDocument = (id: number, patch: IDocumentPatch) =>
+  api.patch<{ document: IDocument }>(API.DOCUMENTS.ONE(id), patch).then(unwrap);
+
+/** Copies a comment's document onto the viewer's shelf; returns the copy. */
+export const apiShelveDocument = (id: number) =>
+  api.post<{ document: IDocument }>(API.DOCUMENTS.SHELF(id)).then(unwrap);

@@ -1,7 +1,6 @@
-import { FC, useCallback } from 'react';
+import { FC } from 'react';
 
 import { SHELF_SCOPES, ShelfScope } from '@vault/common/constants';
-import type { IShelfBook } from '@vault/common/types';
 import { observer } from 'mobx-react-lite';
 
 import { InfiniteScroll } from '~/components/common/InfiniteScroll';
@@ -47,28 +46,13 @@ const ShelfRequests: FC<{ onFinished: () => void }> = ({ onFinished }) => {
 
 /** A shelf list: the viewer's own books, or everyone's published ones. */
 const ShelfBooks: FC<Props> = observer(({ scope }) => {
-  const {
-    books,
-    isLoading,
-    hasMore,
-    loadMore,
-    prepend,
-    replace,
-    remove,
-    revalidate,
-  } = useShelfBooks(scope);
+  const { books, isLoading, hasMore, loadMore, prepend, remove, revalidate } =
+    useShelfBooks(scope);
 
   const isMine = scope === SHELF_SCOPES.MINE;
   const upload = useShelfUpload(!isMine, prepend);
 
-  // an unpublished book no longer belongs among the shared ones
-  const onChange = useCallback(
-    (book: IShelfBook) =>
-      isMine || book.is_public ? replace(book) : remove(book.id),
-    [isMine, replace, remove],
-  );
-
-  useShelfEvents(onChange, remove);
+  useShelfEvents(revalidate, remove);
 
   return (
     <div className={styles.wrap}>

@@ -19,6 +19,8 @@ type Props = {
   name?: string;
   progress?: number;
   onDelete?: (id: IFile['id']) => void;
+  /** Makes the card open the book rather than download it. */
+  onOpen?: (file: IFile) => void;
   /** Makes title and author editable. */
   onChange?: (
     id: IFile['id'],
@@ -26,13 +28,14 @@ type Props = {
   ) => void;
 };
 
-/** A document attached to a comment: its cover, title and author, as a download. */
+/** A document attached to a comment: its cover, title and author, opening the book or downloading it. */
 const DocumentCard: FC<Props> = ({
   file,
   name,
   progress,
   onDelete,
   onChange,
+  onOpen,
 }) => {
   const metadata = file?.metadata;
   const uploading = !file;
@@ -156,6 +159,23 @@ const DocumentCard: FC<Props> = ({
         {content}
       </div>
     );
+  }
+
+  if (onOpen) {
+    return (
+      <button
+        type="button"
+        className={classNames(styles.card, styles.link, styles.button)}
+        onClick={() => onOpen(file)}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  // Guests get documents without an address to download them from.
+  if (!file.url) {
+    return <div className={styles.card}>{content}</div>;
   }
 
   return (

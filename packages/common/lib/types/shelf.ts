@@ -5,6 +5,8 @@ import type {
 
 export interface IShelfBookFile {
   id: number;
+  /** Always `document`; lets guest responses drop the address like any file. */
+  type: 'document';
   url: string;
   size: number;
   mime: string;
@@ -43,16 +45,60 @@ export interface IShelfBookList {
   count: number;
 }
 
-/** What the owner may change on a book. `cover_id: null` drops an uploaded cover. */
+/** Shelf-only changes, by the book's owner. `cover_id: null` drops an uploaded cover. */
 export interface IShelfBookPatch {
+  cover_id?: number | null;
+  is_public?: boolean;
+}
+
+/** Where a document sits on the shelf, when it is a shelf book. */
+export interface IDocumentShelf {
+  /** The shelf book's own id, for publishing, covers and deleting. */
+  book_id: number;
+  is_public: boolean;
+  has_custom_cover: boolean;
+  /** Whether the viewer owns the shelf book. */
+  is_owner: boolean;
+}
+
+/**
+ * A document, wherever it is attached: a shelf book or a comment. Addressed by
+ * its file id; everything it says about itself lives in the file.
+ */
+export interface IDocument {
+  id: number;
+  title: string;
+  author: string;
+  description: string;
+  year: string;
+  language: string;
+  genres: string[];
+  /** A shelf book's uploaded cover, else the one embedded in the document. */
+  cover: string | null;
+  format: string;
+  size: number;
+  /** Empty for guests. */
+  url: string;
+  /** The uploader. */
+  user: IShelfBookOwner;
+  /** Whether the viewer may edit what the document says about itself. */
+  can_edit: boolean;
+  shelf: IDocumentShelf | null;
+  /** The viewer's shelf copy of this document, by file id, once taken. */
+  shelf_copy_id: number | null;
+  /** Whether the viewer may take a copy: a live comment holds it, and they have none. */
+  can_shelve: boolean;
+  created_at: string;
+}
+
+/** What the uploader may change in a document; empty values clear a field. */
+export interface IDocumentPatch {
   title?: string;
   author?: string;
   description?: string;
   year?: string;
   language?: string;
   genres?: string[];
-  cover_id?: number | null;
-  is_public?: boolean;
 }
 
 /** One file a catalog offers for a search. */

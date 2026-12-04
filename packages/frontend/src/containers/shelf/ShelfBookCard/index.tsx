@@ -22,8 +22,8 @@ const ShelfBookCard: FC<Props> = ({ book }) => {
   const format = bookFormat(book);
 
   const onClick = useCallback(
-    () => open(SidebarName.ShelfBook, { book: String(book.id) }),
-    [open, book.id],
+    () => open(SidebarName.ShelfBook, { document: String(book.file.id) }),
+    [open, book.file.id],
   );
 
   return (

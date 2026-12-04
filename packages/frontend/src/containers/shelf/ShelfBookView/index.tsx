@@ -1,8 +1,10 @@
 import { ChangeEvent, FC, FormEvent, useCallback, useState } from 'react';
 
-import type { IShelfBook, IShelfBookPatch } from '@vault/common/types';
+import type { IDocument, IDocumentPatch } from '@vault/common/types';
 import {
+  BookCheckIcon,
   BookIcon,
+  BookPlusIcon,
   DownloadIcon,
   ImagePlusIcon,
   TrashIcon,
@@ -11,7 +13,13 @@ import {
   XIcon,
 } from 'lucide-react';
 
-import { apiDeleteShelfBook, apiUpdateShelfBook } from '~/api/shelf';
+import {
+  apiDeleteShelfBook,
+  apiGetDocument,
+  apiShelveDocument,
+  apiUpdateDocument,
+  apiUpdateShelfBook,
+} from '~/api/shelf';
 import { apiUploadFile } from '~/api/uploads';
 import { ColorTag } from '~/components/common/ColorTag';
 import { Button } from '~/components/input/Button';
@@ -25,17 +33,18 @@ import { GENRE_SUGGESTIONS } from '~/hooks/shelf/genreSuggestions';
 import { ITag } from '~/types';
 import { getURL, getURLFromString } from '~/utils/dom';
 import { showErrorToast } from '~/utils/errors/showToast';
-import { bookFormat, bookTitle } from '~/utils/shelf';
+import { showToastSuccess } from '~/utils/toast';
 import { formatFileSize } from '~/utils/uploader';
 
 import styles from './styles.module.scss';
 
 interface Props {
-  book: IShelfBook;
-  /** Editable for its owner, read-only for everyone else. */
-  isOwner: boolean;
-  onChange: (book: IShelfBook) => void;
-  onDelete: (id: number) => void;
+  document: IDocument;
+  onChange: (document: IDocument) => void;
+  /** A shelf book was deleted; its own id. */
+  onDelete: (bookId: number) => void;
+  /** Shows another document, as after taking a copy onto the shelf. */
+  onOpen: (id: number) => void;
   /** Called once the book is deleted, to leave the view. */
   onRequestClose: () => void;
 }
@@ -47,16 +56,24 @@ const asTags = (genres: string[]): ITag[] =>
 /** A cover picked in the dialog; `id: null` drops the uploaded one. */
 type CoverChange = { id: number; url: string } | { id: null; url: null };
 
-/** A shelf book: its cover, details and download, and the owner's controls. */
+/**
+ * A document, from the shelf or a comment: its cover, details and download.
+ * Its uploader edits the details; a shelf book's owner also publishes it,
+ * sets its cover and deletes it; anyone may take a comment's book to their
+ * shelf.
+ */
 const ShelfBookView: FC<Props> = ({
-  book: initial,
-  isOwner,
+  document: initial,
   onChange,
   onDelete,
+  onOpen,
   onRequestClose,
 }) => {
   const confirm = useConfirmation();
   const [book, setBook] = useState(initial);
+  const canEdit = book.can_edit;
+  const shelf = book.shelf;
+  const isShelfOwner = !!shelf?.is_owner;
   const [title, setTitle] = useState(initial.title);
   const [author, setAuthor] = useState(initial.author);
   const [description, setDescription] = useState(initial.description);
@@ -67,16 +84,16 @@ const ShelfBookView: FC<Props> = ({
   const [isUploading, setIsUploading] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
 
-  const format = bookFormat(book);
+  const format = book.format;
   const coverUrl =
     cover === undefined
       ? book.cover && getURLFromString(book.cover, imagePresets['600'])
       : cover.url;
   const hasCustomCover =
-    cover === undefined ? book.has_custom_cover : !!cover.id;
+    cover === undefined ? !!shelf?.has_custom_cover : !!cover.id;
 
   const changed = useCallback(
-    (next: IShelfBook) => {
+    (next: IDocument) => {
       setBook(next);
       onChange(next);
     },
@@ -85,19 +102,33 @@ const ShelfBookView: FC<Props> = ({
 
   const togglePublic = useCallback(
     async (isPublic: boolean) => {
+      if (!shelf) return;
+
       try {
         setIsBusy(true);
-        changed(
-          (await apiUpdateShelfBook(book.id, { is_public: isPublic })).book,
-        );
+        await apiUpdateShelfBook(shelf.book_id, { is_public: isPublic });
+        changed({ ...book, shelf: { ...shelf, is_public: isPublic } });
       } catch (error) {
         showErrorToast(error);
       } finally {
         setIsBusy(false);
       }
     },
-    [book.id, changed],
+    [book, shelf, changed],
   );
+
+  const shelve = useCallback(async () => {
+    try {
+      setIsBusy(true);
+      const { document: copy } = await apiShelveDocument(book.id);
+      showToastSuccess('Книга на твоей полке');
+      onChange(copy);
+      onOpen(copy.id);
+    } catch (error) {
+      showErrorToast(error);
+      setIsBusy(false);
+    }
+  }, [book.id, onChange, onOpen]);
 
   const onCoverInput = useCallback(
     async (event: ChangeEvent<HTMLInputElement>) => {
@@ -135,7 +166,7 @@ const ShelfBookView: FC<Props> = ({
 
   const dropCover = useCallback(() => setCover({ id: null, url: null }), []);
 
-  const patch: IShelfBookPatch = {};
+  const patch: IDocumentPatch = {};
   if (title.trim() !== book.title) patch.title = title.trim();
   if (author.trim() !== book.author) patch.author = author.trim();
   if (description.trim() !== book.description)
@@ -144,18 +175,29 @@ const ShelfBookView: FC<Props> = ({
   if (language.trim().toLowerCase() !== book.language)
     patch.language = language.trim().toLowerCase();
   if (genres.join('\n') !== book.genres.join('\n')) patch.genres = genres;
-  if (cover !== undefined) patch.cover_id = cover.id;
-  const isDirty = Object.keys(patch).length > 0;
+  const isDirty = Object.keys(patch).length > 0 || cover !== undefined;
 
   const onSubmit = useCallback(
     async (event: FormEvent) => {
       event.preventDefault();
 
-      if (!isOwner || !isDirty) return;
+      if (!isDirty) return;
 
       try {
         setIsBusy(true);
-        const next = (await apiUpdateShelfBook(book.id, patch)).book;
+
+        // Details first: they are the ones that can be refused, and a
+        // refused save should change nothing.
+        if (Object.keys(patch).length) {
+          await apiUpdateDocument(book.id, patch);
+        }
+
+        if (cover !== undefined && shelf) {
+          await apiUpdateShelfBook(shelf.book_id, { cover_id: cover.id });
+        }
+
+        const next = (await apiGetDocument(book.id)).document;
+
         changed(next);
         setTitle(next.title);
         setAuthor(next.author);
@@ -173,8 +215,8 @@ const ShelfBookView: FC<Props> = ({
     // `patch` is rebuilt from these on every render
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [
-      isOwner,
       isDirty,
+      shelf,
       book.id,
       title,
       author,
@@ -189,27 +231,25 @@ const ShelfBookView: FC<Props> = ({
 
   const remove = useCallback(
     () =>
-      confirm(`Удалить «${bookTitle(book)}» с полки?`, async () => {
+      confirm(`Удалить «${book.title}» с полки?`, async () => {
+        if (!shelf) return;
+
         try {
           setIsBusy(true);
-          await apiDeleteShelfBook(book.id);
-          onDelete(book.id);
+          await apiDeleteShelfBook(shelf.book_id);
+          onDelete(shelf.book_id);
           onRequestClose();
         } catch (error) {
           showErrorToast(error);
           setIsBusy(false);
         }
       }),
-    [confirm, book, onDelete, onRequestClose],
+    [confirm, book.title, shelf, onDelete, onRequestClose],
   );
 
-  const save = isOwner && (
+  const save = (canEdit || isShelfOwner) && isDirty && (
     <div className={styles.footer}>
-      <Button
-        type="submit"
-        stretchy
-        disabled={!isDirty || isUploading || isBusy}
-      >
+      <Button type="submit" stretchy disabled={isUploading || isBusy}>
         Сохранить
       </Button>
     </div>
@@ -222,7 +262,7 @@ const ShelfBookView: FC<Props> = ({
           <div className={styles.cover}>
             {coverUrl ? <img src={coverUrl} alt="" /> : <BookIcon size={48} />}
 
-            {isOwner && (
+            {isShelfOwner && (
               <div className={styles.cover_actions}>
                 <label className={styles.cover_action} title="Сменить обложку">
                   <ImagePlusIcon size={16} />
@@ -250,7 +290,7 @@ const ShelfBookView: FC<Props> = ({
           </div>
 
           <div className={styles.actions}>
-            {isOwner && (
+            {isShelfOwner && (
               <Button
                 type="button"
                 color="gray"
@@ -264,14 +304,14 @@ const ShelfBookView: FC<Props> = ({
             <div className={styles.download}>
               {!!format && (
                 <ColorTag text={format}>
-                  {format} · {formatFileSize(book.file.size)}
+                  {format} · {formatFileSize(book.size)}
                 </ColorTag>
               )}
 
               <a
                 className={styles.action}
-                href={getURLFromString(book.file.url)}
-                download={format ? `${bookTitle(book)}.${format}` : undefined}
+                href={getURLFromString(book.url)}
+                download={format ? `${book.title}.${format}` : undefined}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -286,31 +326,55 @@ const ShelfBookView: FC<Props> = ({
               </a>
             </div>
 
-            {isOwner && (
+            {isShelfOwner && !!shelf && (
               <Button
                 type="button"
-                color={book.is_public ? 'danger' : 'gray'}
+                color={shelf.is_public ? 'danger' : 'gray'}
                 iconLeft={
-                  book.is_public ? (
+                  shelf.is_public ? (
                     <UsersIcon size={18} />
                   ) : (
                     <UserIcon size={18} />
                   )
                 }
-                onClick={() => togglePublic(!book.is_public)}
+                onClick={() => togglePublic(!shelf.is_public)}
                 disabled={isBusy}
                 label={
-                  book.is_public
+                  shelf.is_public
                     ? 'Опубликована: видна всем на полке. Нажми, чтобы скрыть'
                     : 'Видна только тебе. Нажми, чтобы опубликовать'
                 }
               />
             )}
+
+            {book.can_shelve && (
+              <Button
+                type="button"
+                color="gray"
+                iconLeft={<BookPlusIcon size={18} />}
+                onClick={shelve}
+                disabled={isBusy}
+              >
+                На полку
+              </Button>
+            )}
+
+            {!shelf && !!book.shelf_copy_id && (
+              <Button
+                type="button"
+                color="gray"
+                iconLeft={<BookCheckIcon size={18} />}
+                onClick={() => onOpen(book.shelf_copy_id!)}
+                label="Открыть свою копию"
+              >
+                На полке
+              </Button>
+            )}
           </div>
         </div>
 
         <div className={styles.main}>
-          {isOwner ? (
+          {canEdit ? (
             <>
               <InputText
                 title="Название"
@@ -366,31 +430,31 @@ const ShelfBookView: FC<Props> = ({
             </>
           ) : (
             <>
-              <h2 className={styles.title}>{bookTitle(book)}</h2>
+              <h2 className={styles.title}>{book.title}</h2>
               {!!book.author && (
                 <div className={styles.author}>{book.author}</div>
               )}
             </>
           )}
 
-          {!isOwner && (!!book.year || !!book.language) && (
+          {!canEdit && (!!book.year || !!book.language) && (
             <div className={styles.tags}>
               {!!book.year && <ColorTag text={book.year} />}
               {!!book.language && <ColorTag text={book.language} />}
             </div>
           )}
 
-          {!isOwner && !!book.genres.length && (
+          {!canEdit && !!book.genres.length && (
             <div className={styles.genres}>
               <Tags tags={asTags(book.genres)} />
             </div>
           )}
 
-          {!isOwner && !!book.description && (
+          {!canEdit && !!book.description && (
             <div className={styles.description}>{book.description}</div>
           )}
 
-          {!isOwner && (
+          {book.user.id !== 0 && !canEdit && (
             <div className={styles.owner}>~{book.user.username}</div>
           )}
         </div>

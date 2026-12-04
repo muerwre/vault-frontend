@@ -92,6 +92,10 @@ export const API = {
     STATS: '/nodes/lab/stats',
     UPDATES: '/nodes/lab/updates',
   },
+  DOCUMENTS: {
+    ONE: (id: number) => `/documents/${id}`,
+    SHELF: (id: number) => `/documents/${id}/shelf`,
+  },
   SHELF: {
     GENRES: '/shelf/genres',
     BOOKS: '/shelf/books',

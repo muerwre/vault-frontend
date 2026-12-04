@@ -97,6 +97,15 @@ describe('shelf (integration)', () => {
     return id;
   };
 
+  const fileOf = async (bookId: number): Promise<number> =>
+    Number(
+      (
+        await db.query('SELECT fileId FROM node_files_file WHERE nodeId = ?', [
+          bookId,
+        ])
+      )[0].fileId,
+    );
+
   beforeAll(async () => {
     app = await createTestApp();
     db = getDataSource(app);
@@ -253,39 +262,54 @@ describe('shelf (integration)', () => {
 
     it('shows a private book to its owner alone', async () => {
       const { body } = await http()
-        .get(`/api/shelf/books/${privateBook}`)
+        .get(`/api/documents/${await fileOf(privateBook)}`)
         .set(authHeader(owner))
         .expect(200);
 
-      expect(body.book.id).toBe(privateBook);
+      expect(body.document).toMatchObject({
+        can_edit: true,
+        shelf: { book_id: privateBook, is_public: false, is_owner: true },
+      });
 
       await http()
-        .get(`/api/shelf/books/${privateBook}`)
+        .get(`/api/documents/${await fileOf(privateBook)}`)
         .set(authHeader(other))
         .expect(404);
       await http()
-        .get(`/api/shelf/books/${publicBook}`)
+        .get(`/api/documents/${await fileOf(publicBook)}`)
         .set(authHeader(other))
         .expect(200);
     });
 
-    it('lets the owner edit and publish, and no one else', async () => {
+    it('lets the uploader edit and the owner publish, and no one else', async () => {
+      const file = await fileOf(privateBook);
       const { body } = await http()
-        .patch(`/api/shelf/books/${privateBook}`)
+        .patch(`/api/documents/${file}`)
         .set(authHeader(owner))
-        .send({
-          title: 'Пикник',
-          author: 'А. и Б. Стругацкие',
-          is_public: true,
-        })
+        .send({ title: 'Пикник', author: 'А. и Б. Стругацкие' })
         .expect(200);
 
-      expect(body.book).toMatchObject({
+      expect(body.document).toMatchObject({
         title: 'Пикник',
         author: 'А. и Б. Стругацкие',
+      });
+
+      const { body: published } = await http()
+        .patch(`/api/shelf/books/${privateBook}`)
+        .set(authHeader(owner))
+        .send({ is_public: true })
+        .expect(200);
+
+      expect(published.book).toMatchObject({
+        title: 'Пикник',
         is_public: true,
       });
 
+      await http()
+        .patch(`/api/documents/${file}`)
+        .set(authHeader(other))
+        .send({ title: 'Чужое' })
+        .expect(404);
       await http()
         .patch(`/api/shelf/books/${privateBook}`)
         .set(authHeader(other))
@@ -297,9 +321,10 @@ describe('shelf (integration)', () => {
         .expect(404);
     });
 
-    it('lets the owner edit description, year, language and genres', async () => {
+    it('lets the uploader edit description, year, language and genres', async () => {
+      const file = await fileOf(privateBook);
       const { body } = await http()
-        .patch(`/api/shelf/books/${privateBook}`)
+        .patch(`/api/documents/${file}`)
         .set(authHeader(owner))
         .send({
           description: 'Зона и сталкеры.',
@@ -309,7 +334,7 @@ describe('shelf (integration)', () => {
         })
         .expect(200);
 
-      expect(body.book).toMatchObject({
+      expect(body.document).toMatchObject({
         description: 'Зона и сталкеры.',
         year: '1972',
         language: 'ru',
@@ -317,17 +342,17 @@ describe('shelf (integration)', () => {
       });
 
       await http()
-        .patch(`/api/shelf/books/${privateBook}`)
+        .patch(`/api/documents/${file}`)
         .set(authHeader(owner))
         .send({ title: 'Не сохранится', year: 'давно' })
         .expect(400);
 
       const { body: unchanged } = await http()
-        .get(`/api/shelf/books/${privateBook}`)
+        .get(`/api/documents/${file}`)
         .set(authHeader(owner))
         .expect(200);
 
-      expect(unchanged.book.title).not.toBe('Не сохранится');
+      expect(unchanged.document.title).not.toBe('Не сохранится');
     });
 
     it('takes an uploaded image as the cover and drops it again', async () => {
@@ -455,6 +480,151 @@ describe('shelf (integration)', () => {
       expect(
         shared.body.books.map((it: { id: number }) => it.id),
       ).not.toContain(publicBook);
+    });
+
+    it('keeps unattached and deleted private books to their owner', async () => {
+      const id = await document(other);
+
+      await http()
+        .get(`/api/documents/${id}`)
+        .set(authHeader(other))
+        .expect(200);
+      await http()
+        .get(`/api/documents/${id}`)
+        .set(authHeader(owner))
+        .expect(404);
+      await http().get(`/api/documents/${id}`).expect(404);
+
+      const { body } = await http()
+        .post('/api/shelf/books')
+        .set(authHeader(other))
+        .send({ file_id: await document(other), is_public: false })
+        .expect(201);
+      const file = await fileOf(body.book.id);
+
+      await http()
+        .delete(`/api/shelf/books/${body.book.id}`)
+        .set(authHeader(other))
+        .expect(204);
+      await http()
+        .get(`/api/documents/${file}`)
+        .set(authHeader(owner))
+        .expect(404);
+
+      const image = await makeFile(db, owner, 'image');
+      files.push(image);
+
+      await http()
+        .get(`/api/documents/${image}`)
+        .set(authHeader(owner))
+        .expect(404);
+    });
+
+    it('copies a comment’s document onto a member’s shelf', async () => {
+      const upload = await http()
+        .post('/api/upload/nodes/document')
+        .set(authHeader(other))
+        .attach('file', Buffer.from(FB2), {
+          filename: 'kujo.fb2',
+          contentType: 'application/octet-stream',
+        })
+        .expect(201);
+      const source = upload.body.id;
+
+      files.push(source);
+
+      await http()
+        .patch(`/api/documents/${source}`)
+        .set(authHeader(other))
+        .send({ genres: ['Ужасы'] })
+        .expect(200);
+
+      // Not in a comment yet: nothing to take.
+      await http()
+        .post(`/api/documents/${source}/shelf`)
+        .set(authHeader(owner))
+        .expect(404);
+
+      await db.query(
+        `INSERT INTO node (title, type, blocks, files_order, is_public, is_promoted, is_heroic, created_at, updated_at, userId)
+         VALUES ('shelf spec', 'text', '[]', '', 1, 1, 0, NOW(), NOW(), ?)`,
+        [other],
+      );
+      const [{ id: nodeId }] = await db.query('SELECT LAST_INSERT_ID() AS id');
+      await db.query(
+        `INSERT INTO comment (text, files_order, nodeId, userId, created_at, updated_at)
+         VALUES ('книга', ?, ?, ?, NOW(), NOW())`,
+        [String(source), nodeId, other],
+      );
+      const [{ id: commentId }] = await db.query(
+        'SELECT LAST_INSERT_ID() AS id',
+      );
+      await db.query(
+        'INSERT INTO comment_files_file (commentId, fileId) VALUES (?, ?)',
+        [commentId, source],
+      );
+
+      let copyBook: number | null = null;
+
+      try {
+        const before = await http()
+          .get(`/api/documents/${source}`)
+          .set(authHeader(owner))
+          .expect(200);
+
+        expect(before.body.document).toMatchObject({
+          can_edit: false,
+          can_shelve: true,
+          shelf: null,
+          shelf_copy_id: null,
+        });
+
+        const { body } = await http()
+          .post(`/api/documents/${source}/shelf`)
+          .set(authHeader(owner))
+          .expect(201);
+
+        files.push(body.document.id);
+        copyBook = body.document.shelf.book_id;
+
+        expect(body.document.id).not.toBe(source);
+        expect(body.document).toMatchObject({
+          title: 'Куджо',
+          genres: ['Ужасы'],
+          user: { id: owner },
+          can_edit: true,
+          shelf: { is_public: false, is_owner: true },
+        });
+
+        const original = await http()
+          .get(`/api/documents/${source}`)
+          .set(authHeader(owner))
+          .expect(200);
+
+        expect(original.body.document).toMatchObject({
+          shelf: null,
+          shelf_copy_id: body.document.id,
+          can_shelve: false,
+        });
+
+        await http()
+          .post(`/api/documents/${source}/shelf`)
+          .set(authHeader(owner))
+          .expect(400);
+      } finally {
+        await db.query('DELETE FROM comment_files_file WHERE commentId = ?', [
+          commentId,
+        ]);
+        await db.query('DELETE FROM comment WHERE id = ?', [commentId]);
+        await db.query('DELETE FROM node WHERE id = ?', [nodeId]);
+
+        if (copyBook) {
+          await db.query('DELETE FROM node_files_file WHERE nodeId = ?', [
+            copyBook,
+          ]);
+          await db.query('DELETE FROM node WHERE id = ?', [copyBook]);
+        }
+      }
     });
 
     it('is closed to guests', async () => {
