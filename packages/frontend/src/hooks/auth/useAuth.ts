@@ -15,7 +15,6 @@ export const useAuth = () => {
     isUser: auth.isUser,
     setToken: auth.setToken,
     isTester: auth.isTester,
-    setIsTester: auth.setIsTester,
     fetched: auth.fetched,
   };
 };

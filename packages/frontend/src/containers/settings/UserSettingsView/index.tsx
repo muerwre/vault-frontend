@@ -17,6 +17,7 @@ import { Zone } from '~/components/common/Zone';
 import { InputText } from '~/components/input/InputText';
 import { Textarea } from '~/components/input/Textarea';
 import { ProfilePhotoEditor } from '~/components/profile/ProfilePhotoEditor';
+import { ShelfToggle } from '~/containers/auth/ShelfToggle';
 import { SuperPowersToggle } from '~/containers/auth/SuperPowersToggle';
 import { ProfileAccounts } from '~/containers/profile/ProfileAccounts';
 import { ProfileCoverEditor } from '~/containers/profile/ProfileCoverEditor';
@@ -221,13 +222,16 @@ const UserSettingsView: FC<UserSettingsViewProps> = () => {
             <ThemeSwitcher />
           </Zone>
 
+          <Zone title="Штуки">
+            <div className={styles.toggles}>
+              <SuperPowersToggle />
+              <ShelfToggle />
+            </div>
+          </Zone>
+
           <Zone title="Фон профиля">
             <ProfileCoverEditor />
           </Zone>
-
-          <div className={styles.superpowers}>
-            <SuperPowersToggle />
-          </div>
         </Group>
       </Card.Column>
     </Card.Row>

@@ -34,6 +34,7 @@ export const URLS = {
     BASE: '/admin',
     USERS: '/admin/users',
     TRANSCODING: '/admin/transcoding',
+    BOOK_FETCHERS: '/admin/book-fetchers',
   },
 };
 

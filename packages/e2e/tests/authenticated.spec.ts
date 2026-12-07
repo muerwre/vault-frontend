@@ -40,7 +40,7 @@ test.describe('authenticated pages', () => {
 
   test.beforeEach(async ({ page }) => {
     const key = authStorageKey();
-    const value = JSON.stringify({ token, user: { username }, isTesterInternal: false });
+    const value = JSON.stringify({ token, user: { username } });
 
     await page.addInitScript(
       ([storageKey, storageValue]) => {

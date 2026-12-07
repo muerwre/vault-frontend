@@ -1,0 +1,22 @@
+@import 'src/styles/variables';
+
+.wrap {
+  @include sidebar_content(400px);
+  width: 100vw;
+  max-width: 400px;
+}
+
+.content {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  padding: $gap;
+  box-sizing: border-box;
+}
+
+.off {
+  padding: $gap * 2;
+  text-align: center;
+  opacity: 0.6;
+}

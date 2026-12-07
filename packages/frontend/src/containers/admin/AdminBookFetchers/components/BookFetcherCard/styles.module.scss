@@ -1,0 +1,85 @@
+@import 'src/styles/variables';
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 1.5;
+  padding: $gap * 1.5;
+  border-radius: $radius;
+  background: $content_bg_light;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+.title {
+  font: $font_18_semibold;
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: $gap;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.hint {
+  font: $font_12_regular;
+  opacity: 0.6;
+  overflow-wrap: anywhere;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+  font: $font_14_regular;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $gap;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  font: $font_12_regular;
+  overflow-wrap: anywhere;
+}
+
+.address {
+  font-family: monospace;
+}
+
+.ok {
+  color: $color_online;
+}
+
+.fail {
+  color: $color_danger;
+}

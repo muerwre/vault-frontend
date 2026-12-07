@@ -8,6 +8,11 @@ export const ADMIN_SECTIONS = [
     title: 'Транскодирование',
     url: URLS.ADMIN.TRANSCODING,
   },
+  {
+    key: 'book-fetchers',
+    title: 'Книжные источники',
+    url: URLS.ADMIN.BOOK_FETCHERS,
+  },
 ] as const;
 
 export type AdminSectionKey = (typeof ADMIN_SECTIONS)[number]['key'];

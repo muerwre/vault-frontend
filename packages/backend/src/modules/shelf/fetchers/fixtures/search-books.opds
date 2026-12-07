@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+ <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:os="http://a9.com/-/spec/opensearch/1.1/" xmlns:opds="http://opds-spec.org/2010/catalog"> <id>tag:search:books:Куджо:</id>
+ <title>Результат поиска</title>
+ <updated>2026-09-23T08:26:30+02:00</updated>
+ <icon>/favicon.ico</icon>
+ <link href="/opds-opensearch.xml" rel="search" type="application/opensearchdescription+xml" />
+ <link href="/opds/search?searchTerm={searchTerms}" rel="search" type="application/atom+xml" />
+ <link href="/opds" rel="start" type="application/atom+xml;profile=opds-catalog" />
+ <link href="/opds/search?searchTerm=%D0%9A%D1%83%D0%B4%D0%B6%D0%BE" rel="up" type="application/atom+xml;profile=opds-catalog" />
+ <entry> <updated>2026-09-23T08:26:30+02:00</updated>
+ <title>Кадж [=Куджо]</title>
+ <author> <name>Кинг Стивен</name>
+ <uri>/a/5803</uri>
+</author>
+ <link href="/opds/author/5803" rel="related" type="application/atom+xml" title="Все книги автора Кинг Стивен" />
+ <category term="Ужасы" label="Ужасы" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <link href="/opds/sequencebooks/18510" rel="related" type="application/atom+xml" title="Все книги серии &quot;Кинг, Стивен. Романы&quot;" />
+ <content type="text/html">Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 237 Kb&lt;br/&gt;Скачиваний: 9121&lt;br/&gt;Серия: Кинг, Стивен. Романы #7&lt;br/&gt;</content>
+ <link href="/b/26763/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/26763/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/26763/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/26763/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/26763/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/26763/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/26763" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:5f49dbef769490a32b45156c8e5f80a0</id>
+</entry>
+ <entry> <updated>2026-09-23T08:26:30+02:00</updated>
+ <title>Куджо</title>
+ <author> <name>Кинг Стивен</name>
+ <uri>/a/5803</uri>
+</author>
+ <link href="/opds/author/5803" rel="related" type="application/atom+xml" title="Все книги автора Кинг Стивен" />
+ <category term="Ужасы" label="Ужасы" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>1997</dc:issued>
+ <link href="/opds/sequencebooks/18510" rel="related" type="application/atom+xml" title="Все книги серии &quot;Кинг, Стивен. Романы&quot;" />
+ <content type="text/html">
+    &lt;p class=book&gt;…Увалень сенбернар, преследуя кролика, забирается в нору. А в ней таится зловещая тварь, жуткое, кошмарное нечто…&lt;/p&gt;
+    &lt;p class=book&gt;Маленький мальчик видит, как сама по себе отворяется дверца шкафа, из темноты на него глядят пышущие пламенем глаза…&lt;/p&gt;
+    &lt;p class=book&gt;Провинциальный городок охвачен ужасом – его жителям грозит смертельная опасность…&lt;/p&gt;
+   &lt;br/&gt;Год издания: 1997&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 471 Kb&lt;br/&gt;Скачиваний: 22437&lt;br/&gt;Серия: Кинг, Стивен. Романы #7&lt;br/&gt;</content>
+ <link href="/i/41/185941/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/41/185941/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/41/185941/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/41/185941/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/185941/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/185941/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/185941/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/185941/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/185941/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/185941/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/185941" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:2ddbb55674b10d1f210cb0bc71f91de2</id>
+</entry>
+ <entry> <updated>2026-09-23T08:26:30+02:00</updated>
+ <title>Куджо</title>
+ <author> <name>Кинг Стивен</name>
+ <uri>/a/5803</uri>
+</author>
+ <link href="/opds/author/5803" rel="related" type="application/atom+xml" title="Все книги автора Кинг Стивен" />
+ <category term="Триллер" label="Триллер" />
+ <dc:language>uk</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2017</dc:issued>
+ <content type="text/html">
+    &lt;p class=&quot;book&quot;&gt;Маленька безвідповідальність жінки, що необачно обрала коханця… Маленька безвідповідальність чоловіка, що вчасно не відремонтував авто… Маленька безвідповідальність господарів, що не зробили щеплення псу… А Куджо, добрий слинявий велетень-сенбернар, граючись, погнався за кроликом і був укушений кажаном. Вірус сказу перетворив гіганта на страшного монстра, який у нестямі вбиватиме всіх, хто опиниться на його шляху. Капканом під палючим сонцем стане поламана машина для Донни Трентон і її маленького сина. Хто переможе у двобої скаженої тварини й матері, що рятуватиме своє дитя від смерті?&lt;/p&gt;
+    &lt;p class=&quot;book&quot;&gt;Переклад з англійської Софії Берлінець&lt;/p&gt;
+   &lt;br/&gt;Перевод: Берлинец Софья&lt;br/&gt;Год издания: 2017&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: uk&lt;br/&gt;Размер: 1328 Kb&lt;br/&gt;Скачиваний: 3758&lt;br/&gt;</content>
+ <link href="/i/96/495196/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/96/495196/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/96/495196/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/96/495196/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/495196/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/495196/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/495196/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/495196/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/495196/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/495196/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/495196" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:2ddbb55674b10d1f210cb0bc71f91de2</id>
+</entry>
+ <entry> <updated>2026-09-23T08:26:30+02:00</updated>
+ <title>Куджо [сборник]</title>
+ <author> <name>Кинг Стивен</name>
+ <uri>/a/5803</uri>
+</author>
+ <link href="/opds/author/5803" rel="related" type="application/atom+xml" title="Все книги автора Кинг Стивен" />
+ <category term="Ужасы" label="Ужасы" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>1993</dc:issued>
+ <content type="text/html">
+    &lt;p class=&quot;book&quot;&gt;В следующем выпуске нашей серии вы встретитесь с романом Стивена Кинга «Армагеддон» — эпопеей ужасов, повествующей о гибели человеческой цивилизации и последней битве Добра со Злом на Земле.&lt;/p&gt;
+   &lt;br/&gt;Перевод: Эрлихман Вадим Викторович, Сухоруков Валерий В, Лежнина О.&lt;br/&gt;Год издания: 1993&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 1584 Kb&lt;br/&gt;Скачиваний: 3062&lt;br/&gt;</content>
+ <link href="/i/25/589025/image1.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/25/589025/image1.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/25/589025/image1.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/25/589025/image1.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/589025/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/589025/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/589025/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/589025/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/589025/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/589025/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/589025" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:b061e54a0b8a177d49c57fe5eb95e620</id>
+</entry>
+ <entry> <updated>2026-09-23T08:26:30+02:00</updated>
+ <title>Куджо</title>
+ <author> <name>Кинг Стивен</name>
+ <uri>/a/5803</uri>
+</author>
+ <link href="/opds/author/5803" rel="related" type="application/atom+xml" title="Все книги автора Кинг Стивен" />
+ <category term="Триллер" label="Триллер" />
+ <category term="Ужасы" label="Ужасы" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2023</dc:issued>
+ <link href="/opds/sequencebooks/18510" rel="related" type="application/atom+xml" title="Все книги серии &quot;Кинг, Стивен. Романы&quot;" />
+ <content type="text/html">&lt;p class=&quot;book&quot;&gt;Один из обитателей тихого провинциального городка Касл-Рок – добродушный сенбернар Куджо. Однажды, преследуя кролика, он загоняет его в маленькую пещеру, где получает укус летучей мыши. На первый взгляд безобидное происшествие оборачивается настоящей трагедией. И возвращается Куджо к хозяевам уже совсем другим – чудовищем, сеющим смерть.&lt;/p&gt;
+&lt;p class=&quot;book&quot;&gt;Счет его жертв постоянно увеличивается.&lt;/p&gt;
+&lt;p class=&quot;book&quot;&gt;Справиться с ним кажется невозможным.&lt;/p&gt;
+&lt;p class=&quot;book&quot;&gt;И невольно возникает мысль: какая в действительности болезнь может превратить животное в настоящего монстра?&lt;/p&gt;
+&lt;p class=&quot;book&quot;&gt;И можно ли это Зло искоренить раз и навсегда?..&lt;/p&gt;
+&lt;br/&gt;Перевод: Покидаева Татьяна Юрьевна&lt;br/&gt;Год издания: 2023&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 1885 Kb&lt;br/&gt;Скачиваний: 4339&lt;br/&gt;Серия: Кинг, Стивен. Романы #7&lt;br/&gt;</content>
+ <link href="/i/62/773162/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/62/773162/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/62/773162/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/62/773162/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/773162/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/773162/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/773162/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/773162/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/773162/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/773162/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/773162" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:2ddbb55674b10d1f210cb0bc71f91de2</id>
+</entry>
+ <entry> <updated>2026-09-23T08:26:30+02:00</updated>
+ <title>Куджо. Цикл оборотня [сборник]</title>
+ <author> <name>Кинг Стивен</name>
+ <uri>/a/5803</uri>
+</author>
+ <link href="/opds/author/5803" rel="related" type="application/atom+xml" title="Все книги автора Кинг Стивен" />
+ <category term="Ужасы" label="Ужасы" />
+ <dc:language>ru</dc:language>
+ <dc:format>fb2+zip</dc:format>
+ <dc:issued>2015</dc:issued>
+ <content type="text/html">&lt;p class=&quot;book&quot;&gt;Увалень сенбернар, преследуя кролика, забирается в нору. А в ней таится зловещая тварь, жуткое, кошмарное нечто…&lt;/p&gt;
+&lt;p class=&quot;book&quot;&gt;Маленький мальчик видит, как сама по себе отворяется дверца шкафа, из темноты на него глядят пышущие пламенем глаза…&lt;/p&gt;
+&lt;p class=&quot;book&quot;&gt;Провинциальный городок охвачен ужасом – его жителям грозит смертельная опасность…&lt;/p&gt;
+&lt;p class=&quot;book&quot;&gt;Полнолуние – время смерти. Время, когда совершаются кровавые убийства, когда явью становятся страх детских сказок и ужас ночных кошмаров. Снова и снова выходит на охоту необычный хищник. Снова и снова повторяется «цикл оборотня»…&lt;/p&gt;
+&lt;br/&gt;Перевод: Певчев С. Б.&lt;br/&gt;Год издания: 2015&lt;br/&gt;Формат: fb2&lt;br/&gt;Язык: ru&lt;br/&gt;Размер: 1280 Kb&lt;br/&gt;Скачиваний: 6183&lt;br/&gt;</content>
+ <link href="/i/72/454372/cover.jpg" rel="http://opds-spec.org/image" type="image/jpeg" />
+ <link href="/i/72/454372/cover.jpg" rel="x-stanza-cover-image" type="image/jpeg" />
+ <link href="/i/72/454372/cover.jpg" rel="http://opds-spec.org/thumbnail" type="image/jpeg" />
+ <link href="/i/72/454372/cover.jpg" rel="x-stanza-cover-image-thumbnail" type="image/jpeg" />
+ <link href="/b/454372/fb2" rel="http://opds-spec.org/acquisition/open-access" type="application/fb2+zip" />
+ <link href="/b/454372/html" rel="http://opds-spec.org/acquisition/open-access" type="application/html+zip" />
+ <link href="/b/454372/txt" rel="http://opds-spec.org/acquisition/open-access" type="application/txt+zip" />
+ <link href="/b/454372/rtf" rel="http://opds-spec.org/acquisition/open-access" type="application/rtf+zip" />
+ <link href="/b/454372/epub" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" />
+ <link href="/b/454372/mobi" rel="http://opds-spec.org/acquisition/open-access" type="application/x-mobipocket-ebook" />
+ <link href="/b/454372" rel="alternate" type="text/html" title="Книга на сайте" />
+ <id>tag:book:91cc1d436f7534a7960dff5dc370269b</id>
+</entry>
+</feed>
