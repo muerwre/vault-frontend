@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite';
 import { Card } from '~/components/common/Card';
 import { Container } from '~/components/common/Container';
 import { Footer } from '~/components/common/Footer';
+import { NodeScrollControl } from '~/components/node/NodeScrollControl';
 import { NodeTitle } from '~/components/node/NodeTitle';
 import { Dialog } from '~/constants/modal/dialog';
 import { SubmitBarRouter } from '~/containers/main/SubmitBarRouter';
@@ -79,6 +80,7 @@ const NodeLayout = observer(() => {
       </Container>
 
       <SubmitBarRouter prefix="/post:id" isLab={isLabNode(node)} />
+      <NodeScrollControl />
     </div>
   );
 });

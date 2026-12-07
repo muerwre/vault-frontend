@@ -1,0 +1,53 @@
+@import 'src/styles/variables';
+
+// sits in the submit button's column, see SubmitBar's styles
+.wrap {
+  position: fixed;
+  bottom: $gap;
+  left: 50%;
+  transform: translate($content_width * 0.5 + $gap, 0);
+  // under the submit bar, whose menu unfolds over this button
+  z-index: 13;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms;
+
+  @media (max-width: $content_width + ($bar_height + $gap) * 2) {
+    left: 100%;
+    transform: translate(-($bar_item_size + $gap), 0);
+  }
+
+  &.above_submit {
+    bottom: $bar_item_size + $gap * 2;
+  }
+
+  &.shown {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+.button {
+  @include outer_shadow;
+
+  background: $content_bg_lighter;
+  width: $bar_item_size;
+  height: $bar_item_size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  color: white;
+  -webkit-tap-highlight-color: transparent;
+
+  svg {
+    transition: transform 250ms;
+  }
+
+  &.up svg {
+    transform: rotate(180deg);
+  }
+}
