@@ -13,6 +13,7 @@ import { IFile } from '~/types';
 import { PlayerProgress } from '~/types/player';
 import { getURL } from '~/utils/dom';
 import { path } from '~/utils/ramda';
+import { showToastError } from '~/utils/toast';
 
 interface AudioPlayerProps {
   file?: IFile;
@@ -67,8 +68,14 @@ export const AudioPlayerProvider: FC = ({ children }) => {
     }
   }, []);
 
-  /** controls */
-  const play = async () => audio?.play();
+  /**
+   * A file that can't be loaded rejects here and also fires the element's
+   * `error` event, which stops the player; a play cut short by a pause or a
+   * new file rejects too. Neither needs anything more from the caller.
+   */
+  const play = async () => {
+    await audio?.play().catch(() => {});
+  };
   const pause = () => audio?.pause();
   const stop = useCallback(() => {
     audio?.pause();
@@ -125,24 +132,43 @@ export const AudioPlayerProvider: FC = ({ children }) => {
       setStatus(PlayerState.PLAYING);
     };
 
+    // a removed or broken file; an emptied source, after a stop, has no file
+    const onError = () => {
+      if (!audio?.getAttribute('src')) {
+        return;
+      }
+
+      stop();
+      showToastError('Не получилось включить песню. Возможно, её удалили');
+    };
+
     audio?.addEventListener('playprogress', onProgress);
     audio?.addEventListener('timeupdate', onProgress);
     audio?.addEventListener('pause', onPause);
     audio?.addEventListener('playing', onPlay);
+    audio?.addEventListener('error', onError);
 
     return () => {
+      audio?.removeEventListener('error', onError);
       audio?.removeEventListener('playprogress', onProgress);
       audio?.removeEventListener('timeupdate', onProgress);
       audio?.removeEventListener('pause', onPause);
       audio?.removeEventListener('playing', onPlay);
     };
-  }, [audio]);
+  }, [audio, stop]);
 
   /** update audio src */
   useEffect(() => {
     if (!audio) return;
 
-    audio.src = file ? getURL(file) : '';
+    if (file) {
+      audio.src = getURL(file);
+      return;
+    }
+
+    // an empty src would be loaded as the page's own address
+    audio.removeAttribute('src');
+    audio.load();
   }, [file, audio]);
 
   const metadata: IFile['metadata'] = path(['metadata'], file);
