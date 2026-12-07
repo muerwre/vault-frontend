@@ -6,6 +6,7 @@ import { Repository } from 'typeorm';
 import { Node } from '../../entities/node.entity';
 import { UserProfile } from '../../entities/user-profile.entity';
 import { User } from '../../entities/user.entity';
+import { UsernameHistory } from '../../entities/username-history.entity';
 import {
   toWireProfile,
   toWireProfileFlow,
@@ -40,18 +41,18 @@ export class UserService {
     @InjectRepository(UserProfile)
     private readonly profiles: Repository<UserProfile>,
     @InjectRepository(Node) private readonly nodes: Repository<Node>,
+    @InjectRepository(UsernameHistory)
+    private readonly usernameHistory: Repository<UsernameHistory>,
     private readonly lab: LabService,
   ) {}
 
-  /** Lookup is by exact username. Soft-deleted accounts are not found. */
+  /**
+   * Lookup is by username, current or former: a name the user renamed away
+   * from finds them too, and the response carries their current one.
+   * Soft-deleted accounts are not found.
+   */
   async getProfile(username: string): Promise<WireProfile | null> {
-    const user = await this.users
-      .createQueryBuilder('user')
-      .leftJoinAndSelect('user.photo', 'photo')
-      .leftJoinAndSelect('user.cover', 'cover')
-      .where('user.username = :username', { username })
-      .andWhere('user.deleted_at IS NULL')
-      .getOne();
+    const user = await this.findByUsername(username, true);
 
     if (!user) {
       return null;
@@ -63,10 +64,45 @@ export class UserService {
     );
   }
 
-  findByUsername(username: string): Promise<User | null> {
-    return this.users
-      .createQueryBuilder('user')
-      .where('user.username = :username', { username })
+  /** Like {@link getProfile}: a former username finds its owner as well. */
+  async findByUsername(
+    username: string,
+    withFiles = false,
+  ): Promise<User | null> {
+    const current = await this.findLive(
+      'user.username = :username',
+      {
+        username,
+      },
+      withFiles,
+    );
+
+    if (current) {
+      return current;
+    }
+
+    const former = await this.usernameHistory.findOneBy({ username });
+
+    return former
+      ? this.findLive('user.id = :id', { id: former.userId }, withFiles)
+      : null;
+  }
+
+  private findLive(
+    where: string,
+    params: Record<string, unknown>,
+    withFiles: boolean,
+  ): Promise<User | null> {
+    const query = this.users.createQueryBuilder('user');
+
+    if (withFiles) {
+      query
+        .leftJoinAndSelect('user.photo', 'photo')
+        .leftJoinAndSelect('user.cover', 'cover');
+    }
+
+    return query
+      .where(where, params)
       .andWhere('user.deleted_at IS NULL')
       .getOne();
   }

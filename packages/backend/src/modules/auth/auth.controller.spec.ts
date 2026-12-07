@@ -255,6 +255,7 @@ describe('AuthController', () => {
           about: 'text',
           settings: { info: [{ title: 'Сайт', value: 'a.com' }] },
         },
+        false,
       );
     });
 
@@ -268,6 +269,7 @@ describe('AuthController', () => {
         {
           settings: { nodes_view: 'lab' },
         },
+        false,
       );
     });
 
