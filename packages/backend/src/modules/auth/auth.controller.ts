@@ -21,6 +21,7 @@ import {
   MAX_USERNAME_LENGTH,
   MIN_PASSWORD_LENGTH,
   USERNAME_REGEX,
+  parseUserPreferencesPatch,
 } from '@vault/common/constants';
 
 import { User } from '../../entities/user.entity';
@@ -323,6 +324,31 @@ export class AuthController {
     }
 
     return this.getSelf(user.id);
+  }
+
+  /**
+   * Changes some of the caller's preferences; unknown names and values of the
+   * wrong kind are refused, the rest left as they were.
+   */
+  @Patch('preferences')
+  @UseGuards(AuthRequiredGuard, WithUserGuard)
+  async patchPreferences(
+    @Uid() uid: number,
+    @Body() body: unknown,
+  ): Promise<{ user: WireSelf }> {
+    const parsed = parseUserPreferencesPatch(body);
+
+    if ('errors' in parsed) {
+      throw new VaultValidationException(
+        parsed.errors,
+        HttpStatus.BAD_REQUEST,
+        'Проверьте настройки',
+      );
+    }
+
+    await this.auth.savePreferences(uid, parsed.value);
+
+    return this.getSelf(uid);
   }
 
   @Post('photo')

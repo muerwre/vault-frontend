@@ -1,4 +1,11 @@
-import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  FC,
+  MouseEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 
 import classNames from 'classnames';
 import isBefore from 'date-fns/isBefore';
@@ -11,6 +18,7 @@ import { Logo } from '~/components/common/Logo';
 import { Button } from '~/components/input/Button';
 import { Role } from '~/constants/auth';
 import { Dialog } from '~/constants/modal/dialog';
+import { SidebarName } from '~/constants/sidebar';
 import { URLS } from '~/constants/urls';
 import { useAuth } from '~/hooks/auth/useAuth';
 import { useScrollTop } from '~/hooks/dom/useScrollTop';
@@ -18,6 +26,7 @@ import { useFlow } from '~/hooks/flow/useFlow';
 import { useModal } from '~/hooks/modal/useModal';
 import { useUpdates } from '~/hooks/updates/useUpdates';
 import { useNotifications } from '~/utils/providers/NotificationProvider';
+import { useSidebar } from '~/utils/providers/SidebarProvider';
 
 import { UserButtonWithNotifications } from '../UserButtonWithNotifications';
 
@@ -29,6 +38,15 @@ const Header: FC<HeaderProps> = observer(() => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { showModal } = useModal();
   const { isUser, user, fetched } = useAuth();
+  const { open: openSidebar } = useSidebar();
+
+  const openShelf = useCallback(
+    (event: MouseEvent) => {
+      event.preventDefault();
+      openSidebar(SidebarName.Shelf, {});
+    },
+    [openSidebar],
+  );
   const { hasFlowUpdates, hasLabUpdates } = useFlow();
   const { borisCommentedAt, pendingRegistrations } = useUpdates();
   const { indicatorEnabled } = useNotifications();
@@ -97,6 +115,16 @@ const Header: FC<HeaderProps> = observer(() => {
             >
               ЛАБ
             </Anchor>
+
+            {!!user.preferences?.shelf && (
+              <a
+                className={styles.item}
+                href={`?sidebar=${SidebarName.Shelf}`}
+                onClick={openShelf}
+              >
+                ШЕЛФ
+              </a>
+            )}
 
             <Anchor
               className={classNames(styles.item, styles.boris, {

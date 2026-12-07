@@ -3,8 +3,10 @@ import {
   MAX_LIST_SONGS,
   NODE_PLACEMENT,
   PROFILE_NODES_VIEW,
+  resolveUserPreferences,
   type NodePlacement,
   type ProfileNodesView,
+  type UserPreferences,
 } from '@vault/common/constants';
 import type {
   INodeBlock,
@@ -472,6 +474,8 @@ export interface WireSelf {
   last_seen: string;
   /** Derived from this user's view of the Boris node; there is no such column. */
   last_seen_boris: string;
+  /** The user's own settings, defaults filled in; never anyone else's. */
+  preferences: UserPreferences;
   photo: WireShallowFile | null;
   cover: WireShallowFile | null;
 }
@@ -490,6 +494,7 @@ export const toWireSelf = (
   ...toWireProfileExtras(profile),
   last_seen: toWireDate(user.lastSeen),
   last_seen_boris: toWireDate(lastSeenBoris),
+  preferences: resolveUserPreferences(profile?.settings?.preferences),
   photo: toWireShallowFile(user.photo),
   cover: toWireShallowFile(user.cover),
 });

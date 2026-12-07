@@ -7,9 +7,21 @@ import styles from './styles.module.scss';
 interface Props {
   active?: boolean;
   onChange?: (val: boolean) => void;
+  title: string;
+  /** Under the title while on; none when absent. */
+  subtitleOn?: string;
+  /** Under the title while off; the "on" one when absent. */
+  subtitleOff?: string;
 }
 
-const BorisSuperpowers: FC<Props> = ({ active, onChange }) => {
+/** A labelled switch, as Boris and the profile settings show it. */
+const PreferenceSwitch: FC<Props> = ({
+  active,
+  onChange,
+  title,
+  subtitleOn,
+  subtitleOff,
+}) => {
   const onToggle = useCallback(() => {
     if (!onChange) {
       return;
@@ -18,6 +30,8 @@ const BorisSuperpowers: FC<Props> = ({ active, onChange }) => {
     onChange(!active);
   }, [onChange, active]);
 
+  const subtitle = active ? subtitleOn : (subtitleOff ?? subtitleOn);
+
   return (
     <div className={styles.wrap}>
       <div className={styles.toggle}>
@@ -25,15 +39,11 @@ const BorisSuperpowers: FC<Props> = ({ active, onChange }) => {
       </div>
 
       <div className={styles.left} onClick={onToggle}>
-        <div className={styles.title}>Суперспособности</div>
-        {active ? (
-          <div className={styles.subtitle}>Ты видишь всё, что скрыто</div>
-        ) : (
-          <div className={styles.subtitle}>Включи, чтобы видеть будущее</div>
-        )}
+        <div className={styles.title}>{title}</div>
+        {!!subtitle && <div className={styles.subtitle}>{subtitle}</div>}
       </div>
     </div>
   );
 };
 
-export { BorisSuperpowers };
+export { PreferenceSwitch };

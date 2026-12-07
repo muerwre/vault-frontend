@@ -7,3 +7,4 @@ export * from './notification';
 export * from './stats';
 export * from './tag';
 export * from './user';
+export * from './shelf';

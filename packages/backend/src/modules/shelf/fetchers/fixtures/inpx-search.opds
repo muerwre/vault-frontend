@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <updated>2026-09-22T13:44:52Z</updated>
+  <id>search</id>
+  <title>Поиск</title>
+  <link href="/opds/opensearch" rel="search" type="application/opensearchdescription+xml"/>
+  <link href="/opds/search?term={searchTerms}" rel="search" type="application/atom+xml"/>
+  <link href="/opds" rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="/opds/search?type=title&amp;term=the%20body" rel="self" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42385</id>
+    <title>The Body</title>
+    <link href="/opds/title?title==The%20Body" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42386</id>
+    <title>The Body Artist</title>
+    <link href="/opds/title?title==The%20Body%20Artist" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42387</id>
+    <title>The Body Came Back</title>
+    <link href="/opds/title?title==The%20Body%20Came%20Back" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42388</id>
+    <title>The Body Farm</title>
+    <link href="/opds/title?title==The%20Body%20Farm" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42389</id>
+    <title>The Body Finder</title>
+    <link href="/opds/title?title==The%20Body%20Finder" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42390</id>
+    <title>The Body In The Basement</title>
+    <link href="/opds/title?title==The%20Body%20In%20The%20Basement" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42391</id>
+    <title>The Body in the Bouillon</title>
+    <link href="/opds/title?title==The%20Body%20in%20the%20Bouillon" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42392</id>
+    <title>The Body in the Cast</title>
+    <link href="/opds/title?title==The%20Body%20in%20the%20Cast" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42393</id>
+    <title>The Body in the Fjord</title>
+    <link href="/opds/title?title==The%20Body%20in%20the%20Fjord" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42394</id>
+    <title>The Body in the Hall</title>
+    <link href="/opds/title?title==The%20Body%20in%20the%20Hall" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42395</id>
+    <title>The Body in the Kelp</title>
+    <link href="/opds/title?title==The%20Body%20in%20the%20Kelp" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42396</id>
+    <title>The Body in the Library</title>
+    <link href="/opds/title?title==The%20Body%20in%20the%20Library" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42397</id>
+    <title>The Body in the Vestibule</title>
+    <link href="/opds/title?title==The%20Body%20in%20the%20Vestibule" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42398</id>
+    <title>The Body Lovers</title>
+    <link href="/opds/title?title==The%20Body%20Lovers" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42399</id>
+    <title>The Body of David Hayes</title>
+    <link href="/opds/title?title==The%20Body%20of%20David%20Hayes" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42400</id>
+    <title>The Body of Martin Aguilera</title>
+    <link href="/opds/title?title==The%20Body%20of%20Martin%20Aguilera" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42401</id>
+    <title>The Body on the Beach</title>
+    <link href="/opds/title?title==The%20Body%20on%20the%20Beach" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42402</id>
+    <title>The Body Snatchers Affair</title>
+    <link href="/opds/title?title==The%20Body%20Snatchers%20Affair" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:44:52Z</updated>
+    <id>42403</id>
+    <title>The Body Where I Was Born</title>
+    <link href="/opds/title?title==The%20Body%20Where%20I%20Was%20Born" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">1 книга</content>
+  </entry>
+</feed>

@@ -1,3 +1,4 @@
+import type { UserPreferences } from '@vault/common/constants';
 import type { ProfileNodesView } from '@vault/common/constants';
 import type { IProfileInfoItem } from '@vault/common/types';
 
@@ -22,6 +23,8 @@ export interface IUser {
   info?: IProfileInfoItem[];
   /** How visitors first see the profile's nodes; the owner's choice. */
   nodes_view?: ProfileNodesView;
+  /** The user's own settings; only ever their own. */
+  preferences?: UserPreferences;
 
   last_seen: string;
   last_seen_messages: string;
