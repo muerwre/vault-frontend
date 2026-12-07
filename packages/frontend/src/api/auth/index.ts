@@ -1,4 +1,5 @@
 import { TelegramUser } from '@v9v/ts-react-telegram-login';
+import type { UserPreferences } from '@vault/common/constants';
 
 import { API } from '~/constants/api';
 import { api, unwrap } from '~/utils/api';
@@ -70,6 +71,12 @@ export const apiAuthGetUpdates = ({
 
 export const apiUpdateUser = ({ user }: ApiUpdateUserRequest) =>
   api.patch<ApiUpdateUserResult>(API.USER.ME, user).then(unwrap);
+
+/** Changes only the preferences named; answers with the whole user. */
+export const apiUpdatePreferences = (preferences: Partial<UserPreferences>) =>
+  api
+    .patch<ApiUpdateUserResult>(API.USER.PREFERENCES, preferences)
+    .then(unwrap);
 
 export const apiUpdatePhoto = ({ file }: ApiUpdatePhotoRequest) =>
   api.post<ApiUpdateUserResult>(API.USER.UPDATE_PHOTO, file).then(unwrap);

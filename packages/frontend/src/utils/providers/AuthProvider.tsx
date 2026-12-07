@@ -8,6 +8,7 @@ import { useOauthEventListeners } from '~/hooks/auth/useOauthEventListeners';
 import { useRegisterRedirect } from '~/hooks/auth/useRegisterRedirect';
 import { useRestorePasswordRedirect } from '~/hooks/auth/useRestorePasswordRedirect';
 import { useSessionCookie } from '~/hooks/auth/useSessionCookie';
+import { useThemePreferenceSync } from '~/hooks/auth/useThemePreferenceSync';
 
 interface AuthProviderContextType extends ReturnType<typeof useAuth> {}
 
@@ -15,7 +16,6 @@ const AuthContext = createContext<AuthProviderContextType>({
   user: EMPTY_USER,
   isUser: false,
   isTester: false,
-  setIsTester: (isTester) => isTester,
   logout: () => {},
   login: async () => EMPTY_USER,
   setToken: () => {},
@@ -29,6 +29,7 @@ export const AuthProvider: FC = observer(({ children }) => {
   useRestorePasswordRedirect();
   useRegisterRedirect();
   useSessionCookie();
+  useThemePreferenceSync();
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 });

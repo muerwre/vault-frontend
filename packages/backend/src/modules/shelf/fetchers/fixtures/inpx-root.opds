@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <updated>2026-09-22T13:42:27Z</updated>
+  <id>root</id>
+  <title>Local Library</title>
+  <link href="/opds/opensearch" rel="search" type="application/opensearchdescription+xml"/>
+  <link href="/opds/search?term={searchTerms}" rel="search" type="application/atom+xml"/>
+  <link href="/opds" rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link href="/opds" rel="self" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <entry>
+    <updated>2026-09-22T13:42:27Z</updated>
+    <id>author</id>
+    <title>Авторы</title>
+    <link href="/opds/author" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:42:27Z</updated>
+    <id>series</id>
+    <title>Серии</title>
+    <link href="/opds/series" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:42:27Z</updated>
+    <id>title</id>
+    <title>Книги</title>
+    <link href="/opds/title" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
+  <entry>
+    <updated>2026-09-22T13:42:27Z</updated>
+    <id>genre</id>
+    <title>Жанры</title>
+    <link href="/opds/genre" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
+</feed>

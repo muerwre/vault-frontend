@@ -8,7 +8,6 @@ import { CONFIG } from '~/utils/config';
 export class AuthStore {
   token: string = '';
   user: IUser = EMPTY_USER;
-  isTesterInternal: boolean = false;
   fetched = false;
 
   constructor() {
@@ -16,7 +15,7 @@ export class AuthStore {
 
     void makePersistable(this, {
       name: `vault48_auth_${CONFIG.apiHost}`,
-      properties: ['token', 'user', 'isTesterInternal'],
+      properties: ['token', 'user'],
       storage: typeof window !== 'undefined' ? window.localStorage : undefined,
     });
   }
@@ -37,10 +36,9 @@ export class AuthStore {
     this.token = token;
   };
 
-  setIsTester = (isTester: boolean) => (this.isTesterInternal = isTester);
-
+  /** Superpowers, as the user's own preference. */
   get isTester() {
-    return this.isUser && this.isTesterInternal;
+    return this.isUser && !!this.user.preferences?.superpowers;
   }
 
   logout = () => {

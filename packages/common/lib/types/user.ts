@@ -1,3 +1,4 @@
+import type { UserPreferences } from '../constants/preferences';
 import type { OAuthProvider } from '../constants/oauth';
 import type { ProfileNodesView, Role } from '../constants/user';
 
@@ -39,6 +40,8 @@ export interface IUserProfileSettings {
   info?: IProfileInfoItem[];
   /** The owner's choice of how visitors first see the profile's nodes. */
   nodes_view?: ProfileNodesView;
+  /** The owner's own settings; never sent to anyone else. */
+  preferences?: Partial<UserPreferences>;
 }
 
 /** Compact user embedded in lists. */

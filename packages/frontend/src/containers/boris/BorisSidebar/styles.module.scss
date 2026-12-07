@@ -19,5 +19,8 @@
 }
 
 .super_powers {
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 2;
   padding: $gap * 2 0;
 }

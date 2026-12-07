@@ -10,6 +10,7 @@ import {
   REGISTRATION_STATUSES,
   ROLES,
 } from '@vault/common/constants';
+import type { UserPreferences } from '@vault/common/constants';
 import type { ITokenClaims, IUserProfileSettings } from '@vault/common/types';
 import { IsNull, Repository } from 'typeorm';
 
@@ -244,6 +245,39 @@ export class AuthService {
       });
 
       return saved;
+    });
+  }
+
+  /**
+   * Merges a checked change into the user's preferences, leaving the rest of
+   * their settings and preferences as they were.
+   */
+  async savePreferences(
+    userId: number,
+    patch: Partial<UserPreferences>,
+  ): Promise<void> {
+    await this.users.manager.transaction(async (manager) => {
+      const profiles = manager.getRepository(UserProfile);
+
+      await profiles
+        .createQueryBuilder()
+        .insert()
+        .values({ userId })
+        .orIgnore()
+        .execute();
+
+      const profile = await profiles.findOneOrFail({
+        where: { userId },
+        lock: { mode: 'pessimistic_write' },
+      });
+      const settings = profile.settings ?? {};
+
+      await profiles.update(userId, {
+        settings: {
+          ...settings,
+          preferences: { ...(settings.preferences ?? {}), ...patch },
+        },
+      });
     });
   }
 

@@ -1,0 +1,71 @@
+@import 'src/styles/variables';
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 2;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $gap;
+  padding: $gap * 3 $gap;
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 0.5;
+}
+
+.release {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+  padding: $gap;
+  border-radius: $radius;
+  background: $content_bg_light;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font: $font_14_semibold;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  font: $font_12_regular;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font: $font_10_regular;
+  text-transform: uppercase;
+}
+
+.size {
+  opacity: 0.5;
+}
+
+.muted {
+  font: $font_12_regular;
+  opacity: 0.5;
+}
+
+.error {
+  font: $font_14_regular;
+  color: $color_danger;
+}

@@ -84,6 +84,7 @@ describe('auth (integration)', () => {
         'last_seen_boris',
         'nodes_view',
         'photo',
+        'preferences',
         'role',
         'username',
       ]);

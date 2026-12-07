@@ -22,7 +22,7 @@ const signIn = async (
   token: string,
   user: { username: string; role: string },
 ) => {
-  const value = JSON.stringify({ token, user, isTesterInternal: false });
+  const value = JSON.stringify({ token, user });
 
   await page.addInitScript(
     ([key, stored]) => window.localStorage.setItem(key, stored),

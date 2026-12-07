@@ -1,7 +1,10 @@
 @import 'src/styles/variables';
 
-.superpowers {
-  padding-top: $gap * 2;
+/* Switches stacked with room between them. */
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: $gap * 2;
 }
 
 .about {
@@ -21,7 +24,6 @@
 div.base_info.base_info {
   align-items: stretch;
 }
-
 
 .error {
   font: $font_12_regular;

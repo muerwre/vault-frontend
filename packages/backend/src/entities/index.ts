@@ -1,3 +1,4 @@
+import { BookFetcher } from './book-fetcher.entity';
 import { Comment } from './comment.entity';
 import { Embed } from './embed.entity';
 import { File } from './file.entity';
@@ -22,6 +23,7 @@ import { UserProfile } from './user-profile.entity';
 import { User } from './user.entity';
 import { MessageView, NodeView } from './views.entity';
 
+export * from './book-fetcher.entity';
 export * from './columns';
 export * from './comment.entity';
 export * from './embed.entity';
@@ -80,4 +82,6 @@ export const ENTITIES = [
   RegistrationRequest,
   // profile page (utf8mb4, FK to user)
   UserProfile,
+  // shelf search (utf8mb4, no FKs)
+  BookFetcher,
 ];

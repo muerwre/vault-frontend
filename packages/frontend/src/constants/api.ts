@@ -9,7 +9,14 @@ export const API = {
     REQUEST: '/auth/register',
     CODE: (code: string) => `/auth/register/${code}`,
   },
+  SHELF: {
+    SEARCH: '/shelf/search',
+    DOWNLOAD: '/shelf/download',
+  },
   ADMIN: {
+    BOOK_FETCHERS: '/admin/book-fetchers',
+    BOOK_FETCHER: (type: string) => `/admin/book-fetchers/${type}`,
+    BOOK_FETCHER_TEST: (type: string) => `/admin/book-fetchers/${type}/test`,
     USERS: '/admin/users',
     USER: (id: number) => `/admin/users/${id}`,
     REGISTRATIONS: '/admin/registrations',
@@ -31,6 +38,7 @@ export const API = {
     ME: '/auth',
     UPDATE_PHOTO: '/auth/photo',
     UPDATE_COVER: '/auth/cover',
+    PREFERENCES: '/auth/preferences',
     PROFILE: (username: string) => `/users/${username}`,
     NODES: (username: string) => `/users/${username}/nodes`,
     MESSAGES: (username: string) => `/users/${username}/messages`,

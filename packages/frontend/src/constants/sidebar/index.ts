@@ -1,6 +1,7 @@
 export enum SidebarName {
   Settings = 'settings',
   Tag = 'tag',
+  Shelf = 'shelf',
 }
 
 /**
