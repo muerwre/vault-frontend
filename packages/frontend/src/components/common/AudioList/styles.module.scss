@@ -1,11 +1,14 @@
 @import "src/styles/variables";
 
+// one card: its shadow wraps the whole list, the rows only get separators
 .wrap {
+  @include outer_shadow();
+
   background: $content_bg;
   border-radius: $radius;
 
   & > div {
-    @include outer_shadow();
+    @include row_shadow();
 
     &:first-child {
       border-top-left-radius: $radius;
