@@ -20,6 +20,7 @@ import { RegistrationRequest } from '../../entities/registration-request.entity'
 import { RestoreCode, Social } from '../../entities/social.entity';
 import { UserProfile } from '../../entities/user-profile.entity';
 import { User } from '../../entities/user.entity';
+import { UsernameHistory } from '../../entities/username-history.entity';
 import { NodeView } from '../../entities/views.entity';
 import {
   toWireDate,
@@ -126,10 +127,25 @@ export class AuthService {
 
   /**
    * Counts deleted accounts too: the unique index covers them, so a name only
-   * a deleted account holds still cannot be reused.
+   * a deleted account holds still cannot be reused. A name someone renamed
+   * away from stays theirs, so it counts as well. `exceptUserId` skips the
+   * caller's own current and former names.
    */
-  async isUsernameTaken(username: string): Promise<boolean> {
-    return (await this.users.countBy({ username })) > 0;
+  async isUsernameTaken(
+    username: string,
+    exceptUserId?: number,
+  ): Promise<boolean> {
+    // One statement, so both tables are read at the same moment: a rename
+    // committing in between could otherwise slip past both.
+    const except = exceptUserId ?? -1;
+    const [row] = await this.users.query(
+      `SELECT EXISTS (SELECT 1 FROM user WHERE username = ? AND id <> ?)
+           OR EXISTS (SELECT 1 FROM username_history WHERE username = ? AND userId <> ?)
+           AS taken`,
+      [username, except, username, except],
+    );
+
+    return Number(row?.taken) === 1;
   }
 
   /**
@@ -207,14 +223,54 @@ export class AuthService {
    * The row is inserted if missing and then locked before merging, so two
    * saves at once neither collide on creating it nor drop each other's
    * settings.
+   *
+   * The user row is locked first and its stored username is what counts as
+   * the name before the save, so concurrent saves see each other's renames.
+   * Without `renaming`, the stored username is kept whatever `user` carries.
+   * With it, a changed name reserves the old one in the history, and takes
+   * the new one back out of it if it was one of the user's former names.
    */
-  async saveSelf(user: User, fields: ProfileFields = {}): Promise<User> {
+  async saveSelf(
+    user: User,
+    fields: ProfileFields = {},
+    renaming = false,
+  ): Promise<User> {
     const { settings, ...columns } = fields;
     const hasSettings = !!settings && Object.keys(settings).length > 0;
     const hasProfile = Object.keys(columns).length > 0 || hasSettings;
 
     return this.users.manager.transaction(async (manager) => {
+      const stored = await manager
+        .createQueryBuilder(User, 'user')
+        .select('user.username')
+        .where('user.id = :id', { id: user.id })
+        .setLock('pessimistic_write')
+        .getOne();
+      const renamedFrom = stored?.username ?? user.username;
+
+      if (!renaming) {
+        user.username = renamedFrom;
+      }
+
       const saved = await manager.save(User, user);
+
+      if (renamedFrom !== user.username) {
+        const history = manager.getRepository(UsernameHistory);
+
+        await history.delete({ userId: user.id, username: user.username });
+
+        // A change of case only keeps the same name.
+        if (
+          renamedFrom.toLocaleLowerCase() !== user.username.toLocaleLowerCase()
+        ) {
+          await history
+            .createQueryBuilder()
+            .insert()
+            .values({ userId: user.id, username: renamedFrom })
+            .orIgnore()
+            .execute();
+        }
+      }
 
       if (!hasProfile) {
         return saved;

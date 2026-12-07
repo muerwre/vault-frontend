@@ -210,7 +210,7 @@ export class AuthController {
         !USERNAME_REGEX.test(data.username)
       ) {
         errors.username = 'Некорректное имя пользователя';
-      } else if (await this.auth.isUsernameTaken(data.username)) {
+      } else if (await this.auth.isUsernameTaken(data.username, user.id)) {
         errors.username = 'Это имя уже занято, выберите другое';
       }
     }
@@ -304,18 +304,22 @@ export class AuthController {
       user.username = data.username;
     }
 
-    await this.auth.saveSelf(user, {
-      ...(typeof data.about === 'string' && { about: data.about }),
-      ...(aboutDisplay &&
-        'value' in aboutDisplay && {
-          aboutDisplay: aboutDisplay.value,
-        }),
-      settings: {
-        ...(info && 'value' in info && { info: info.value }),
-        ...(nodesView &&
-          'value' in nodesView && { nodes_view: nodesView.value }),
+    await this.auth.saveSelf(
+      user,
+      {
+        ...(typeof data.about === 'string' && { about: data.about }),
+        ...(aboutDisplay &&
+          'value' in aboutDisplay && {
+            aboutDisplay: aboutDisplay.value,
+          }),
+        settings: {
+          ...(info && 'value' in info && { info: info.value }),
+          ...(nodesView &&
+            'value' in nodesView && { nodes_view: nodesView.value }),
+        },
       },
-    });
+      data.username !== undefined,
+    );
 
     if (data.new_password !== undefined) {
       await this.auth.setPassword(user.id, data.new_password);

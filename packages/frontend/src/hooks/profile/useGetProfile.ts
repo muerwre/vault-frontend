@@ -38,6 +38,8 @@ export const useGetProfile = (username?: string) => {
   return {
     profile,
     isLoading: !data && !error && isValidating,
+    /** True while a fetch is running, even with cached data shown. */
+    isValidating,
     notFound: !!error && !data,
     update,
   };
