@@ -37,10 +37,16 @@ const TextContent: FC<{ text: string }> = ({ text }) => {
   );
 };
 
-const ImagesContent: FC<{ files: IFile[]; mode: ImageBlockMode }> = ({
-  files,
-  mode,
-}) => {
+// padding the slider reaches past: the card's $lab_gap, or the page's $gap
+// around a plain block
+const SLIDER_BLEED = 16;
+const PLAIN_SLIDER_BLEED = 8;
+
+const ImagesContent: FC<{
+  files: IFile[];
+  mode: ImageBlockMode;
+  plain?: boolean;
+}> = ({ files, mode, plain }) => {
   const showImageModal = useImageModal();
 
   const onClick = useCallback(
@@ -53,7 +59,11 @@ const ImagesContent: FC<{ files: IFile[]; mode: ImageBlockMode }> = ({
   }
 
   return mode === IMAGE_BLOCK_MODES.SLIDER ? (
-    <ImageSlider files={files} onClick={onClick} />
+    <ImageSlider
+      files={files}
+      onClick={onClick}
+      bleed={plain ? PLAIN_SLIDER_BLEED : SLIDER_BLEED}
+    />
   ) : (
     <ImageGrid files={files} onClick={onClick} />
   );
@@ -63,6 +73,7 @@ const renderBlock = (
   block: IBlock,
   isTablet: boolean,
   onDisabledPlayPress: () => void,
+  plain?: boolean,
 ): ReactNode => {
   switch (block.type) {
     case 'text':
@@ -71,7 +82,7 @@ const renderBlock = (
     case 'images': {
       const files = block.files.filter(hasImageSize);
       return files.length ? (
-        <ImagesContent files={files} mode={block.mode} />
+        <ImagesContent files={files} mode={block.mode} plain={plain} />
       ) : null;
     }
 
@@ -119,7 +130,7 @@ const NodeTextBlock: FC<Props> = ({ node, plain }) => {
             })}
             key={index}
           >
-            {renderBlock(block, isTablet, askToLogIn)}
+            {renderBlock(block, isTablet, askToLogIn, plain)}
           </div>
         ))}
       </div>

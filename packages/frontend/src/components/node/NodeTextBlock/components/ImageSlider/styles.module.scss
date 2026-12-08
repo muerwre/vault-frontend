@@ -3,9 +3,18 @@
 .wrap {
   // slides start at the left edge, not centred
   justify-content: flex-start;
-  // as wide as the post body, past its padding
-  margin: 0 (-$lab_gap);
-  width: calc(100% + #{$lab_gap * 2});
+  position: relative;
+
+  :global(.swiper) {
+    $mask: linear-gradient(to right,
+        transparent,
+        black var(--fade-start),
+        black calc(95% - var(--fade-end)),
+        transparent);
+
+    -webkit-mask-image: $mask;
+    mask-image: $mask;
+  }
 }
 
 .slide {
