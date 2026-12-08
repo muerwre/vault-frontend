@@ -437,8 +437,9 @@ export const deriveDominantColor = (
 /**
  * The settings a node keeps, merged from the request over what it has.
  * Aura needs photos to show behind the page, so it only sticks to a song node
- * with at least one image. Defaults and unknown values are dropped, and `null`
- * means nothing is left to store.
+ * with at least one image; the full layout only sticks to a text node.
+ * Defaults and unknown values are dropped, and `null` means nothing is left
+ * to store.
  */
 export const resolveSettings = (
   type: NodeType,
@@ -459,6 +460,10 @@ export const resolveSettings = (
 
   if (layout === NODE_LAYOUTS.AURA && canAura) {
     settings.layout = NODE_LAYOUTS.AURA;
+  }
+
+  if (layout === NODE_LAYOUTS.FULL && type === NODE_TYPES.TEXT) {
+    settings.layout = NODE_LAYOUTS.FULL;
   }
 
   // set from the profile grid, never by the editor, so a save keeps it

@@ -21,7 +21,10 @@ import { ImageSlider } from './components/ImageSlider';
 import { SinglePhoto } from './components/SinglePhoto';
 import styles from './styles.module.scss';
 
-interface Props extends NodeComponentProps {}
+interface Props extends NodeComponentProps {
+  /** without the coloured card around it */
+  plain?: boolean;
+}
 
 const TextContent: FC<{ text: string }> = ({ text }) => {
   const html = useMemo(() => formatTextParagraphs(text), [text]);
@@ -90,7 +93,7 @@ const renderBlock = (
 };
 
 /** A text post's content: its blocks of text, photos, video and songs, in order. */
-const NodeTextBlock: FC<Props> = ({ node }) => {
+const NodeTextBlock: FC<Props> = ({ node, plain }) => {
   const background = useColorGradientFromString(node.title, 3, 2);
   const { isTablet } = useWindowSize();
   const askToLogIn = useAskToLogIn('song');
@@ -103,11 +106,19 @@ const NodeTextBlock: FC<Props> = ({ node }) => {
   return (
     <VideoPlayerProvider>
       <div
-        className={classNames(styles.text, { [styles.mixed]: isMixed })}
-        style={{ background }}
+        className={classNames(styles.text, {
+          [styles.mixed]: isMixed,
+          [styles.plain]: plain,
+        })}
+        style={plain ? undefined : { background }}
       >
         {blocks.map((block, index) => (
-          <div className={styles.block} key={index}>
+          <div
+            className={classNames(styles.block, {
+              [styles.block_text]: block.type === 'text',
+            })}
+            key={index}
+          >
             {renderBlock(block, isTablet, askToLogIn)}
           </div>
         ))}

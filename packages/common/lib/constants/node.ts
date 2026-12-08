@@ -60,11 +60,14 @@ export type FlowDisplayVariant =
 
 /**
  * How a node page is laid out. `aura` puts the photos behind the page as a
- * slideshow; only song nodes with at least one photo can use it.
+ * slideshow; only song nodes with at least one photo can use it. `full` puts
+ * a text node's title and text across the page, above the comments and the
+ * sidebar; only text nodes can use it.
  */
 export const NODE_LAYOUTS = {
   POST: 'post',
   AURA: 'aura',
+  FULL: 'full',
 } as const;
 
 export type NodeLayout = (typeof NODE_LAYOUTS)[keyof typeof NODE_LAYOUTS];

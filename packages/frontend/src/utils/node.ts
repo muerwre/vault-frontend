@@ -130,3 +130,7 @@ export const canHaveAura = (node: Pick<INode, 'type' | 'files'>): boolean =>
 /** Whether the node page renders as an aura rather than a regular post. */
 export const isAuraNode = (node: INode): boolean =>
   node.settings?.layout === NODE_LAYOUTS.AURA && canHaveAura(node);
+
+/** Whether a text node's title and text span the page above the comments. */
+export const isFullTextNode = (node: INode): boolean =>
+  node.type === NODE_TYPES.TEXT && node.settings?.layout === NODE_LAYOUTS.FULL;

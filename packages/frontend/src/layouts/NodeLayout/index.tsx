@@ -6,6 +6,7 @@ import { Card } from '~/components/common/Card';
 import { Container } from '~/components/common/Container';
 import { Footer } from '~/components/common/Footer';
 import { NodeScrollControl } from '~/components/node/NodeScrollControl';
+import { NodeTextBlock } from '~/components/node/NodeTextBlock';
 import { NodeTitle } from '~/components/node/NodeTitle';
 import { Dialog } from '~/constants/modal/dialog';
 import { SubmitBarRouter } from '~/containers/main/SubmitBarRouter';
@@ -17,7 +18,7 @@ import { useNodeBlocks } from '~/hooks/node/useNodeBlocks';
 import { useNodeCoverImage } from '~/hooks/node/useNodeCoverImage';
 import { useNodePermissions } from '~/hooks/node/useNodePermissions';
 import { useNodeContext } from '~/utils/context/NodeContextProvider';
-import { isLabNode } from '~/utils/node';
+import { isFullTextNode, isLabNode } from '~/utils/node';
 
 import styles from './styles.module.scss';
 
@@ -27,6 +28,7 @@ const NodeLayout = observer(() => {
   const { node, isLoading, update } = useNodeContext();
   const { head, block } = useNodeBlocks(node, isLoading);
   const [canEdit, canLike, canStar] = useNodePermissions(node);
+  const isFull = isFullTextNode(node);
   const { onLike, onStar, onPin, onLock, onEdit } = useNodeActions(
     node,
     update,
@@ -71,8 +73,14 @@ const NodeLayout = observer(() => {
             />
           </div>
 
+          {isFull && !node.deleted_at && (
+            <div className={styles.full}>
+              <NodeTextBlock node={node} isLoading={isLoading} plain />
+            </div>
+          )}
+
           <section>
-            <NodeBottomBlock commentsOrder="DESC" />
+            <NodeBottomBlock commentsOrder="DESC" withInline={!isFull} />
           </section>
 
           <Footer />

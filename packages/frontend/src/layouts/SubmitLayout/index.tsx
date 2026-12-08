@@ -212,7 +212,10 @@ const SubmitLayout: FC<Props> = observer(
               <div className={styles.pane}>
                 {HAS_FLOW_TOGGLE.includes(currentType) && <SubmitFlowToggle />}
 
-                {currentType === NODE_TYPES.AUDIO && <SubmitLayoutToggle />}
+                {(currentType === NODE_TYPES.AUDIO ||
+                  currentType === NODE_TYPES.TEXT) && (
+                  <SubmitLayoutToggle type={currentType} />
+                )}
 
                 <SubmitTags />
 

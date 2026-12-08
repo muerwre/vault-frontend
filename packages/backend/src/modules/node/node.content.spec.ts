@@ -647,5 +647,14 @@ describe('node content rules', () => {
     it('drops a stored aura once the photos are gone', () => {
       expect(resolveSettings('audio', [audio], undefined, aura)).toBeNull();
     });
+
+    it('keeps the full layout for a text node only', () => {
+      const full = { layout: 'full' as const };
+
+      expect(resolveSettings('text', [], full, null)).toEqual(full);
+      expect(resolveSettings('text', [], undefined, full)).toEqual(full);
+      expect(resolveSettings('audio', [audio, image], full, null)).toBeNull();
+      expect(resolveSettings('image', [image], full, null)).toBeNull();
+    });
   });
 });
