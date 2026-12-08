@@ -14,6 +14,7 @@ import { useImageModal } from '~/hooks/navigation/useImageModal';
 import markdown from '~/styles/common/markdown.module.scss';
 import { IBlock, IFile } from '~/types';
 import { formatTextParagraphs } from '~/utils/dom';
+import { hasImageSize } from '~/utils/image';
 import { VideoPlayerProvider } from '~/utils/providers/VideoPlayerProvider';
 
 import { ImageSlider } from './components/ImageSlider';
@@ -64,10 +65,12 @@ const renderBlock = (
     case 'text':
       return <TextContent text={block.text} />;
 
-    case 'images':
-      return block.files.length ? (
-        <ImagesContent files={block.files} mode={block.mode} />
+    case 'images': {
+      const files = block.files.filter(hasImageSize);
+      return files.length ? (
+        <ImagesContent files={files} mode={block.mode} />
       ) : null;
+    }
 
     case 'video':
       return <YoutubeEmbed url={block.url} big />;

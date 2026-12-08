@@ -30,7 +30,6 @@
     "color2k": "^1.2.4",
     "date-fns": "^2.4.1",
     "file-loader": "^6.2.0",
-    "flexbin": "^0.2.0",
     "formik": "^2.2.6",
     "insane": "^2.6.2",
     "lucide-react": "^1.78.0",

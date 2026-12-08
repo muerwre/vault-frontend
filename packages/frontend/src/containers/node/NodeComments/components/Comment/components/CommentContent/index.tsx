@@ -18,6 +18,7 @@ import { UploadType } from '~/constants/uploads';
 import { useAskToLogIn } from '~/hooks/auth/useAskToLogIn';
 import { IComment, IFile } from '~/types';
 import { formatCommentText, getPrettyDate } from '~/utils/dom';
+import { hasImageSize } from '~/utils/image';
 import { append, assocPath, path, reduce } from '~/utils/ramda';
 
 import { CommentEditingForm } from './components/CommentEditingForm';
@@ -73,10 +74,14 @@ const CommentContent: FC<Props> = memo(
       onDelete(!comment.deleted_at);
     }, [comment, onDelete]);
 
+    const images = useMemo(
+      () => (groupped.image ?? []).filter(hasImageSize),
+      [groupped],
+    );
+
     const onImageClick = useCallback(
-      (file: IFile) =>
-        onShowImageModal(groupped.image, groupped.image.indexOf(file)),
-      [onShowImageModal, groupped],
+      (file: IFile) => onShowImageModal(images, images.indexOf(file)),
+      [onShowImageModal, images],
     );
 
     const menu = useMemo(
@@ -131,9 +136,9 @@ const CommentContent: FC<Props> = memo(
               </Group>
             )}
 
-            {groupped.image && groupped.image.length > 0 && (
+            {images.length > 0 && (
               <div className={classnames(styles.block, styles.block_image)}>
-                <ImageGrid files={groupped.image} onClick={onImageClick} />
+                <ImageGrid files={images} onClick={onImageClick} />
               </div>
             )}
 

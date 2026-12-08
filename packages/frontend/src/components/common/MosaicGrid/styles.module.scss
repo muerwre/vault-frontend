@@ -1,0 +1,15 @@
+.grid {
+  position: relative;
+  width: 100%;
+}
+
+.cell {
+  position: absolute;
+  display: flex;
+
+  > * {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+}
