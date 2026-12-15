@@ -20,6 +20,7 @@ const PERMANENT = [
   /copyright/i,
   /account associated with this video has been terminated/i,
   /premieres in|live event will begin/i,
+  /available in your country|blocked it in your country|geo.?(?:restrict|bypass)/i,
 ];
 
 /** Signs that YouTube changed something yt-dlp has not caught up with. */

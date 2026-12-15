@@ -8,6 +8,9 @@ describe('classifyFailure', () => {
     "ERROR: [youtube] abc: Private video. Sign in if you've been granted access",
     'ERROR: [youtube] abc: Join this channel to get access to members-only content',
     'ERROR: [youtube] abc: Sign in to confirm your age. This video may be inappropriate for some users.',
+    'ERROR: [youtube] ozNEdMcWZvQ: The uploader has not made this video available in your country',
+    'ERROR: [youtube] abc: Video unavailable. The uploader has blocked it in your country',
+    'ERROR: [youtube] abc: This video is available in Germany only. You might want to use a VPN or a proxy server (with --geo-bypass)',
   ])('gives up on %p', (output) => {
     expect(classifyFailure(output)).toMatchObject({
       retryable: false,
