@@ -92,9 +92,10 @@ const DocumentCard: FC<Props> = ({
     [file, showReader],
   );
 
-  // The cover's own proportions set its width; see `.cover`.
+  // The cover's own proportions set its width and its main color fills it
+  // while the image loads; see `.cover`.
   const coverStyle = {
-    backgroundColor: metadata?.dominant_color,
+    '--cover-color': metadata?.dominant_color,
     '--cover-ratio':
       metadata?.cover && metadata.width && metadata.height
         ? metadata.width / metadata.height

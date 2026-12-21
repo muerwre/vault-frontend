@@ -1,7 +1,5 @@
 @import 'src/styles/variables';
 
-// A comment holding only documents is as tall as an empty one: its block
-// adds half a gap around the list.
 $card_height: $comment_height - $gap;
 
 .card {
@@ -33,26 +31,24 @@ $card_height: $comment_height - $gap;
 }
 
 .cover {
-  // Inside the card's padding, at a fixed height, so a card is no taller than
-  // its cover needs. As wide as the cover's proportions ask (2:3 when
-  // unknown), kept between half and the whole of its height.
   $cover_height: $card_height - $gap;
-  $cover_width: clamp(
-    #{$cover_height * 0.5},
-    calc(#{$cover_height} * var(--cover-ratio, 0.6667)),
-    #{$cover_height}
-  );
+  $cover_width: clamp(#{$cover_height * 0.5},
+      calc(#{$cover_height} * var(--cover-ratio, 0.6667)),
+      #{$cover_height});
+  $pages_width: 4px;
 
   flex: 0 0 $cover_width;
   width: $cover_width;
   height: $cover_height;
-  border-radius: $radius * 0.5;
-  overflow: hidden;
+  margin-right: $pages_width;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: $content_bg_light;
+  // rounded only at the spine: the pages meet the other edge
+  border-radius: 2px 0 0 2px;
+  background: var(--cover-color, #{$content_bg_light});
+  box-shadow: 1px 0 2px rgba(0, 0, 0, 0.4);
 
   // Out of the flow, so the image never sizes the card.
   img {
@@ -60,11 +56,32 @@ $card_height: $comment_height - $gap;
     inset: 0;
     width: 100%;
     height: 100%;
+    border-radius: inherit;
     object-fit: cover;
   }
 
   svg {
     opacity: 0.5;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    left: 100%;
+    width: $pages_width;
+    border-radius: 0 2px 2px 0;
+    pointer-events: none;
+    // two lines between pages, on whole pixels to stay sharp
+    background:
+      linear-gradient(90deg,
+        transparent 1px,
+        rgba(80, 70, 55, 0.45) 1px 2.5px,
+        transparent 2.5px 3px,
+        rgba(80, 70, 55, 0.45) 3px 4px,
+        transparent 4px),
+      linear-gradient(90deg, #f1ece2, #ddd5c6 60%, #a9a092);
   }
 }
 
