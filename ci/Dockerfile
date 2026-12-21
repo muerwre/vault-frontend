@@ -52,9 +52,19 @@ COPY packages/backend ./packages/backend
 # `...` builds @vault/common first, then the backend.
 RUN pnpm --filter @vault/backend... run build
 
-# A self-contained copy of the backend with production dependencies only,
-# @vault/common included as a real directory rather than a workspace symlink.
-RUN pnpm --filter @vault/backend deploy --legacy --prod --offline /out
+# The backend's production dependencies alone, from the lockfile. Not `pnpm
+# deploy`: without injected workspace packages it resolves versions anew, which
+# needs registry metadata the offline store does not have. Install scripts are
+# skipped because the root `prepare` runs husky, a dev dependency absent here;
+# no production dependency of the backend has one. `pnpm fetch` also unpacks
+# every package of every workspace into node_modules; that tree is dropped so
+# only what this install links ends up in the image.
+FROM deps AS backend-prod-deps
+COPY package.json ./
+COPY packages/common/package.json ./packages/common/
+COPY packages/backend/package.json ./packages/backend/
+RUN rm -rf node_modules \
+  && pnpm install --offline --frozen-lockfile --prod --ignore-scripts --filter @vault/backend...
 
 FROM ${NODE_IMAGE} AS backend
 
@@ -69,7 +79,11 @@ ENV NODE_ENV=production
 # The same working directory as the source tree's, so anything mounted beside
 # the app or resolved from its cwd (a `.env`) keeps its address.
 WORKDIR /app/packages/backend
-COPY --from=backend-build /out ./
+# The workspace layout as installed: the backend reaches @vault/common through
+# the symlink pnpm made, so common's build sits at its source-tree path.
+COPY --from=backend-prod-deps /app /app
+COPY --from=backend-build /app/packages/common/dist /app/packages/common/dist
+COPY --from=backend-build /app/packages/backend/dist ./dist
 
 # Uploads live outside the image; mount a volume here and point UPLOADS_PATH at
 # it, or every uploaded file is lost on redeploy.
