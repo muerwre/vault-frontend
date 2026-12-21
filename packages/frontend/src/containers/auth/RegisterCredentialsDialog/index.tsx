@@ -1,4 +1,4 @@
-import { FC, ReactElement, useCallback, useState } from 'react';
+import { ReactElement, useCallback, useState } from 'react';
 
 import { BetterScrollDialog } from '~/components/common/BetterScrollDialog';
 import { DialogTitle } from '~/components/common/DialogTitle';
@@ -33,13 +33,13 @@ export interface RegisterCredentialsDialogProps {
 const phrase = getRandomPhrase('REGISTER');
 
 /** Picks a username and password for a new account, then signs it in. */
-const RegisterCredentialsDialog: FC<RegisterCredentialsDialogProps> = ({
+const RegisterCredentialsDialog = ({
   onRequestClose,
   token,
   submit,
   overlay,
   isLoading,
-}) => {
+}: RegisterCredentialsDialogProps) => {
   useCloseOnEscape(onRequestClose);
   const { hideModal } = useModal();
   const auth = useAuthStore();

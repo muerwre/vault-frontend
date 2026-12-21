@@ -1,6 +1,5 @@
 import {
   createElement,
-  FC,
   memo,
   ReactNode,
   useCallback,
@@ -39,7 +38,7 @@ interface Props {
   onShowImageModal: (images: IFile[], index: number) => void;
 }
 
-const CommentContent: FC<Props> = memo(
+const CommentContent = memo(
   ({
     comment,
     nodeId,
@@ -50,7 +49,7 @@ const CommentContent: FC<Props> = memo(
     onDelete,
     onShowImageModal,
     prefix,
-  }) => {
+  }: Props) => {
     const [isEditing, setIsEditing] = useState(false);
     const askToLogIn = useAskToLogIn('song');
 

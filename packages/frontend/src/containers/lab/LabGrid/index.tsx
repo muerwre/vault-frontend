@@ -1,4 +1,4 @@
-import { FC, memo } from 'react';
+import { memo } from 'react';
 
 import { Hoverable } from '~/components/common/Hoverable';
 import { MasonryGrid } from '~/components/common/MasonryGrid';
@@ -23,7 +23,7 @@ const renderNode = (it: ILabNode) => (
   </Hoverable>
 );
 
-const LabGrid: FC<Props> = memo(() => {
+const LabGrid = memo(() => {
   const { nodes, hasMore, loadMore, search, setSearch, isLoading } =
     useLabContext();
 

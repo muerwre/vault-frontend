@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { observer } from 'mobx-react-lite';
 
 import { Card } from '~/components/common/Card';
@@ -20,7 +18,7 @@ type Props = {
   isLoadingStats: boolean;
 };
 
-const BorisLayout: FC<Props> = observer(({ title, stats, isLoadingStats }) => {
+const BorisLayout = observer(({ title, stats, isLoadingStats }: Props) => {
   const { isUser } = useAuthProvider();
 
   return (

@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import Tippy from '@tippyjs/react';
 import { PROFILE_NODES_VIEW, ProfileNodesView } from '@vault/common/constants';
@@ -75,7 +75,7 @@ const ABOUT_SIZES = {
 
 type Props = { username: string };
 
-const ProfileLayout: FC<Props> = observer(({ username }) => {
+const ProfileLayout = observer(({ username }: Props) => {
   const { user } = useUser();
   const { profile, isLoading, notFound, update } = useGetProfile(username);
   const canEdit = !!user.id && user.id === profile.id;

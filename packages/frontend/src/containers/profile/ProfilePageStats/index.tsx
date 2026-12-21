@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { StatsRow } from '~/components/common/StatsRow';
 import { SubTitle } from '~/components/common/SubTitle';
 
@@ -7,7 +5,7 @@ import styles from './styles.module.scss';
 
 interface Props {}
 
-const ProfilePageStats: FC<Props> = () => (
+const ProfilePageStats = () => (
   <div className={styles.wrap}>
     <SubTitle>Ачивментс</SubTitle>
 

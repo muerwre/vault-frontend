@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import Tippy from '@tippyjs/react';
 import classNames from 'classnames';
@@ -15,7 +15,7 @@ interface Props extends ButtonProps {
   extraIconTooltip?: string;
 }
 
-const MenuDots: FC<Props> = ({ extraIcon, extraIconTooltip, ...rest }) => {
+const MenuDots = ({ extraIcon, extraIconTooltip, ...rest }: Props) => {
   const extra = !!extraIcon && (
     <span className={styles.extra}>{extraIcon}</span>
   );

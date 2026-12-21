@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Footer } from '~/components/common/Footer';
 import { Group } from '~/components/common/Group';
 import { NodeNoComments } from '~/components/node/NodeNoComments';
@@ -9,7 +7,7 @@ import { useCommentContext } from '~/utils/context/CommentContextProvider';
 
 interface Props {}
 
-const BorisComments: FC<Props> = () => {
+const BorisComments = () => {
   const { isLoading, comments, onSaveComment } = useCommentContext();
 
   return (

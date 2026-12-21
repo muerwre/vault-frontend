@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { MAX_LIST_SONGS } from '@vault/common/constants';
 
 import { NodeAudioBlock } from '~/components/node/NodeAudioBlock';
@@ -8,7 +6,7 @@ import { NodeComponentProps } from '~/constants/node';
 
 import styles from './styles.module.scss';
 
-const LabAudio: FC<NodeComponentProps> = ({ node, isLoading }) => (
+const LabAudio = ({ node, isLoading }: NodeComponentProps) => (
   <Placeholder active={isLoading} width="100%" height={100}>
     <NodeAudioBlock
       node={node}

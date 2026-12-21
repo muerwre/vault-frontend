@@ -1,6 +1,6 @@
 import {
-  FC,
   MouseEventHandler,
+  PropsWithChildren,
   ReactChild,
   useContext,
   useEffect,
@@ -24,14 +24,14 @@ interface Props {
   width?: number;
   error?: string;
   is_loading?: boolean;
-  overlay?: JSX.Element;
+  overlay?: JSX.Element | null;
 
   onOverlayClick?: MouseEventHandler<HTMLDivElement>;
   onRefCapture?: (ref: any) => void;
   onClose?: () => void;
 }
 
-const BetterScrollDialog: FC<Props> = ({
+const BetterScrollDialog = ({
   children,
   header,
   footer,
@@ -41,7 +41,7 @@ const BetterScrollDialog: FC<Props> = ({
   onClose,
   is_loading,
   overlay = null,
-}) => {
+}: PropsWithChildren<Props>) => {
   const ref = useRef(null);
   const sharedBackdrop = useContext(DialogBackdropContext);
   const shownBackdrop = backdrop ?? sharedBackdrop;

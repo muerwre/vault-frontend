@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 
 import { NODE_PLACEMENT } from '@vault/common/constants';
 
@@ -14,11 +14,11 @@ export interface EditorCreateDialogProps extends DialogComponentProps {
   isInLab: boolean;
 }
 
-const EditorCreateDialog: FC<EditorCreateDialogProps> = ({
+const EditorCreateDialog = ({
   type,
   isInLab,
   onRequestClose,
-}) => {
+}: EditorCreateDialogProps) => {
   const isExist = useMemo(
     () => values(NODE_TYPES).some((el) => el === type),
     [type],

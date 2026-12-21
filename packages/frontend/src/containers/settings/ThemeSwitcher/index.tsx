@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import classNames from 'classnames';
 
@@ -15,7 +15,7 @@ import styles from './styles.module.scss';
 interface ThemeSwitcherProps {}
 
 /** Picks the theme; a logged-in user's pick is kept with their account. */
-const ThemeSwitcher: FC<ThemeSwitcherProps> = () => {
+const ThemeSwitcher = () => {
   const { theme, setTheme } = useTheme();
   const { isUser } = useAuth();
   const { setPreferences } = usePreferences();

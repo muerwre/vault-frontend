@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { CheckIcon } from 'lucide-react';
 
 import { Group } from '~/components/common/Group';
@@ -13,7 +11,7 @@ interface RestoreSuccessProps {
   onClick: () => void;
 }
 
-const RestoreSuccess: VFC<RestoreSuccessProps> = ({ username, onClick }) => (
+const RestoreSuccess = ({ username, onClick }: RestoreSuccessProps) => (
   <Group className={styles.shade}>
     <CheckIcon size={64} />
 

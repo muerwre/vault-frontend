@@ -1,4 +1,4 @@
-import { FC, ReactNode, useCallback } from 'react';
+import { ReactNode, useCallback } from 'react';
 
 import { SortableAudioGrid } from '~/components/sortable/SortableAudioGrid';
 import { UploadStatus } from '~/store/uploader/UploaderStore';
@@ -13,13 +13,13 @@ interface Props {
   outlined?: boolean;
 }
 
-const UploadAudioGrid: FC<Props> = ({
+const UploadAudioGrid = ({
   files,
   setFiles,
   locked,
   trailing,
   outlined,
-}) => {
+}: Props) => {
   const onMove = useCallback(
     (newFiles: IFile[]) => {
       setFiles(newFiles);

@@ -1,4 +1,4 @@
-import { FC, MouseEventHandler } from 'react';
+import { MouseEventHandler, PropsWithChildren } from 'react';
 
 import ReactDOM from 'react-dom';
 
@@ -8,7 +8,10 @@ type Props = {
   onOverlayClick: MouseEventHandler;
 };
 
-const ModalWrapper: FC<Props> = ({ children, onOverlayClick }) => {
+const ModalWrapper = ({
+  children,
+  onOverlayClick,
+}: PropsWithChildren<Props>) => {
   return ReactDOM.createPortal(
     <div className={styles.fixed}>
       <div className={styles.overlay} onClick={onOverlayClick} />

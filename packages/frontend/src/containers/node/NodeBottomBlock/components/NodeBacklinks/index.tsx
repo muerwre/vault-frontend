@@ -1,4 +1,4 @@
-import { createElement, FC, useMemo } from 'react';
+import { createElement, useMemo } from 'react';
 
 import { Card } from '~/components/common/Card';
 import { SubTitle } from '~/components/common/SubTitle';
@@ -17,7 +17,7 @@ interface NodeBacklinksProps {
   list?: NodeBackLink[];
 }
 
-const NodeBacklinks: FC<NodeBacklinksProps> = ({ list }) => {
+const NodeBacklinks = ({ list }: NodeBacklinksProps) => {
   const validBacklinks = useMemo(
     () => (list || []).filter((it) => it.provider && it.link),
     [list],

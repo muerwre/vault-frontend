@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Filler } from '~/components/common/Filler';
 import { Group } from '~/components/common/Group';
 import { Padder } from '~/components/common/Padder';
@@ -26,7 +24,7 @@ interface Props {
   withInline?: boolean;
 }
 
-const NodeBottomBlock: FC<Props> = ({ commentsOrder, withInline = true }) => {
+const NodeBottomBlock = ({ commentsOrder, withInline = true }: Props) => {
   const { node, isLoading, backlinks } = useNodeContext();
   const {
     comments,

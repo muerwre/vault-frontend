@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import classNames from 'classnames';
 
@@ -14,7 +14,7 @@ interface Props {
 }
 
 /** A pill on a background coloured by its text. */
-const ColorTag: FC<Props> = ({ text, children, className }) => {
+const ColorTag = ({ text, children, className }: PropsWithChildren<Props>) => {
   const backgroundColor = useColorFromString(text.toLowerCase());
 
   return (

@@ -1,4 +1,4 @@
-import { Fragment, VFC } from 'react';
+import { Fragment } from 'react';
 
 import { useSSRLoadingIndicator } from '~/hooks/dom/useSSRLoadingIndicator';
 
@@ -6,7 +6,7 @@ import styles from './styles.module.scss';
 
 interface LoadingProgressProps {}
 
-const LoadingProgress: VFC<LoadingProgressProps> = () => {
+const LoadingProgress = () => {
   const shown = useSSRLoadingIndicator(700);
 
   return shown ? (

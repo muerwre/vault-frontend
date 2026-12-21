@@ -1,4 +1,4 @@
-import { FC, ReactNode, useCallback } from 'react';
+import { ReactNode, useCallback } from 'react';
 
 import classNames from 'classnames';
 import { ChevronRightIcon, CornerDownLeftIcon } from 'lucide-react';
@@ -20,7 +20,7 @@ interface Props {
   onSelect: (val: string) => void;
 }
 
-const TagAutocompleteRow: FC<Props> = ({ selected, type, title, onSelect }) => {
+const TagAutocompleteRow = ({ selected, type, title, onSelect }: Props) => {
   const onClick = useCallback(() => onSelect(title), [title, onSelect]);
 
   return (

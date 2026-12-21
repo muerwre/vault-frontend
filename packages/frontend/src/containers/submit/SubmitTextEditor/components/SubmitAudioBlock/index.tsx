@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 import { EighthNotesIcon } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
@@ -17,8 +15,8 @@ import { BlockEditorProps } from '../../types';
 import styles from './styles.module.scss';
 
 /** A track list, uploaded like a song post's but without covers. */
-const SubmitAudioBlock: FC<BlockEditorProps<IBlockAudio>> = observer(
-  ({ block, onChange, left, onUploading }) => {
+const SubmitAudioBlock = observer(
+  ({ block, onChange, left, onUploading }: BlockEditorProps<IBlockAudio>) => {
     const { uploader, isFull } = useBlockUploader(
       block,
       UploadType.Audio,

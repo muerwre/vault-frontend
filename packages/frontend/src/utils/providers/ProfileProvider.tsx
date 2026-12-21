@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { EMPTY_USER } from '~/constants/auth';
 import { useGetProfile } from '~/hooks/profile/useGetProfile';
@@ -18,10 +18,10 @@ const ProfileContext = createContext<ProfileContextValue>({
   isLoading: false,
 });
 
-export const ProfileProvider: FC<ProfileProviderProps> = ({
+export const ProfileProvider = ({
   children,
   username,
-}) => {
+}: PropsWithChildren<ProfileProviderProps>) => {
   const { profile, isLoading } = useGetProfile(username);
 
   return (

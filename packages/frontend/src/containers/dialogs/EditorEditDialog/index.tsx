@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -16,8 +16,8 @@ export interface EditorEditDialogProps extends DialogComponentProps {
   nodeId: number;
 }
 
-const EditorEditDialog: FC<EditorEditDialogProps> = observer(
-  ({ nodeId, onRequestClose }) => {
+const EditorEditDialog = observer(
+  ({ nodeId, onRequestClose }: EditorEditDialogProps) => {
     const { node, isLoading } = useLoadNode(nodeId);
     const updateNode = useUpdateNode(nodeId);
 

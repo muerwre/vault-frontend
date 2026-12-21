@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 
 import { Container } from '~/components/common/Container';
@@ -13,7 +11,7 @@ import styles from './styles.module.scss';
 
 interface WelcomeSlideProps {}
 
-const WelcomeSlide: FC<WelcomeSlideProps> = () => {
+const WelcomeSlide = () => {
   const { isUser } = useAuth();
   return (
     <WelcomeSlideWrapper color="#403344">

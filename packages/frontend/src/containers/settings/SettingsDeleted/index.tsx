@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { SearchIcon } from 'lucide-react';
 
 import { Filler } from '~/components/common/Filler';
@@ -14,7 +12,7 @@ import styles from './styles.module.scss';
 
 interface SettingsDeletedProps {}
 
-const SettingsDeleted: VFC<SettingsDeletedProps> = () => {
+const SettingsDeleted = () => {
   const { nodes } = useFlowStore();
 
   return (

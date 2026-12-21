@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Group } from '~/components/common/Group';
 import { Button } from '~/components/input/Button';
 import { ERROR_LITERAL } from '~/constants/errors';
@@ -11,7 +9,7 @@ interface Props {
   error: string;
 }
 
-const ProfileAccountsError: FC<Props> = ({ onClose, error }) => (
+const ProfileAccountsError = ({ onClose, error }: Props) => (
   <div className={styles.wrap}>
     <Group className={styles.content}>
       <div className={styles.title}>О НЕТ!</div>

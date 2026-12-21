@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { ProfileNodesView } from '@vault/common/constants';
 import classNames from 'classnames';
 import { SettingsIcon } from 'lucide-react';
@@ -27,13 +25,13 @@ interface Props {
  * screen like the player, and above it while it shows. Pages with it leave
  * room at the bottom for it and the player.
  */
-const ProfileControlsBar: FC<Props> = ({
+const ProfileControlsBar = ({
   view,
   onChangeView,
   canSwitchView,
   onSettings,
   search,
-}) => (
+}: Props) => (
   <div className={classNames(styles.bar)}>
     <Button
       type="button"

@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -12,14 +12,14 @@ interface InputWrapperProps {
   compact?: boolean;
 }
 
-const InputWrapper: FC<InputWrapperProps> = ({
+const InputWrapper = ({
   children,
   notEmpty,
   title,
   focused,
   error,
   compact,
-}) => (
+}: PropsWithChildren<InputWrapperProps>) => (
   <div
     className={classNames(styles.content, {
       [styles.has_error]: !!error,

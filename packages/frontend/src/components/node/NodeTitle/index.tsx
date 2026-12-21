@@ -1,4 +1,4 @@
-import { memo, VFC } from 'react';
+import { memo } from 'react';
 
 import Tippy from '@tippyjs/react';
 import classNames from 'classnames';
@@ -43,7 +43,7 @@ interface Props {
   onEdit: () => void;
 }
 
-const NodeTitle: VFC<Props> = memo(
+const NodeTitle = memo(
   ({
     title,
     username,
@@ -67,7 +67,7 @@ const NodeTitle: VFC<Props> = memo(
     onLike,
     onLock,
     onEdit,
-  }) => {
+  }: Props) => {
     return (
       <div className={classNames(styles.wrap)}>
         <div className={styles.content}>

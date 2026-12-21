@@ -1,4 +1,4 @@
-import { FC, MouseEventHandler } from 'react';
+import { MouseEventHandler } from 'react';
 
 import classNames from 'classnames';
 
@@ -19,7 +19,7 @@ interface Props {
   onClick?: MouseEventHandler;
 }
 
-const NodeHorizontalCard: FC<Props> = ({ node, hasNew, onClick }) => (
+const NodeHorizontalCard = ({ node, hasNew, onClick }: Props) => (
   <Anchor
     key={node.id}
     className={styles.item}

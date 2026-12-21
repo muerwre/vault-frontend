@@ -82,8 +82,8 @@ const noop = () => {};
  * flow/lab choice and submit button. On mobile, the title tops the main zone
  * and the rest follows the content.
  */
-const SubmitLayout: FC<Props> = observer(
-  ({ initial, type, onSubmit, onSwitchType, onCancel }) => {
+const SubmitLayout = observer(
+  ({ initial, type, onSubmit, onSwitchType, onCancel }: Props) => {
     const { isTablet } = useWindowSize();
 
     const { current: initialNode } = useRef(initial);

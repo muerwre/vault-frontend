@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import classNames from 'classnames';
 import { createPortal } from 'react-dom';
@@ -20,7 +20,7 @@ interface Props {
  * The node's photos behind the first screen, crossfading one into the next.
  * Fades out as that screen scrolls away.
  */
-const AuraBackdrop: FC<Props> = ({ images }) => {
+const AuraBackdrop = ({ images }: Props) => {
   const [current, setCurrent] = useState(0);
   // the page is pre-rendered, where there is no body to portal into
   const [isMounted, setIsMounted] = useState(false);

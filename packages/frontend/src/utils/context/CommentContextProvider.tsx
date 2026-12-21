@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { IComment, IFile } from '~/types';
 
@@ -28,10 +28,10 @@ const CommentContext = createContext<CommentProviderProps>({
   onDeleteComment: () => {},
 });
 
-export const CommentContextProvider: FC<CommentProviderProps> = ({
+export const CommentContextProvider = ({
   children,
   ...contextValue
-}) => {
+}: PropsWithChildren<CommentProviderProps>) => {
   return (
     <CommentContext.Provider value={contextValue}>
       {children}

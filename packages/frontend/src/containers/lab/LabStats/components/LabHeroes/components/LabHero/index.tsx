@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { Group } from '~/components/common/Group';
 import { StarFilledIcon } from '~/components/icons';
@@ -15,7 +15,7 @@ interface Props {
   isLoading?: boolean;
 }
 
-const LabHero: FC<Props> = ({ node, isLoading }) => {
+const LabHero = ({ node, isLoading }: Props) => {
   const { push } = useNavigation();
   const onClick = useCallback(() => {
     push(URLS.NODE_URL(node?.id));

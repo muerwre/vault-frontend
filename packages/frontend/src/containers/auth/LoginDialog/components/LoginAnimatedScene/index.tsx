@@ -1,4 +1,4 @@
-import { FC, memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
 import { throttle } from 'throttle-debounce';
 
@@ -48,7 +48,7 @@ const layers: Layer[] = [
   },
 ];
 
-const LoginAnimatedScene: FC<LoginSceneProps> = memo(() => {
+const LoginAnimatedScene = memo(() => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
   const imageRefs = useRef<Array<SVGImageElement | null>>([]);
@@ -127,7 +127,9 @@ const LoginAnimatedScene: FC<LoginSceneProps> = memo(() => {
 
         {layers.map((it) => (
           <image
-            ref={(it) => imageRefs.current.push(it)}
+            ref={(it) => {
+              imageRefs.current.push(it);
+            }}
             key={it.src}
             href={it.src}
             width={it.width}

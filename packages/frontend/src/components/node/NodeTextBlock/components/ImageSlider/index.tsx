@@ -1,4 +1,4 @@
-import { CSSProperties, FC, useCallback, useRef, useState } from 'react';
+import { CSSProperties, useCallback, useRef, useState } from 'react';
 
 import classNames from 'classnames';
 import { Navigation } from 'swiper/modules';
@@ -30,7 +30,7 @@ interface Props {
  * next one shows at the right and invites a swipe. A side where a photo is
  * cut off fades out. A click opens the viewer.
  */
-const ImageSlider: FC<Props> = ({ files, onClick, bleed = 0 }) => {
+const ImageSlider = ({ files, onClick, bleed = 0 }: Props) => {
   // outside the slider, so its fading edges don't fade them too
   const prevRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLDivElement>(null);

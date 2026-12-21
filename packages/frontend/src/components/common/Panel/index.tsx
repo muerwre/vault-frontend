@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes } from 'react';
+import { HTMLAttributes, PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -9,13 +9,13 @@ type Props = HTMLAttributes<HTMLDivElement> & {
   stretchy?: boolean;
 };
 
-const Panel: FC<Props> = ({
+const Panel = ({
   className,
   children,
   seamless,
   stretchy,
   ...props
-}) => (
+}: PropsWithChildren<Props>) => (
   <div
     className={classNames(styles.panel, className, { seamless, stretchy })}
     {...props}

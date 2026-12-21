@@ -1,9 +1,7 @@
-import { FC } from 'react';
-
 import { PreferenceToggle } from '~/containers/auth/PreferenceToggle';
 
 /** The shelf tab: book search and downloads. */
-const ShelfToggle: FC = () => (
+const ShelfToggle = () => (
   <PreferenceToggle
     preference="shelf"
     title="Книжный червь"

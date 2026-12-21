@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { observer } from 'mobx-react-lite';
 import { InferGetStaticPropsType } from 'next';
 
@@ -46,7 +44,7 @@ export const getStaticProps = async () => {
 
 type Props = InferGetStaticPropsType<typeof getStaticProps>;
 
-const FlowPage: FC<Props> = observer(({ fallbackData }) => {
+const FlowPage = observer(({ fallbackData }: Props) => {
   useGlobalLoader();
 
   return (

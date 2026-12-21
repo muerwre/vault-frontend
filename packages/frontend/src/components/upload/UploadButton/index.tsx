@@ -1,4 +1,4 @@
-import { ChangeEvent, FC, useCallback, ReactNode } from 'react';
+import { ChangeEvent, ReactNode, useCallback } from 'react';
 
 import { PlusIcon } from 'lucide-react';
 
@@ -19,12 +19,12 @@ type Props = IEditorComponentProps & {
   label?: string;
 };
 
-const UploadButton: FC<Props> = ({
+const UploadButton = ({
   accept = 'image/*',
   icon = <PlusIcon size={24} />,
   type = UploadType.Image,
   label,
-}) => {
+}: Props) => {
   const { uploadFiles } = useUploaderContext()!;
   const { values } = useNodeFormContext();
 

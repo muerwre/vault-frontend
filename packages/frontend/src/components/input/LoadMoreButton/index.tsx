@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Button } from '~/components/input/Button';
 
 import styles from './styles.module.scss';
@@ -9,7 +7,7 @@ interface LoadMoreButtonProps {
   onClick?: () => void;
 }
 
-const LoadMoreButton: FC<LoadMoreButtonProps> = ({ isLoading, onClick }) => (
+const LoadMoreButton = ({ isLoading, onClick }: LoadMoreButtonProps) => (
   <Button
     color="flat"
     onClick={onClick}

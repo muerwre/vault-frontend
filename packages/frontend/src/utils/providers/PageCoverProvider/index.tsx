@@ -1,4 +1,10 @@
-import { createContext, FC, useContext, useState, useEffect } from 'react';
+import {
+  createContext,
+  PropsWithChildren,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 
 import classNames from 'classnames';
 import { createPortal } from 'react-dom';
@@ -21,7 +27,7 @@ const CoverContext = createContext<CoverContextValue>({
   setKeepOnMobile: () => {},
 });
 
-const PageCoverProvider: FC = ({ children }) => {
+const PageCoverProvider = ({ children }: PropsWithChildren) => {
   const [cover, setCover] = useState<IFile | null>(null);
   const [keepOnMobile, setKeepOnMobile] = useState(false);
 

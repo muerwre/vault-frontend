@@ -1,11 +1,9 @@
-import { FC } from 'react';
-
 import { NodeTags } from '~/components/node/NodeTags';
 import { useTagContext } from '~/utils/context/TagsContextProvider';
 
 interface Props {}
 
-const NodeTagsBlock: FC<Props> = () => {
+const NodeTagsBlock = () => {
   const {
     tags,
     canAppend,

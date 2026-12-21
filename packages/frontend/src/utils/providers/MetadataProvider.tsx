@@ -1,4 +1,4 @@
-import { createContext, FC, useContext, useEffect } from 'react';
+import { createContext, PropsWithChildren, useContext, useEffect } from 'react';
 
 import { observer, useLocalObservable } from 'mobx-react-lite';
 
@@ -24,7 +24,7 @@ const fetchItems = async (ids: string[]) => {
   return metadata.items;
 };
 
-export const MetadataProvider: FC = observer(({ children }) => {
+export const MetadataProvider = observer(({ children }: PropsWithChildren) => {
   const { metadata, enqueue, queue, pending, watch } = useLocalObservable(
     () => new MetadataStore(fetchItems),
   );

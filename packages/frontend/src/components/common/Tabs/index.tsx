@@ -1,4 +1,10 @@
-import { createContext, FC, useContext, useMemo, useState, VFC } from 'react';
+import {
+  createContext,
+  PropsWithChildren,
+  useContext,
+  useMemo,
+  useState,
+} from 'react';
 
 import classNames from 'classnames';
 
@@ -13,7 +19,7 @@ const TabContext = createContext({
   setActiveTab: (activeTab: number) => {},
 });
 
-const HorizontalList: VFC<TabProps> = ({ items }) => {
+const HorizontalList = ({ items }: TabProps) => {
   const { activeTab, setActiveTab } = useContext(TabContext);
 
   return (
@@ -33,7 +39,7 @@ const HorizontalList: VFC<TabProps> = ({ items }) => {
   );
 };
 
-const Content: FC<any> = ({ children }) => {
+const Content = ({ children }: PropsWithChildren<any>) => {
   const { activeTab } = useContext(TabContext);
   const notEmptyChildren = useMemo(() => {
     if (!Array.isArray(children)) {

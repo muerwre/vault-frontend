@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import classNames from 'classnames';
 
@@ -18,13 +18,13 @@ interface Props {
  * What a content zone shows before its first item: fills the zone and
  * centres an icon, a line or two and the way to add something.
  */
-const SubmitEmptyState: FC<Props> = ({
+const SubmitEmptyState = ({
   icon,
   title,
   hint,
   children,
   vertical,
-}) => (
+}: PropsWithChildren<Props>) => (
   <div className={styles.wrap}>
     {!!icon && <div className={styles.icon}>{icon}</div>}
     {!!title && <div className={styles.title}>{title}</div>}

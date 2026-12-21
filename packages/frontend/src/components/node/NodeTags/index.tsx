@@ -1,4 +1,4 @@
-import { FC, memo } from 'react';
+import { memo } from 'react';
 
 import { Tags } from '~/containers/tags/Tags';
 import { ITag } from '~/types';
@@ -12,8 +12,15 @@ interface Props {
   onTagDelete?: (id: ITag['ID']) => void;
 }
 
-const NodeTags: FC<Props> = memo(
-  ({ is_editable, is_deletable, tags, onChange, onTagClick, onTagDelete }) => {
+const NodeTags = memo(
+  ({
+    is_editable,
+    is_deletable,
+    tags,
+    onChange,
+    onTagClick,
+    onTagDelete,
+  }: Props) => {
     return (
       <Tags
         tags={tags}

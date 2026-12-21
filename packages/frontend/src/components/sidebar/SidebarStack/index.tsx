@@ -1,6 +1,5 @@
 import {
   createContext,
-  FC,
   PropsWithChildren,
   useCallback,
   useContext,
@@ -30,7 +29,7 @@ const SidebarStackContext = createContext<SidebarStackContextValue>({
   closeAllTabs: () => {},
 });
 
-const SidebarCards: FC = ({ children }) => {
+const SidebarCards = ({ children }: PropsWithChildren) => {
   const { activeTab } = useStackContext();
 
   const nonEmptyChildren = useMemo(() => {

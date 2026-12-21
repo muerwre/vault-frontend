@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { apiRestoreCode } from '~/api/auth';
 import { Group } from '~/components/common/Group';
@@ -19,10 +19,10 @@ type RestorePasswordDialogProps = DialogComponentProps & {
   code: string;
 };
 
-const RestorePasswordDialog: FC<RestorePasswordDialogProps> = ({
+const RestorePasswordDialog = ({
   onRequestClose,
   code,
-}) => {
+}: RestorePasswordDialogProps) => {
   useCloseOnEscape(onRequestClose);
 
   const { codeUser, isLoading, error } = useRestoreCode(code);

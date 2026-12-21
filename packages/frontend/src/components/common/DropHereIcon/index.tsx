@@ -1,12 +1,10 @@
-import { FC } from 'react';
-
 import { SVGProps } from '~/utils/types';
 
 import styles from './styles.module.scss';
 
 interface Props extends SVGProps {}
 
-const DropHereIcon: FC<Props> = ({ ...rest }) => (
+const DropHereIcon = ({ ...rest }: Props) => (
   <svg viewBox="0 0 24 24" stroke="none" {...rest}>
     <path d="M18,15v3H6v-3H4v3c0,1.1,0.9,2,2,2h12c1.1,0,2-0.9,2-2v-3H18z" />
 

@@ -56,92 +56,88 @@ process.env.NEXT_PUBLIC_BOT_USERNAME = (
   rootEnv.TELEGRAM_BOT_USERNAME || ''
 ).replace(/^@/, '');
 
-/** used to transpile UMD and CJS modules */
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 });
-const withTM = require('next-transpile-modules')([
-  'ramda',
-  '@v9v/ts-react-telegram-login',
-]);
 
-module.exports = withBundleAnalyzer(
-  withTM({
-    output: 'standalone',
-    experimental: {
-      // Dependencies are hoisted to the monorepo root, outside this package.
-      // Tracing from the root puts them into the standalone output; from here
-      // they would be left out and the server would fail to start.
-      outputFileTracingRoot: join(__dirname, '../..'),
-    },
-    webpack(config) {
-      // foliate-js exports its modules by a `./*.js` pattern, which this webpack
-      // can't resolve. Node can, so the package is found here and aliased.
-      config.resolve.alias['foliate-js'] = dirname(
-        require.resolve('foliate-js/view.js'),
-      );
+module.exports = withBundleAnalyzer({
+  output: 'standalone',
+  /** UMD and CJS modules, compiled with the app's own code */
+  transpilePackages: ['ramda', '@v9v/ts-react-telegram-login'],
+  experimental: {
+    // Dependencies resolve through the monorepo root, where pnpm keeps them
+    // (node_modules/.pnpm). Tracing from the root puts them into the
+    // standalone output; from here they would be left out and the server
+    // would fail to start.
+    outputFileTracingRoot: join(__dirname, '../..'),
+  },
+  webpack(config) {
+    // foliate-js exports its modules by a `./*.js` pattern, which this webpack
+    // can't resolve. Node can, so the package is found here and aliased.
+    config.resolve.alias['foliate-js'] = dirname(
+      require.resolve('foliate-js/view.js'),
+    );
 
-      return config;
-    },
+    return config;
+  },
 
-    /** rewrite old-style node paths */
-    async rewrites() {
-      return [
-        {
-          // everything except 'post' is for backwards compatibility here
-          source: '/(post|photo|blog|song|video|cell):id',
-          destination: '/node/:id',
-        },
-        {
-          source: '/@:username',
-          destination: '/profile/:username',
-        },
-      ];
-    },
+  /** rewrite old-style node paths */
+  async rewrites() {
+    return [
+      {
+        // everything except 'post' is for backwards compatibility here
+        source: '/(post|photo|blog|song|video|cell):id',
+        destination: '/node/:id',
+      },
+      {
+        source: '/@:username',
+        destination: '/profile/:username',
+      },
+    ];
+  },
 
-    /** profiles live on /@username; older addresses lead there */
-    async redirects() {
-      return [
-        {
-          source: '/~:username',
-          destination: '/@:username',
-          permanent: true,
-        },
-        {
-          source: '/profile/:username',
-          destination: '/@:username',
-          permanent: true,
-        },
-      ];
-    },
+  /** profiles live on /@username; older addresses lead there */
+  async redirects() {
+    return [
+      {
+        source: '/~:username',
+        destination: '/@:username',
+        permanent: true,
+      },
+      {
+        source: '/profile/:username',
+        destination: '/@:username',
+        permanent: true,
+      },
+    ];
+  },
 
-    /** don't try to optimize fonts */
-    optimizeFonts: false,
-    images: {
-      remotePatterns: [
-        {
-          // Uploads on any vault48.org host (production, unstable, tunnel).
-          // Image hosts are fixed at build time, unlike the site's address.
-          protocol: 'https',
-          hostname: 'vault48.org',
-          pathname: '/static/**',
-        },
-        {
-          protocol: 'https',
-          hostname: '**.vault48.org',
-          pathname: '/static/**',
-        },
-        {
-          protocol: 'https',
-          hostname: '*.ytimg.com',
-          pathname: '/**',
-        },
-        {
-          protocol: 'http',
-          hostname: 'localhost',
-          pathname: '/**',
-        },
-      ],
-    },
-  }),
-);
+  /** don't try to optimize fonts */
+  optimizeFonts: false,
+  images: {
+    remotePatterns: [
+      {
+        // Uploads on any vault48.org host (production, unstable, tunnel).
+        // Image hosts are fixed at build time, unlike the site's address.
+        protocol: 'https',
+        hostname: 'vault48.org',
+        pathname: '/static/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.vault48.org',
+        pathname: '/static/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.ytimg.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        pathname: '/**',
+      },
+    ],
+  },
+});

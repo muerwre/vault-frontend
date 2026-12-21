@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -8,7 +8,7 @@ interface Props {
   className?: string;
 }
 
-const Container: FC<Props> = ({ className, children }) => (
+const Container = ({ className, children }: PropsWithChildren<Props>) => (
   <div className={classNames(styles.container, className)}>{children}</div>
 );
 

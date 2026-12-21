@@ -1,4 +1,4 @@
-import { FC, useCallback, useState, VFC } from 'react';
+import { useCallback, useState } from 'react';
 
 import { PlusIcon } from 'lucide-react';
 
@@ -40,12 +40,12 @@ const List = () => {
   );
 };
 
-const Form: FC<{ onCancel: () => void }> = ({ onCancel }) => {
+const Form = ({ onCancel }: { onCancel: () => void }) => {
   const { create: submit } = useNotesContext();
   return <NoteCreationForm onSubmit={submit} onCancel={onCancel} />;
 };
 
-const SettingsNotes: VFC<SettingsNotesProps> = () => {
+const SettingsNotes = () => {
   const [formIsShown, setFormIsShown] = useState(false);
 
   return (

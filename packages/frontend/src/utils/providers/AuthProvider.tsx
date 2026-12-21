@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -22,7 +22,7 @@ const AuthContext = createContext<AuthProviderContextType>({
   fetched: false,
 });
 
-export const AuthProvider: FC = observer(({ children }) => {
+export const AuthProvider = observer(({ children }: PropsWithChildren) => {
   const value = useAuth();
 
   useOauthEventListeners();

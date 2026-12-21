@@ -1,8 +1,8 @@
 import {
   ButtonHTMLAttributes,
   DetailedHTMLProps,
-  FC,
   memo,
+  PropsWithChildren,
   ReactNode,
   useMemo,
 } from 'react';
@@ -41,7 +41,7 @@ type IButtonProps = DetailedHTMLProps<
   loading?: boolean;
 };
 
-const Button: FC<IButtonProps> = memo(
+const Button = memo(
   ({
     className = '',
     color = 'primary',
@@ -58,7 +58,7 @@ const Button: FC<IButtonProps> = memo(
     round,
     loading,
     ...props
-  }) => {
+  }: PropsWithChildren<IButtonProps>) => {
     const computedClassName = useMemo(
       () =>
         classnames(styles.button, className, styles[size], styles[color], {

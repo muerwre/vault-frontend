@@ -1,4 +1,4 @@
-import { FC, FormEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 
 import { SHELF_SEARCH_MIN_LENGTH } from '@vault/common/constants';
 import type { IBookRelease, IBookSearchResult } from '@vault/common/types';
@@ -35,7 +35,7 @@ const save = (blob: Blob, fileName: string) => {
  * which reaches catalogs members cannot. Catalogs are slow, so a search may
  * take up to a minute.
  */
-const ShelfSearch: FC = () => {
+const ShelfSearch = () => {
   const [input, setInput] = useState('');
   const [searched, setSearched] = useState('');
   /** Bumped by every press, so the same text searches again. */

@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import classNames from 'classnames';
 
@@ -13,7 +13,7 @@ interface Props {
   count?: number;
 }
 
-const NodeNoComments: FC<Props> = ({ loading = false, count = 3 }) => {
+const NodeNoComments = ({ loading = false, count = 3 }: Props) => {
   const items = useMemo(
     () =>
       [...new Array(count)].map((_, i) => (

@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Avatar } from '~/components/common/Avatar';
 import { Card } from '~/components/common/Card';
 import { Placeholder } from '~/components/placeholders/Placeholder';
@@ -20,7 +18,7 @@ interface Props {
  * The profile beside its flow cells, as rows of the card around it: who it
  * is, the description, then each entry of additional info.
  */
-const ProfilePageLeft: FC<Props> = ({ username, profile, isLoading }) => (
+const ProfilePageLeft = ({ username, profile, isLoading }: Props) => (
   <>
     <Card.Row className={styles.top} seamless>
       <Avatar

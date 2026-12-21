@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect, useRef } from 'react';
+import { PropsWithChildren, ReactNode, useEffect, useRef } from 'react';
 
 import { clearAllBodyScrollLocks, disableBodyScroll } from 'body-scroll-lock';
 
@@ -12,12 +12,12 @@ interface Props {
   backdrop?: ReactNode;
 }
 
-const SidebarWrapper: FC<Props> = ({
+const SidebarWrapper = ({
   children,
   onClose,
   closeOnBackdropClick = true,
   backdrop,
-}) => {
+}: PropsWithChildren<Props>) => {
   const ref = useRef<HTMLDivElement>(null);
 
   useCloseOnEscape(onClose);

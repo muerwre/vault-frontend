@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 
 import styles from './styles.module.scss';
@@ -8,8 +6,8 @@ interface LoginStaticSceneProps {
   scene?: 'clouds' | 'nowhere';
 }
 
-const LoginStaticScene: FC<LoginStaticSceneProps> = ({ scene = 'login' }) => (
-  <div className={classNames(styles.scene, styles[scene])} />
+const LoginStaticScene = ({ scene }: LoginStaticSceneProps) => (
+  <div className={classNames(styles.scene, scene && styles[scene])} />
 );
 
 export { LoginStaticScene };

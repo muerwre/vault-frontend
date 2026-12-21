@@ -1,4 +1,4 @@
-import { FC, createElement, Suspense, useMemo } from 'react';
+import { createElement, Suspense, useMemo } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -13,7 +13,7 @@ import { has } from '~/utils/ramda';
 
 type Props = {};
 
-const Modal: FC<Props> = observer(() => {
+const Modal = observer(() => {
   const { current, hide, props } = useModalStore();
   const isOpen = Boolean(current);
 

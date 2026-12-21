@@ -1,4 +1,4 @@
-import { FC, FormEvent, ReactNode, useCallback, useState } from 'react';
+import { FormEvent, ReactNode, useCallback, useState } from 'react';
 
 import classNames from 'classnames';
 import { PencilIcon } from 'lucide-react';
@@ -66,7 +66,7 @@ interface Props {
  * The big card of the profile page. An empty one shrinks to a single cell
  * whatever size was saved; while editing, the size being picked is previewed.
  */
-const ProfileAboutCard: FC<Props> = ({
+const ProfileAboutCard = ({
   about,
   display,
   sizeClassNames,
@@ -74,7 +74,7 @@ const ProfileAboutCard: FC<Props> = ({
   placeholder,
   canEdit,
   onSaved,
-}) => {
+}: Props) => {
   const [isEditing, setIsEditing] = useState(false);
   const [text, setText] = useState('');
   const [pendingDisplay, setPendingDisplay] = useState<FlowDisplayVariant>(

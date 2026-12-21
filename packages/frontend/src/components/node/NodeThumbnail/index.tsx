@@ -1,4 +1,4 @@
-import { FC, memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { NodePlacement } from '@vault/common/constants';
 import classNames from 'classnames';
@@ -44,7 +44,7 @@ const getTitleLetters = (title?: string): string => {
     : words[0].substr(0, 2).toUpperCase();
 };
 
-const NodeThumbnail: FC<NodeThumbnailProps> = memo(({ item }) => {
+const NodeThumbnail = memo(({ item }: NodeThumbnailProps) => {
   const onClick = useGotoNode(item.id);
   const [is_loaded, setIsLoaded] = useState(false);
   const [width, setWidth] = useState(0);

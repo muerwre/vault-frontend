@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 
 import { Anchor } from '~/components/common/Anchor';
@@ -18,7 +16,7 @@ interface NotificationCommentProps {
   isNew?: boolean;
 }
 
-const NotificationComment: FC<NotificationCommentProps> = ({ item, isNew }) => (
+const NotificationComment = ({ item, isNew }: NotificationCommentProps) => (
   <Anchor
     href={getCommentAnchor(item.url, item.itemId)}
     className={styles.link}

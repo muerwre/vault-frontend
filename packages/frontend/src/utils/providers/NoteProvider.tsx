@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { useNotes } from '~/hooks/notes/useNotes';
 
@@ -12,7 +12,7 @@ const NoteContext = createContext<ReturnType<typeof useNotes>>({
   update: (id: number, text: string) => Promise.resolve(),
 });
 
-export const NoteProvider: FC = ({ children }) => {
+export const NoteProvider = ({ children }: PropsWithChildren) => {
   const notes = useNotes('');
 
   return <NoteContext.Provider value={notes}>{children}</NoteContext.Provider>;

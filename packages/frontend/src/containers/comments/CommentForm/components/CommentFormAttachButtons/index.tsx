@@ -1,4 +1,4 @@
-import { ChangeEvent, FC, useCallback } from 'react';
+import { ChangeEvent, useCallback } from 'react';
 
 import { BookIcon, EighthNotesIcon, ImagePlusIcon } from 'lucide-react';
 
@@ -11,7 +11,7 @@ interface Props {
   onUpload: (files: File[]) => void;
 }
 
-const CommentFormAttachButtons: FC<Props> = ({ onUpload }) => {
+const CommentFormAttachButtons = ({ onUpload }: Props) => {
   const onInputChange = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
       event.preventDefault();

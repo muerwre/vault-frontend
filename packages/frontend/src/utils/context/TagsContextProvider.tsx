@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { ITag } from '~/types';
 
@@ -22,10 +22,10 @@ const TagContext = createContext<TagContextProps>({
   onTagDelete: () => {},
 });
 
-export const TagsContextProvider: FC<TagContextProps> = ({
+export const TagsContextProvider = ({
   children,
   ...contextValue
-}) => {
+}: PropsWithChildren<TagContextProps>) => {
   return (
     <TagContext.Provider value={contextValue}>{children}</TagContext.Provider>
   );

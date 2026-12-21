@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { DocumentCard } from '~/components/upload/DocumentCard';
 import { IFile } from '~/types';
 
@@ -10,7 +8,7 @@ type Props = {
 };
 
 /** Documents of a posted comment: readable ones open in the reader, the rest download. */
-const DocumentList: FC<Props> = ({ files }) => (
+const DocumentList = ({ files }: Props) => (
   <div className={styles.list}>
     {files.map((file) => (
       <DocumentCard key={file.id} file={file} />

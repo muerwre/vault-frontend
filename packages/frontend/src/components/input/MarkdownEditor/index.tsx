@@ -1,7 +1,6 @@
 import {
   ChangeEvent,
   ComponentType,
-  FC,
   FocusEvent,
   KeyboardEvent,
   ReactNode,
@@ -46,7 +45,7 @@ interface Props extends MarkdownEditorProps {
  * Markdown input with live preview. Its code loads on demand; until then, and
  * on the server, it is a plain textarea, so typing never waits for it.
  */
-const MarkdownEditor: FC<Props> = ({ loadOnIntent, header, ...props }) => {
+const MarkdownEditor = ({ loadOnIntent, header, ...props }: Props) => {
   const { value, onChange, onSubmit, onPaste, onFormatter, minRows } = props;
 
   const [view, setView] = useState<{ component: View }>();

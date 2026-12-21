@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { TelegramUser } from '@v9v/ts-react-telegram-login';
 
@@ -15,9 +15,9 @@ interface TelegramAttachDialogProps extends DialogComponentProps {}
 
 const botName = CONFIG.botUsername;
 
-const TelegramAttachDialog: FC<TelegramAttachDialogProps> = ({
+const TelegramAttachDialog = ({
   onRequestClose,
-}) => {
+}: TelegramAttachDialogProps) => {
   const { attach } = useTelegramAccount();
 
   const onAttach = useCallback(

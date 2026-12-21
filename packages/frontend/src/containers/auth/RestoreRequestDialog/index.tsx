@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, VFC } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { apiRequestRestoreCode } from '~/api/auth';
 import { Group } from '~/components/common/Group';
@@ -15,9 +15,9 @@ import styles from './styles.module.scss';
 
 interface RestoreRequestDialogProps extends DialogComponentProps {}
 
-const RestoreRequestDialog: VFC<RestoreRequestDialogProps> = ({
+const RestoreRequestDialog = ({
   onRequestClose,
-}) => {
+}: RestoreRequestDialogProps) => {
   useCloseOnEscape(onRequestClose);
 
   const [isSent, setIsSent] = useState(false);

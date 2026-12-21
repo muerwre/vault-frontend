@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 import { HeartIcon } from 'lucide-react';
 
@@ -15,12 +13,12 @@ interface NodeLikeButtonProps {
   onClick: () => void;
 }
 
-const NodeLikeButton: FC<NodeLikeButtonProps> = ({
+const NodeLikeButton = ({
   className,
   active,
   count,
   onClick,
-}) => (
+}: NodeLikeButtonProps) => (
   <div
     className={classNames(styles.like, className, {
       [styles.is_liked]: active,

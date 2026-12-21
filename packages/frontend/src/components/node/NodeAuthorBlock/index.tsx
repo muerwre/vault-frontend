@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Avatar } from '~/components/common/Avatar';
 import { Card } from '~/components/common/Card';
 import { ProfileLink } from '~/components/profile/ProfileLink';
@@ -12,7 +10,7 @@ interface Props {
   user?: INodeUser;
 }
 
-const NodeAuthorBlock: FC<Props> = ({ user }) => {
+const NodeAuthorBlock = ({ user }: Props) => {
   const description = useUserDescription(user);
 
   if (!user) {

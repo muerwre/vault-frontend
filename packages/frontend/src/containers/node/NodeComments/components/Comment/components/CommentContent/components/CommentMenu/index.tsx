@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { CornerMenu } from '~/components/menu/CornerMenu';
 
@@ -7,7 +7,7 @@ interface Props {
   onDelete: () => void;
 }
 
-const CommentMenu: FC<Props> = ({ onEdit, onDelete }) => {
+const CommentMenu = ({ onEdit, onDelete }: Props) => {
   const actions = useMemo(
     () => [
       {

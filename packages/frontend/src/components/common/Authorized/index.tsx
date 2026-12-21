@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -9,12 +9,14 @@ interface Props {
   hydratedOnly?: boolean;
 }
 
-const Authorized: FC<Props> = observer(({ children, hydratedOnly }) => {
-  const { isUser, fetched } = useAuth();
+const Authorized = observer(
+  ({ children, hydratedOnly }: PropsWithChildren<Props>) => {
+    const { isUser, fetched } = useAuth();
 
-  if (!isUser || (!hydratedOnly && !fetched)) return null;
+    if (!isUser || (!hydratedOnly && !fetched)) return null;
 
-  return <>{children}</>;
-});
+    return <>{children}</>;
+  },
+);
 
 export { Authorized };

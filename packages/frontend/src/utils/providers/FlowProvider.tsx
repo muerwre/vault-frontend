@@ -1,4 +1,4 @@
-import { createContext, FC, useContext, useMemo } from 'react';
+import { createContext, PropsWithChildren, useContext, useMemo } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -32,8 +32,8 @@ export const FlowContext = createContext<FlowContextProps>({
   onChangeCellView: () => {},
 });
 
-export const FlowProvider: FC<FlowProviderProps> = observer(
-  ({ fallbackData, children }) => {
+export const FlowProvider = observer(
+  ({ fallbackData, children }: PropsWithChildren<FlowProviderProps>) => {
     const flow = useFlow();
 
     const value = useMemo<FlowContextProps>(() => {

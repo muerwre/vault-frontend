@@ -1,10 +1,10 @@
-import { FC, HTMLAttributes } from 'react';
+import { HTMLAttributes, PropsWithChildren } from 'react';
 
 import styles from './styles.module.scss';
 
 type Props = HTMLAttributes<HTMLDivElement> & {};
 
-const TagField: FC<Props> = ({ children }) => (
+const TagField = ({ children }: PropsWithChildren<Props>) => (
   <div className={styles.wrap}>{children}</div>
 );
 

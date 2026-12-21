@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { PropsWithChildren, ReactNode, useEffect, useState } from 'react';
 
 import { Placement } from '@popperjs/core';
 import classNames from 'classnames';
@@ -26,7 +26,7 @@ interface MenuButtonProps {
   anchor?: HTMLElement | null;
 }
 
-const MenuButton: FC<MenuButtonProps> = ({
+const MenuButton = ({
   position = 'auto',
   children,
   className,
@@ -36,7 +36,7 @@ const MenuButton: FC<MenuButtonProps> = ({
   fixed,
   portal,
   anchor,
-}) => {
+}: PropsWithChildren<MenuButtonProps>) => {
   // there is no body to portal into while rendering on the server
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);

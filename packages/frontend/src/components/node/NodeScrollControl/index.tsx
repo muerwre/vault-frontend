@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import classNames from 'classnames';
 import { ArrowDownIcon } from 'lucide-react';
@@ -17,7 +17,7 @@ const NEAR_BOTTOM_SCREENS = 2;
  * A round button beside the post that jumps to the page's end, or back to
  * its top once the reader is near the end.
  */
-const NodeScrollControl: FC = observer(() => {
+const NodeScrollControl = observer(() => {
   const position = usePageScrollPosition();
 
   const isShown =

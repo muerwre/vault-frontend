@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import classNames from 'classnames';
 
@@ -18,7 +18,7 @@ interface Props {
 }
 
 /** The last card of an upload grid: picks files of its type to upload. */
-const SubmitUploadCard: FC<Props> = ({ type, label, icon, variant }) => {
+const SubmitUploadCard = ({ type, label, icon, variant }: Props) => {
   const onChange = useUploadPicked(type);
 
   return (

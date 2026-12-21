@@ -1,12 +1,9 @@
-import { FC } from 'react';
-
 import { EighthNotesIcon, ImagePlusIcon } from 'lucide-react';
 
 import { UploadAudioGrid } from '~/components/upload/UploadAudioGrid';
 import { UploadDropzone } from '~/components/upload/UploadDropzone';
 import { UploadImageGrid } from '~/components/upload/UploadImageGrid';
 import { UploadType } from '~/constants/uploads';
-import { NodeEditorProps } from '~/types/node';
 import { useUploaderContext } from '~/utils/context/UploaderContextProvider';
 
 import { SubmitEmptyState } from '../SubmitEmptyState';
@@ -16,7 +13,7 @@ import { SubmitUploadCard } from '../SubmitUploadCard';
 import styles from './styles.module.scss';
 
 /** Song node content: cover photos and the track list, each ending in an add card. */
-const SubmitAudioEditor: FC<NodeEditorProps> = () => {
+const SubmitAudioEditor = () => {
   const {
     filesImages,
     filesAudios,

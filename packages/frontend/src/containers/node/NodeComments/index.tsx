@@ -1,5 +1,4 @@
 import {
-  FC,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -36,7 +35,7 @@ const isFirstGroupWithNewComment = (
   prevGroup: ICommentGroup | undefined,
 ) => group.hasNew && (!prevGroup || !prevGroup.hasNew);
 
-const NodeComments: FC<Props> = observer(({ order }) => {
+const NodeComments = observer(({ order }: Props) => {
   const user = useUserContext();
   const { node } = useNodeContext();
 

@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { PropsWithChildren, useCallback } from 'react';
 
 import classnames from 'classnames';
 import classNames from 'classnames';
@@ -15,12 +15,12 @@ interface Props extends DivProps {
   helperClassName?: string;
 }
 
-const UploadDropzone: FC<Props> = ({
+const UploadDropzone = ({
   children,
   onUpload,
   helperClassName,
   ...rest
-}) => {
+}: PropsWithChildren<Props>) => {
   const { isDragging: isDraggingOnBody, onStopDragging } = useDragDetector();
   const onDrop = useCallback(
     (files: File[]) => {

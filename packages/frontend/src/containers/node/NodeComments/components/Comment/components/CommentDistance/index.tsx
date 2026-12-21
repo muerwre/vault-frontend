@@ -1,4 +1,4 @@
-import { FC, memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { formatDistance } from 'date-fns';
 import ru from 'date-fns/locale/ru';
@@ -10,8 +10,8 @@ interface CommentDistanceProps {
   secondDate?: Date;
 }
 
-const CommentDistance: FC<CommentDistanceProps> = memo(
-  ({ firstDate, secondDate }) => {
+const CommentDistance = memo(
+  ({ firstDate, secondDate }: CommentDistanceProps) => {
     const distance = useMemo(() => {
       if (!firstDate || !secondDate) {
         return undefined;

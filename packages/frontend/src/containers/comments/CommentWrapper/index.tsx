@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -18,7 +18,7 @@ type Props = DivProps & {
   isNew?: boolean;
 };
 
-const CommentWrapper: FC<Props> = ({
+const CommentWrapper = ({
   user,
   className,
   isEmpty,
@@ -27,7 +27,7 @@ const CommentWrapper: FC<Props> = ({
   children,
   isNew,
   ...props
-}) => (
+}: PropsWithChildren<Props>) => (
   <div
     className={classNames(styles.wrap, className, {
       [styles.is_empty]: isEmpty,

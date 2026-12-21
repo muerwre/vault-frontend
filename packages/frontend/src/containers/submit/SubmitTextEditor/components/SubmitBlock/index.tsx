@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -26,7 +26,7 @@ interface Props {
  * it, and a cross that removes it. Only the handle starts a drag, so the
  * block's own inputs and grids keep their pointer.
  */
-const SubmitBlock: FC<Props> = ({
+const SubmitBlock = ({
   id,
   before,
   onRemove,
@@ -34,7 +34,7 @@ const SubmitBlock: FC<Props> = ({
   removeDisabled,
   removeHint,
   children,
-}) => {
+}: PropsWithChildren<Props>) => {
   const {
     attributes,
     listeners,

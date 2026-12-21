@@ -1,4 +1,4 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { ReactNode, useMemo } from 'react';
 
 import classNames from 'classnames';
 
@@ -57,7 +57,7 @@ const renderLocked = ({ locked }: { locked: UploadStatus }) => (
   />
 );
 
-const SortableAudioGrid: FC<SortableAudioGridProps> = ({
+const SortableAudioGrid = ({
   items,
   locked,
   onDelete,
@@ -66,7 +66,7 @@ const SortableAudioGrid: FC<SortableAudioGridProps> = ({
   trailing,
   onTitleChange,
   outlined,
-}) => {
+}: SortableAudioGridProps) => {
   const renderItemProps = useMemo(
     () => ({ onDelete, onTitleChange }),
     [onDelete, onTitleChange],

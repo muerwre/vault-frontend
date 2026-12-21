@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { CornerDownLeftIcon } from 'lucide-react';
 import Link from 'next/link';
 
@@ -14,21 +12,21 @@ import styles from './styles.module.scss';
 
 interface SettingsMenuProps {}
 
-const SettingsMenu: VFC<SettingsMenuProps> = () => (
+const SettingsMenu = () => (
   <Group>
     <ProfileSidebarHead />
 
     <Group>
       <VerticalMenu className={styles.menu}>
-        <Link href={URLS.SETTINGS.BASE} passHref>
+        <Link href={URLS.SETTINGS.BASE} passHref legacyBehavior>
           <VerticalMenu.Item>Настройки</VerticalMenu.Item>
         </Link>
 
-        <Link href={URLS.SETTINGS.NOTES} passHref>
+        <Link href={URLS.SETTINGS.NOTES} passHref legacyBehavior>
           <VerticalMenu.Item>Заметки</VerticalMenu.Item>
         </Link>
 
-        <Link href={URLS.SETTINGS.TRASH} passHref>
+        <Link href={URLS.SETTINGS.TRASH} passHref legacyBehavior>
           <VerticalMenu.Item>Удалённые посты</VerticalMenu.Item>
         </Link>
       </VerticalMenu>

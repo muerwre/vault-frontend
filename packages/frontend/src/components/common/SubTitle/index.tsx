@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -11,7 +11,11 @@ interface Props extends DivProps {
   isLoading?: boolean;
 }
 
-const SubTitle: FC<Props> = ({ isLoading, children, ...rest }) => (
+const SubTitle = ({
+  isLoading,
+  children,
+  ...rest
+}: PropsWithChildren<Props>) => (
   <div {...rest} className={classNames(styles.title, rest.className)}>
     <span className={styles.name}>
       <Placeholder active={isLoading} loading>

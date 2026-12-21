@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { imagePresets } from '~/constants/urls';
 import { IFile } from '~/types';
@@ -18,7 +18,7 @@ interface Props {
  * its sides, the photo itself fills it, blurred under a dark shade of its
  * colour, as on a post's card. A click opens the viewer.
  */
-const SinglePhoto: FC<Props> = ({ file, onClick }) => {
+const SinglePhoto = ({ file, onClick }: Props) => {
   const shade = useMemo(
     () => getPhotoShade(file.metadata?.dominant_color),
     [file.metadata?.dominant_color],

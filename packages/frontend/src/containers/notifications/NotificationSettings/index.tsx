@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Padder } from '~/components/common/Padder';
 import { NotificationSettingsForm } from '~/components/notifications/NotificationSettingsForm';
 import { useOAuth } from '~/hooks/auth/useOAuth';
@@ -7,7 +5,7 @@ import { useNotificationSettings } from '~/hooks/notifications/useNotificationSe
 
 interface NotificationSettingsProps {}
 
-const NotificationSettings: FC<NotificationSettingsProps> = () => {
+const NotificationSettings = () => {
   const { settings, update } = useNotificationSettings();
   const { hasTelegram, showTelegramModal } = useOAuth();
 

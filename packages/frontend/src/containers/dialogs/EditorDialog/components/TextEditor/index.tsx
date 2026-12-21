@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import {
   MarkdownEditor,
@@ -14,7 +14,7 @@ import styles from './styles.module.scss';
 
 type Props = NodeEditorProps & {};
 
-const TextEditor: FC<Props> = () => {
+const TextEditor = () => {
   const { values, setFieldValue } = useNodeFormContext();
   const placeholder = useRandomPhrase('SIMPLE');
   const [formatter, setFormatter] = useState<MarkdownFormatter | null>(null);

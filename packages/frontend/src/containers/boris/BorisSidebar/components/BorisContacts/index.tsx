@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Padder } from '~/components/common/Padder';
 import { GithubIcon, TelegramIcon, VkIcon } from '~/components/icons';
 import { Button } from '~/components/input/Button';
@@ -13,7 +11,7 @@ interface Props {
   connectTelegram: () => void;
 }
 
-const BorisContacts: FC<Props> = ({ canConnectTelegram, connectTelegram }) => (
+const BorisContacts = ({ canConnectTelegram, connectTelegram }: Props) => (
   <div className={styles.contacts}>
     <BorisContactItem
       icon={<VkIcon size={32} />}

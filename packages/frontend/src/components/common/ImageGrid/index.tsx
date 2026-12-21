@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { MosaicCell, MosaicGrid } from '~/components/common/MosaicGrid';
 import { imagePresets } from '~/constants/urls';
@@ -26,7 +26,7 @@ const sizesOf = (cell: MosaicCell) =>
     cell.width * 50,
   )}vw`;
 
-const ImageGrid: FC<ImageGridProps> = ({ files, onClick }) => {
+const ImageGrid = ({ files, onClick }: ImageGridProps) => {
   const renderItem = useCallback(
     (file: IFile, cell: MosaicCell) => (
       <img

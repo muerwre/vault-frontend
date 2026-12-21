@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { Anchor } from '~/components/common/Anchor';
 import { URLS } from '~/constants/urls';
@@ -11,7 +11,11 @@ interface Props {
 }
 
 /** Leads to a profile page; without a username, renders the children as is. */
-const ProfileLink: FC<Props> = ({ username, className, children }) => {
+const ProfileLink = ({
+  username,
+  className,
+  children,
+}: PropsWithChildren<Props>) => {
   if (!username) {
     return <>{children}</>;
   }

@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { Link2Icon } from 'lucide-react';
 import useSWR, { useSWRConfig } from 'swr';
@@ -70,7 +70,7 @@ const needsRetry = (request: ApiRegistrationRequest) =>
  * Registration requests awaiting an admin, and invites not used yet. Hidden
  * entirely while there are none.
  */
-const AdminRegistrations: FC = () => {
+const AdminRegistrations = () => {
   const { mutate: mutateGlobal } = useSWRConfig();
   const { data, mutate } = useSWR(
     API.ADMIN.REGISTRATIONS,

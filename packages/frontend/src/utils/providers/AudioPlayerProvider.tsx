@@ -1,6 +1,6 @@
 import {
   createContext,
-  FC,
+  PropsWithChildren,
   useCallback,
   useContext,
   useEffect,
@@ -46,7 +46,7 @@ const PlayerContext = createContext<AudioPlayerProps>({
   onEnded: () => () => {},
 });
 
-export const AudioPlayerProvider: FC = ({ children }) => {
+export const AudioPlayerProvider = ({ children }: PropsWithChildren) => {
   const audio = useRef(
     typeof Audio !== 'undefined' ? new Audio() : undefined,
   ).current;

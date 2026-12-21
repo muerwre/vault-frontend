@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import {
   MAX_DESCRIPTION_LENGTH,
@@ -65,7 +65,7 @@ const toInfoInputs = (info: InfoItem[] = []): InfoItem[] => {
   return inputs;
 };
 
-const UserSettingsView: FC<UserSettingsViewProps> = () => {
+const UserSettingsView = () => {
   const { values, handleChange, errors, setFieldValue } = useSettings();
   const { isPhone } = useWindowSize();
   const { user } = useUser();

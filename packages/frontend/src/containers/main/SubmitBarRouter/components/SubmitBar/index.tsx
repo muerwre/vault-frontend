@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import classNames from 'classnames';
 import {
@@ -19,7 +19,7 @@ export interface SubmitBarProps {
   isLab?: boolean;
 }
 
-const SubmitBar: FC<SubmitBarProps> = observer(({ isLab }) => {
+const SubmitBar = observer(({ isLab }: SubmitBarProps) => {
   const startSubmission = useStartNodeSubmission();
   const [focused, setFocused] = useState(false);
 

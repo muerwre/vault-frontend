@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import {
   EighthNotesIcon,
   ImageIcon,
@@ -41,7 +39,7 @@ interface Props {
   withLabels?: boolean;
 }
 
-const SubmitTypeSwitch: FC<Props> = ({ onChange, withLabels, readonly }) => {
+const SubmitTypeSwitch = ({ onChange, withLabels, readonly }: Props) => {
   const { values } = useNodeFormContext();
 
   const selected = values.type

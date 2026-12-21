@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { AxiosError } from 'axios';
 import { observer } from 'mobx-react-lite';
 import { GetStaticPropsResult, InferGetStaticPropsType } from 'next';
@@ -96,7 +94,7 @@ export const getStaticProps = async (
 type Props = RouteComponentProps<{ id: string }> &
   InferGetStaticPropsType<typeof getStaticProps>;
 
-const NodePage: FC<Props> = observer((props) => {
+const NodePage = observer((props: Props) => {
   const id = useNodePageParams();
   const { node, isLoading, update, lastSeen, backlinks, error } = useLoadNode(
     parseInt(id, 10),

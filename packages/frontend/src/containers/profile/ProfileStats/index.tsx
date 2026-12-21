@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { Card } from '~/components/common/Card';
 import { Grid } from '~/components/common/Grid';
 import { Group } from '~/components/common/Group';
@@ -7,7 +5,7 @@ import { Square } from '~/components/common/Square';
 
 interface ProfileStatsProps {}
 
-const ProfileStats: VFC<ProfileStatsProps> = () => (
+const ProfileStats = () => (
   <Group>
     <Grid columns="2fr 1fr">
       <Card>

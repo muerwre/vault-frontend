@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { INodeRelated } from '~/types/node';
 
@@ -12,10 +12,10 @@ const NodeRelatedContext = createContext<NodeRelatedProviderProps>({
   isLoading: false,
 });
 
-export const NodeRelatedContextProvider: FC<NodeRelatedProviderProps> = ({
+export const NodeRelatedContextProvider = ({
   children,
   ...rest
-}) => (
+}: PropsWithChildren<NodeRelatedProviderProps>) => (
   <NodeRelatedContext.Provider value={rest}>
     {children}
   </NodeRelatedContext.Provider>

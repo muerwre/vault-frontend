@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { YoutubeEmbed } from '~/components/media/YoutubeEmbed';
 import { IBlock, IBlockEmbed } from '~/types';
@@ -12,10 +12,10 @@ import { BlockEditorProps } from '../../types';
  * the post shows it, opening its page on click. Removing the video brings the
  * field back.
  */
-const SubmitVideoBlock: FC<BlockEditorProps<IBlockEmbed>> = ({
+const SubmitVideoBlock = ({
   block,
   onChange,
-}) => {
+}: BlockEditorProps<IBlockEmbed>) => {
   // several links may be pasted at once; the block takes the first
   const onAdd = useCallback(
     ([first]: IBlock[]) =>

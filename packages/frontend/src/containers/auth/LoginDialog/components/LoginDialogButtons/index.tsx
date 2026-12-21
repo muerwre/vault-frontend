@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Grid } from '~/components/common/Grid';
 import { Group } from '~/components/common/Group';
 import { GoogleIcon, VkIcon } from '~/components/icons';
@@ -15,11 +13,11 @@ interface Props {
   onRegister?: () => void;
 }
 
-const LoginDialogButtons: FC<Props> = ({
+const LoginDialogButtons = ({
   openOauthWindow,
   onGoogleLogin,
   onRegister,
-}) => (
+}: Props) => (
   <Group className={styles.footer}>
     <Button>Войти</Button>
 

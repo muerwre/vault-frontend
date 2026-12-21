@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { useGetNodeRelated } from '~/hooks/node/useGetNodeRelated';
 import { INode, ITag } from '~/types';
@@ -15,11 +15,11 @@ const defaultValue: INodeRelated = {
   similar: [],
 };
 
-const NodeRelatedProvider: FC<NodeRelatedProviderProps> = ({
+const NodeRelatedProvider = ({
   id,
   children,
   tags,
-}) => {
+}: PropsWithChildren<NodeRelatedProviderProps>) => {
   const { related, isLoading } = useGetNodeRelated(id);
 
   return (

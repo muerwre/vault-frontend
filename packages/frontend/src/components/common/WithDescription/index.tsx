@@ -1,4 +1,4 @@
-import { FC, ReactNode, useCallback } from 'react';
+import { ReactNode, useCallback } from 'react';
 
 import classNames from 'classnames';
 
@@ -11,7 +11,7 @@ interface Props {
   link?: string;
 }
 
-const WithDescription: FC<Props> = ({ icon, title, subtitle, link }) => {
+const WithDescription = ({ icon, title, subtitle, link }: Props) => {
   const onClick = useCallback(() => {
     if (!link) return;
 

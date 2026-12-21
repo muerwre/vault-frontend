@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { NODE_PLACEMENT, NodePlacement } from '@vault/common/constants';
 import { FlaskConicalIcon, UserIcon, WavesHorizontalIcon } from 'lucide-react';
 
@@ -20,7 +18,7 @@ const HINTS: Record<PlacementName, string> = {
  * Picks where the node is listed: the flow on the main page, the lab, or only
  * the author's profile. A card below explains who will see it.
  */
-const SubmitFlowToggle: FC = () => {
+const SubmitFlowToggle = () => {
   const { values, setFieldValue } = useNodeFormContext();
   const placement = getPlacementName(values);
 

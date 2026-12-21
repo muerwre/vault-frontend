@@ -1,5 +1,5 @@
 import {
-  FC,
+  PropsWithChildren,
   ReactElement,
   useCallback,
   useEffect,
@@ -26,7 +26,7 @@ interface Start {
   distance: number;
 }
 
-const PinchZoom: FC<Props> = ({ children }) => {
+const PinchZoom = ({ children }: PropsWithChildren<Props>) => {
   const start = useRef<Start>({ x: 0, y: 0, distance: 0 });
   const [ref, setRef] = useState<HTMLElement | null>(null);
   const imageElementScale = useRef(1);

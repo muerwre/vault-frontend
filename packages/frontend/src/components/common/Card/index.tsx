@@ -1,4 +1,4 @@
-import { FC, forwardRef } from 'react';
+import { forwardRef, PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -40,13 +40,13 @@ type RowProps = DivProps & {
  * A section of a seamless card, split from its neighbours by a ridge. The
  * first and last rows follow the card's rounded corners.
  */
-const Row: FC<RowProps> = ({
+const Row = ({
   className,
   children,
   columns,
   seamless,
   ...props
-}) => (
+}: PropsWithChildren<RowProps>) => (
   <div
     className={classNames(
       styles.row,
@@ -63,7 +63,11 @@ const Row: FC<RowProps> = ({
 );
 
 /** A column of a `Card.Row` with `columns`, split from the others by a ridge. */
-const Column: FC<DivProps> = ({ className, children, ...props }) => (
+const Column = ({
+  className,
+  children,
+  ...props
+}: PropsWithChildren<DivProps>) => (
   <div className={classNames(styles.column, className)} {...props}>
     {children}
   </div>

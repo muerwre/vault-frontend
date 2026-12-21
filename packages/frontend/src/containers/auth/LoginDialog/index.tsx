@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { BetterScrollDialog } from '~/components/common/BetterScrollDialog';
 import { DialogTitle } from '~/components/common/DialogTitle';
@@ -20,7 +20,7 @@ import styles from './styles.module.scss';
 
 type LoginDialogProps = DialogComponentProps & {};
 
-const LoginDialog: FC<LoginDialogProps> = ({ onRequestClose }) => {
+const LoginDialog = ({ onRequestClose }: LoginDialogProps) => {
   useCloseOnEscape(onRequestClose);
 
   const { login } = useAuth();

@@ -1,4 +1,4 @@
-import { FC, Fragment } from 'react';
+import { Fragment } from 'react';
 
 import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
@@ -23,8 +23,14 @@ interface Props {
   showPins?: boolean;
 }
 
-export const FlowGrid: FC<Props> = observer(
-  ({ user, nodes, onChangeCellView, onResetCellView, showPins = false }) => {
+export const FlowGrid = observer(
+  ({
+    user,
+    nodes,
+    onChangeCellView,
+    onResetCellView,
+    showPins = false,
+  }: Props) => {
     const { fetched, isUser } = useAuth();
 
     if (!nodes) {

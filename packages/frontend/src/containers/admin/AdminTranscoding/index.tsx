@@ -1,4 +1,4 @@
-import { FC, Fragment, ReactNode, useCallback, useMemo, useState } from 'react';
+import { Fragment, ReactNode, useCallback, useMemo, useState } from 'react';
 
 import classNames from 'classnames';
 import useSWR from 'swr';
@@ -149,7 +149,7 @@ const settingRows = (
  * connected, and the jobs of one tab, loaded page by page as the list is
  * scrolled, with a way to retry them.
  */
-const AdminTranscoding: FC = () => {
+const AdminTranscoding = () => {
   const [filter, setFilter] = useState<MediaJobFilter>('queue');
   /** The entry an action is running on, by {@link jobKey}. */
   const [busy, setBusy] = useState<string | null>(null);

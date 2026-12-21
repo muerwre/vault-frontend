@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { FlameIcon, RotateCcwClockIcon } from 'lucide-react';
 
 import { Filler } from '~/components/common/Filler';
@@ -15,7 +13,7 @@ interface Props {
   isLoading?: boolean;
 }
 
-const LabHead: FC<Props> = ({ isLoading }) => {
+const LabHead = ({ isLoading }: Props) => {
   const { sort, setSort, search, setSearch } = useLabContext();
 
   return (

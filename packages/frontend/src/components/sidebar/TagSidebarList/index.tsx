@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { NodeHorizontalCard } from '~/components/common/NodeHorizontalCard';
 import { INode } from '~/types';
 
@@ -9,7 +7,7 @@ interface Props {
   nodes: INode[];
 }
 
-const TagSidebarList: FC<Props> = ({ nodes }) => (
+const TagSidebarList = ({ nodes }: Props) => (
   <div className={styles.list}>
     {nodes.map((node) => (
       <NodeHorizontalCard node={node} key={node.id} />

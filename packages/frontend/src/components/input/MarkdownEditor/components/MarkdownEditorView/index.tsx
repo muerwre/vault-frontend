@@ -2,7 +2,6 @@ import '@atomic-editor/editor/styles.css';
 
 import {
   CSSProperties,
-  FC,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -37,7 +36,7 @@ const editable = (disabled?: boolean) => [
  * Markdown editor with live preview: formatting renders as you type, the
  * text stays markdown. Loaded lazily through MarkdownEditor.
  */
-const MarkdownEditorView: FC<MarkdownEditorViewProps> = ({
+const MarkdownEditorView = ({
   value,
   onChange,
   placeholder: placeholderText = '',
@@ -48,7 +47,7 @@ const MarkdownEditorView: FC<MarkdownEditorViewProps> = ({
   onFormatter,
   focusOnMount,
   initialSelection,
-}) => {
+}: MarkdownEditorViewProps) => {
   const root = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<EditorView>();
   const editableCompartment = useRef(new Compartment());

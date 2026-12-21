@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -8,7 +8,10 @@ import styles from './styles.module.scss';
 
 interface PressableProps extends ButtonProps {}
 
-const Pressable: FC<PressableProps> = ({ children, ...rest }) => (
+const Pressable = ({
+  children,
+  ...rest
+}: PropsWithChildren<PressableProps>) => (
   <button {...rest} className={classNames(styles.pressable, rest.className)}>
     {children}
   </button>

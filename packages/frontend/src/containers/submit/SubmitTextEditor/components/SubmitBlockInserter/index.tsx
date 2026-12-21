@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import classNames from 'classnames';
 import {
@@ -29,12 +29,12 @@ interface Props {
 }
 
 /** The separator around blocks: a button for each kind of block to insert. */
-const SubmitBlockInserter: FC<Props> = ({
+const SubmitBlockInserter = ({
   onInsert,
   hidden,
   disabled,
   full = [],
-}) => (
+}: Props) => (
   <div className={classNames(styles.wrap, { [styles.hidden]: hidden })}>
     <div className={styles.buttons}>
       {TEXT_NODE_BLOCKS.map((type) => (

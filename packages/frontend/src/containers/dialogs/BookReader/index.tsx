@@ -1,6 +1,5 @@
 import {
   CSSProperties,
-  FC,
   MouseEvent,
   Suspense,
   useCallback,
@@ -28,7 +27,7 @@ interface Props extends DialogComponentProps {
 }
 
 /** Reads a document in place, with the engine its format calls for. */
-const BookReader: FC<Props> = ({ file, onRequestClose }) => {
+const BookReader = ({ file, onRequestClose }: Props) => {
   const reader = useRef<HTMLDivElement>(null);
   const pressedOutside = useRef(false);
 

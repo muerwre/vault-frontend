@@ -1,4 +1,4 @@
-import { FC, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import classNames from 'classnames';
 import { PlayIcon } from 'lucide-react';
@@ -21,8 +21,8 @@ import styles from './styles.module.scss';
 interface Props extends NodeComponentProps {}
 
 /** YouTube's player, or our copy where YouTube can no longer play it. */
-const VideoFrame: FC<{ id: string; autoplay?: boolean }> = observer(
-  ({ id, autoplay }) => {
+const VideoFrame = observer(
+  ({ id, autoplay }: { id: string; autoplay?: boolean }) => {
     const metadata = useYoutubeMetadata(id);
 
     return (
@@ -41,34 +41,40 @@ const VideoFrame: FC<{ id: string; autoplay?: boolean }> = observer(
  * badges when there is one. Loads what is known about the video, so the player
  * knows at once whether a copy exists.
  */
-const VideoThumb: FC<{
-  id: string;
-  playable: boolean;
-  onClick: () => void;
-}> = observer(({ id, playable, onClick }) => {
-  const metadata = useYoutubeMetadata(id);
+const VideoThumb = observer(
+  ({
+    id,
+    playable,
+    onClick,
+  }: {
+    id: string;
+    playable: boolean;
+    onClick: () => void;
+  }) => {
+    const metadata = useYoutubeMetadata(id);
 
-  return (
-    <>
-      <button
-        type="button"
-        className={styles.thumb}
-        style={{ backgroundImage: `url("${getYoutubeThumbById(id)}")` }}
-        onClick={onClick}
-        aria-label="Смотреть видео"
-      >
-        {playable && (
-          <span className={styles.play}>
-            <PlayIcon size={32} />
-          </span>
-        )}
-      </button>
+    return (
+      <>
+        <button
+          type="button"
+          className={styles.thumb}
+          style={{ backgroundImage: `url("${getYoutubeThumbById(id)}")` }}
+          onClick={onClick}
+          aria-label="Смотреть видео"
+        >
+          {playable && (
+            <span className={styles.play}>
+              <PlayIcon size={32} />
+            </span>
+          )}
+        </button>
 
-      {/* beside the button, not in it: links cannot sit inside a button */}
-      <CopyBadges id={id} video={metadata?.video} />
-    </>
-  );
-});
+        {/* beside the button, not in it: links cannot sit inside a button */}
+        <CopyBadges id={id} video={metadata?.video} />
+      </>
+    );
+  },
+);
 
 /**
  * The head of a video post, laid out like the photo slider: videos sized to
@@ -77,7 +83,7 @@ const VideoThumb: FC<{
  * moving to another slide drops it, so playback stops and drags are never
  * swallowed by an iframe.
  */
-const NodeVideos: FC<Props> = observer(({ node }) => {
+const NodeVideos = observer(({ node }: Props) => {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState<number | null>(null);
   const { isOpened: isModalActive } = useModal();
@@ -152,7 +158,7 @@ const NodeVideos: FC<Props> = observer(({ node }) => {
  * Keyed by post, so one opened in place of another starts from its first
  * slide with nothing playing, rather than inheriting the previous post's state.
  */
-const NodeVideoBlock: FC<Props> = (props) => (
+const NodeVideoBlock = (props: Props) => (
   <NodeVideos key={props.node.id} {...props} />
 );
 

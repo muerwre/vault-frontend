@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { InferGetStaticPropsType } from 'next';
 import { RouteComponentProps } from 'react-router';
 
@@ -10,6 +8,6 @@ import { getStaticProps } from '../node/[id]';
 type Props = RouteComponentProps<{ id: string }> &
   InferGetStaticPropsType<typeof getStaticProps>;
 
-const RoomPage: FC<Props> = () => <RoomLayout />;
+const RoomPage = () => <RoomLayout />;
 
 export default RoomPage;

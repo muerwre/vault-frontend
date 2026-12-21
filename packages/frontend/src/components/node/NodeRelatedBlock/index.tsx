@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Pressable } from '~/components/common/Pressable';
 import { NodeRelated } from '~/components/node/NodeRelated';
 import { NodeRelatedPlaceholder } from '~/components/node/NodeRelated/placeholder';
@@ -13,7 +11,7 @@ interface Props {
   related: INodeRelated;
 }
 
-const NodeRelatedBlock: FC<Props> = ({ isLoading, node, related }) => {
+const NodeRelatedBlock = ({ isLoading, node, related }: Props) => {
   const goToTag = useTagSidebar();
 
   if (isLoading) {

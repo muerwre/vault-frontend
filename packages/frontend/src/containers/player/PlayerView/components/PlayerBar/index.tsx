@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import classNames from 'classnames';
 import { XIcon } from 'lucide-react';
 
@@ -20,7 +18,7 @@ interface Props {
  * list shows, its button and progress driven by the player, and a cross
  * that stops it.
  */
-const PlayerBar: VFC<Props> = ({ status, playerStop, file }) => {
+const PlayerBar = ({ status, playerStop, file }: Props) => {
   if (status === PlayerState.UNSET || !file) return null;
 
   return (

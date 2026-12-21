@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { observer } from 'mobx-react-lite';
 
 import { Anchor } from '~/components/common/Anchor';
@@ -14,7 +12,7 @@ import markdown from '~/styles/common/markdown.module.scss';
 import styles from './styles.module.scss';
 interface RoomLayoutProps {}
 
-const RoomLayout: FC<RoomLayoutProps> = observer(() => {
+const RoomLayout = observer(() => {
   const startSubmission = useStartNodeSubmission();
   const { user } = useAuth();
 

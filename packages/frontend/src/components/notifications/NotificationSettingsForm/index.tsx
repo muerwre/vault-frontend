@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { Card } from '~/components/common/Card';
 import { Group } from '~/components/common/Group';
@@ -16,12 +16,12 @@ interface NotificationSettingsFormProps {
   onConnectTelegram: () => void;
 }
 
-const NotificationSettingsForm: FC<NotificationSettingsFormProps> = ({
+const NotificationSettingsForm = ({
   value,
   onSubmit,
   telegramConnected,
   onConnectTelegram,
-}) => {
+}: NotificationSettingsFormProps) => {
   const { setFieldValue, values } = useNotificationSettingsForm(
     value,
     onSubmit,

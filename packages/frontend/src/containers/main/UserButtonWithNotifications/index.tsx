@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { useState } from 'react';
 
 import { LogOutIcon, SettingsIcon, UserIcon } from 'lucide-react';
 
@@ -14,9 +14,7 @@ import { UserButtonFace } from './components/UserButton';
 interface UserButtonWithNotificationsProps {}
 
 /** The signed-in user in the header, with a menu: profile, settings, log out. */
-const UserButtonWithNotifications: FC<
-  UserButtonWithNotificationsProps
-> = () => {
+const UserButtonWithNotifications = () => {
   const { user, logout } = useAuth();
   const { push } = useNavigation();
   const { hasNew, indicatorEnabled } = useNotifications();

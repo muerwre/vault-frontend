@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Group } from '~/components/common/Group';
 import { ShelfToggle } from '~/containers/auth/ShelfToggle';
 import { SuperPowersToggle } from '~/containers/auth/SuperPowersToggle';
@@ -16,7 +14,7 @@ interface Props {
   isLoading: boolean;
 }
 
-const BorisSidebar: FC<Props> = ({ isUser, stats, isLoading }) => {
+const BorisSidebar = ({ isUser, stats, isLoading }: Props) => {
   const { connected, connect } = useTelegramAccount();
 
   return (

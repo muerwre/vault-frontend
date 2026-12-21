@@ -1,4 +1,4 @@
-import { useState, VFC } from 'react';
+import { useState } from 'react';
 
 import { ChevronRightIcon } from 'lucide-react';
 
@@ -20,9 +20,7 @@ enum Tabs {
   Settings,
 }
 
-const ProfileSidebarNotifications: VFC<
-  ProfileSidebarNotificationsProps
-> = () => {
+const ProfileSidebarNotifications = () => {
   const { closeAllTabs } = useStackContext();
   const [tab, setTab] = useState(Tabs.List);
   const { loading } = useNotificationSettings();

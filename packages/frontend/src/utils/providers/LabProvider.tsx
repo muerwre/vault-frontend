@@ -1,11 +1,11 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { useLab } from '~/hooks/lab/useLab';
 import { LabContextProvider } from '~/utils/context/LabContextProvider';
 
 interface LabProviderProps {}
 
-const LabProvider: FC<LabProviderProps> = ({ children }) => {
+const LabProvider = ({ children }: PropsWithChildren<LabProviderProps>) => {
   const {
     isLoading,
     nodes,

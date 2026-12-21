@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Container } from '~/components/common/Container';
 import { Group } from '~/components/common/Group';
 import { Sticky } from '~/components/common/Sticky';
@@ -16,7 +14,7 @@ interface Props {}
 
 const loader = <LabLoading />;
 
-const LabLayout: FC<Props> = () => {
+const LabLayout = () => {
   const { isLoading } = useLabContext();
 
   return (

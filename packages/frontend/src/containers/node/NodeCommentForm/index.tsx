@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -17,7 +17,7 @@ export interface Props {
   saveComment: (comment: IComment) => Promise<IComment | undefined>;
 }
 
-const NodeCommentForm: FC<Props> = observer(({ saveComment }) => {
+const NodeCommentForm = observer(({ saveComment }: Props) => {
   const { user, isUser } = useAuth();
   const showRegisterDialog = useShowModal(Dialog.Register);
 

@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 import { WithDescription } from '~/components/common/WithDescription';
 
@@ -9,7 +9,7 @@ interface BacklinkProps {
   link: string;
 }
 
-const Backlink: FC<BacklinkProps> = ({ icon, title, subtitle, link }) => (
+const Backlink = ({ icon, title, subtitle, link }: BacklinkProps) => (
   <WithDescription title={title} subtitle={subtitle} icon={icon} link={link} />
 );
 

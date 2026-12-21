@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -13,7 +13,7 @@ export interface PlaceholderProps {
   className?: string;
 }
 
-const Placeholder: FC<PlaceholderProps> = ({
+const Placeholder = ({
   width = '120px',
   height,
   color,
@@ -21,7 +21,7 @@ const Placeholder: FC<PlaceholderProps> = ({
   children,
   loading = true,
   className,
-}) => {
+}: PropsWithChildren<PlaceholderProps>) => {
   return active ? (
     <div
       className={classNames(

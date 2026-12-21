@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import TelegramLoginButton, {
   TelegramUser,
 } from '@v9v/ts-react-telegram-login';
@@ -14,11 +12,11 @@ interface TelegramLoginFormProps {
   onSuccess?: (token: TelegramUser) => void;
 }
 
-const TelegramLoginForm: FC<TelegramLoginFormProps> = ({
+const TelegramLoginForm = ({
   botName,
   loading,
   onSuccess,
-}) => {
+}: TelegramLoginFormProps) => {
   return (
     <div className={styles.container}>
       <div className={styles.text}>

@@ -6,6 +6,7 @@ import type {
   NodePlacement,
 } from '@vault/common/constants';
 import type { INodeSettings } from '@vault/common/types';
+import type { AxiosProgressEvent } from 'axios';
 
 import { ERRORS } from '~/constants/errors';
 import { IUser } from '~/types/auth';
@@ -199,7 +200,7 @@ export interface ICommentGroup {
   hasNew: boolean;
 }
 
-export type IUploadProgressHandler = (progress: ProgressEvent) => void;
+export type IUploadProgressHandler = (progress: AxiosProgressEvent) => void;
 export type IError = ValueOf<typeof ERRORS>;
 
 export const NOTIFICATION_TYPES = {

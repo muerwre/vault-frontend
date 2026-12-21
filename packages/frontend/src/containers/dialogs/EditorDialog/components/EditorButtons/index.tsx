@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { CheckIcon } from 'lucide-react';
 
 import { Filler } from '~/components/common/Filler';
@@ -13,7 +11,7 @@ import { getPlacementName } from '~/utils/node';
 
 import { EditorActionsPanel } from './components/EditorActionsPanel';
 
-const EditorButtons: FC = () => {
+const EditorButtons = () => {
   const { values, handleChange, isSubmitting } = useNodeFormContext();
   const { isTablet } = useWindowSize();
 

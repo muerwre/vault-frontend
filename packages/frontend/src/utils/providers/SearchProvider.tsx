@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { useSearch } from '~/hooks/search/useSearch';
 import { INode } from '~/types';
@@ -21,7 +21,7 @@ export const SearchContext = createContext<SearchContextProps>({
   loadMore: () => {},
 });
 
-export const SearchProvider: FC = ({ children }) => {
+export const SearchProvider = ({ children }: PropsWithChildren) => {
   const { results, searchText, isLoading, loadMore, setSearchText, hasMore } =
     useSearch();
 

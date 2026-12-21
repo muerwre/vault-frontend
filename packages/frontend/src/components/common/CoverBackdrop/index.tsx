@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import classNames from 'classnames';
 
@@ -12,7 +12,7 @@ interface Props {
   cover: IUser['cover'];
 }
 
-const CoverBackdrop: FC<Props> = ({ cover }) => {
+const CoverBackdrop = ({ cover }: Props) => {
   const ref = useRef<HTMLImageElement>(null);
 
   const [is_loaded, setIsLoaded] = useState(false);

@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { observer } from 'mobx-react-lite';
 
 import { PageTitle } from '~/components/common/PageTitle';
@@ -14,7 +12,7 @@ import { CommentContextProvider } from '~/utils/context/CommentContextProvider';
 import { NodeContextProvider } from '~/utils/context/NodeContextProvider';
 import { getPageTitle } from '~/utils/ssr/getPageTitle';
 
-const BorisContent: VFC = observer(() => {
+const BorisContent = observer(() => {
   const { node, isLoading, update } = useLoadNode(BORIS_NODE_ID);
 
   const onShowImageModal = useImageModal();
@@ -57,7 +55,7 @@ const BorisContent: VFC = observer(() => {
   );
 });
 
-const BorisPage: VFC = () => (
+const BorisPage = () => (
   <MembersOnly>
     <BorisContent />
   </MembersOnly>

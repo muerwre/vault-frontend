@@ -1,4 +1,10 @@
-import { FC, HTMLAttributes, useCallback, useEffect, useRef } from 'react';
+import {
+  HTMLAttributes,
+  PropsWithChildren,
+  useCallback,
+  useEffect,
+  useRef,
+} from 'react';
 
 import styles from './styles.module.scss';
 
@@ -8,13 +14,13 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
   loadMore: () => void;
 }
 
-const InfiniteScroll: FC<Props> = ({
+const InfiniteScroll = ({
   children,
   hasMore,
   scrollReactPx,
   loadMore,
   ...props
-}) => {
+}: PropsWithChildren<Props>) => {
   const ref = useRef<HTMLDivElement>(null);
 
   const onScrollEnd = useCallback(

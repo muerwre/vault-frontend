@@ -1,4 +1,4 @@
-import { useCallback, VFC } from 'react';
+import { useCallback } from 'react';
 
 import { ChevronLeftIcon } from 'lucide-react';
 import { useRouter } from 'next/router';
@@ -10,7 +10,7 @@ import styles from './styles.module.scss';
 
 interface NotFoundLayoutProps {}
 
-const NotFoundLayout: VFC<NotFoundLayoutProps> = () => {
+const NotFoundLayout = () => {
   const nextRouter = useRouter();
   const goHome = useCallback(() => nextRouter.replace(URLS.BASE), [nextRouter]);
 

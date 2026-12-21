@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useMemo, VFC } from 'react';
+import { Fragment, useCallback, useEffect, useMemo } from 'react';
 
 import { CoverBackdrop } from '~/components/common/CoverBackdrop';
 import { ProfileSidebarNotes } from '~/components/profile/ProfileSidebarNotes';
@@ -28,11 +28,11 @@ interface SettingsSidebarProps
   page?: TabName;
 }
 
-const SettingsSidebar: VFC<SettingsSidebarProps> = ({
+const SettingsSidebar = ({
   onRequestClose,
   page,
   openSidebar,
-}) => {
+}: SettingsSidebarProps) => {
   const { isUser } = useAuth();
   const cover = false;
 

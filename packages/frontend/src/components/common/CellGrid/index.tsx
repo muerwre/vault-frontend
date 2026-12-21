@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes } from 'react';
+import { HTMLAttributes, PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -9,7 +9,12 @@ type Props = HTMLAttributes<HTMLDivElement> & {
   size: number;
 };
 
-const CellGrid: FC<Props> = ({ children, size, className, ...props }) => (
+const CellGrid = ({
+  children,
+  size,
+  className,
+  ...props
+}: PropsWithChildren<Props>) => (
   <div
     className={classNames(styles.grid, className)}
     style={{ gridTemplateColumns: `repeat(auto-fit, minmax(${size}px, 1fr))` }}

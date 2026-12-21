@@ -1,4 +1,4 @@
-import { FC, MouseEvent, useCallback } from 'react';
+import { MouseEvent, useCallback } from 'react';
 
 import classNames from 'classnames';
 import { XIcon } from 'lucide-react';
@@ -58,7 +58,7 @@ const lastVisit = (user: IUser) =>
  */
 const getUserKey = (user: ApiAdminUser) => user.id;
 
-const AdminUsers: FC = () => {
+const AdminUsers = () => {
   const { data, mutate } = useSWR(API.ADMIN.USERS, apiGetAdminUsers);
   const { user: me } = useAuth();
   const confirm = useConfirmation();
@@ -107,7 +107,11 @@ const AdminUsers: FC = () => {
         itemKey={getUserKey}
         render={(user) => (
           <div>
-            <Link href={URLS.PROFILE_PAGE(user.username)} passHref>
+            <Link
+              href={URLS.PROFILE_PAGE(user.username)}
+              passHref
+              legacyBehavior
+            >
               <a
                 className={classNames(styles.card, {
                   [styles.never]: neverSeen(user.last_seen),

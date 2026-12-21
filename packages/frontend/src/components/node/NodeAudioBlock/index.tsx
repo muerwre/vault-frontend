@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { AudioList } from '~/components/common/AudioList';
 import { NodeComponentProps } from '~/constants/node';
 import { useAskToLogIn } from '~/hooks/auth/useAskToLogIn';
@@ -14,7 +12,7 @@ interface Props extends NodeComponentProps {
   compact?: boolean;
 }
 
-const NodeAudioBlock: FC<Props> = ({ node, className, limit, compact }) => {
+const NodeAudioBlock = ({ node, className, limit, compact }: Props) => {
   const audios = useNodeAudios(node);
   const { isTablet } = useWindowSize();
   const askToLogIn = useAskToLogIn('song');
