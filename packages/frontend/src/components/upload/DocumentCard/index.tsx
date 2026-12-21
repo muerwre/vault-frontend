@@ -1,7 +1,7 @@
-import { FC, SyntheticEvent, useCallback } from 'react';
+import { CSSProperties, FC, SyntheticEvent, useCallback } from 'react';
 
 import classNames from 'classnames';
-import { BookIcon, DownloadIcon, XIcon } from 'lucide-react';
+import { BookIcon, DownloadIcon, SearchIcon, XIcon } from 'lucide-react';
 
 import { ArcProgress } from '~/components/common/ArcProgress';
 import { InputText } from '~/components/input/InputText';
@@ -82,22 +82,27 @@ const DocumentCard: FC<Props> = ({
 
   const editable = !!file && !!onChange;
 
+  // Guests get documents without their address: what's shown is only what a
+  // reference to a book would carry, without anything about a stored file.
+  const guest = !!file && !file.url && !editable && !onDelete;
   const showReader = useShowModal(Dialog.BookReader);
   const openReader = useCallback(
     () => file && showReader({ file }),
     [file, showReader],
   );
 
+  // The cover's own proportions set its width; see `.cover`.
+  const coverStyle = {
+    backgroundColor: metadata?.dominant_color,
+    '--cover-ratio':
+      metadata?.cover && metadata.width && metadata.height
+        ? metadata.width / metadata.height
+        : undefined,
+  } as CSSProperties;
+
   const content = (
     <>
-      <div
-        className={styles.cover}
-        style={
-          metadata?.dominant_color
-            ? { backgroundColor: metadata.dominant_color }
-            : undefined
-        }
-      >
+      <div className={styles.cover} style={coverStyle}>
         {uploading && <ArcProgress size={40} progress={progress} />}
 
         {!uploading && metadata?.cover && (
@@ -135,7 +140,13 @@ const DocumentCard: FC<Props> = ({
           </>
         ) : (
           <>
-            <div className={styles.title}>{title}</div>
+            <div
+              className={classNames(styles.title, {
+                [styles.titleSingle]: !!file && !guest,
+              })}
+            >
+              {title}
+            </div>
 
             {!!metadata?.document_author && (
               <div className={styles.author}>{metadata.document_author}</div>
@@ -143,7 +154,7 @@ const DocumentCard: FC<Props> = ({
           </>
         )}
 
-        {!!file && (
+        {!!file && !guest && (
           <div className={styles.details}>
             {[format, formatSize(file.size)].filter(Boolean).join(' · ')}
           </div>
@@ -175,6 +186,28 @@ const DocumentCard: FC<Props> = ({
     );
   }
 
+  if (guest) {
+    const query = [
+      metadata?.document_title || fileName,
+      metadata?.document_author,
+    ]
+      .filter(Boolean)
+      .join(' ');
+
+    return (
+      <a
+        className={classNames(styles.card, styles.link)}
+        href={`https://www.google.com/search?q=${encodeURIComponent(query)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Найти в Google"
+      >
+        {content}
+        <SearchIcon size={16} className={styles.download} aria-hidden />
+      </a>
+    );
+  }
+
   const href = getURL(file);
   const download = format ? `${title}.${format}` : file.name;
 
@@ -192,7 +225,7 @@ const DocumentCard: FC<Props> = ({
         />
         {content}
         <a
-          className={styles.downloadLink}
+          className={styles.edgeLink}
           href={href}
           download={download}
           target="_blank"

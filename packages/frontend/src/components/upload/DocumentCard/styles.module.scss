@@ -1,6 +1,11 @@
 @import 'src/styles/variables';
 
+// A comment holding only documents is as tall as an empty one: its block
+// adds half a gap around the list.
+$card_height: $comment_height - $gap;
+
 .card {
+  min-height: $card_height;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -28,17 +33,31 @@
 }
 
 .cover {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 72px;
-  border-radius: $radius * 0.5;
+  // Flush with the card's left edge and as tall as the card, like the
+  // download link on its right edge. As wide as the cover's proportions ask
+  // (2:3 when unknown), kept between half and the whole of its height.
+  $cover_width: clamp(
+    #{$card_height * 0.5},
+    calc(#{$card_height} * var(--cover-ratio, 0.6667)),
+    #{$card_height}
+  );
+
+  flex: 0 0 $cover_width;
+  align-self: stretch;
+  width: $cover_width;
+  margin: (-$gap * 0.5) 0 (-$gap * 0.5) (-$gap * 0.5);
+  border-radius: $radius 0 0 $radius;
   overflow: hidden;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   background: $content_bg_light;
 
+  // Out of the flow, so the image never sizes the card.
   img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -65,6 +84,13 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow-wrap: anywhere;
+}
+
+// With the details line below, two lines of title would make the card
+// taller than its cover is sized for.
+.titleSingle {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
 }
 
 .author {
@@ -131,9 +157,9 @@
   }
 }
 
-// On a card that opens the reader, the download icon is a link of its own,
+// The download link on the right edge of a card that opens the reader,
 // with room for a finger: the full height of the card's right edge.
-.downloadLink {
+.edgeLink {
   position: absolute;
   z-index: 2;
   top: 0;

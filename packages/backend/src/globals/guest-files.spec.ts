@@ -1,4 +1,4 @@
-import { stripAudioUrls } from './guest-audio';
+import { stripMemberFileUrls } from './guest-files';
 
 const audio = (id: number) => ({
   id,
@@ -9,6 +9,19 @@ const audio = (id: number) => ({
   metadata: { title: `t${id}` },
 });
 
+const book = {
+  id: 7,
+  type: 'document',
+  url: '/static/b.epub',
+  path: 'b.epub',
+  mime: 'application/epub+zip',
+  metadata: {
+    document_format: 'epub',
+    document_title: 'Book',
+    cover: '/static/cover.jpg',
+  },
+};
+
 const image = {
   id: 9,
   type: 'image',
@@ -16,7 +29,7 @@ const image = {
   mime: 'image/jpeg',
 };
 
-describe('stripAudioUrls', () => {
+describe('stripMemberFileUrls', () => {
   it('empties the address of audio files wherever they sit', () => {
     const body = {
       node: {
@@ -26,12 +39,21 @@ describe('stripAudioUrls', () => {
       after: [{ id: 5, type: 'audio', songs: [audio(3)] }],
     };
 
-    const stripped = stripAudioUrls(body);
+    const stripped = stripMemberFileUrls(body);
 
     expect(stripped.node.files[0]).toMatchObject({ url: '', path: '' });
     expect(stripped.node.files[0]).toMatchObject({ metadata: { title: 't1' } });
     expect(stripped.node.blocks[0].files[0].url).toBe('');
     expect(stripped.after[0].songs[0].url).toBe('');
+  });
+
+  it('empties the address of documents, keeping their cover', () => {
+    const stripped = stripMemberFileUrls({ comment: { book, image } });
+
+    expect(stripped.comment.book).toMatchObject({ url: '', path: '' });
+    expect(stripped.comment.book.metadata).toEqual(book.metadata);
+    expect(stripped.comment.image).toBe(image);
+    expect(book.url).toBe('/static/b.epub');
   });
 
   it('leaves other files, and things that only look typed, alone', () => {
@@ -42,14 +64,14 @@ describe('stripAudioUrls', () => {
       node: { id: 5, type: 'audio', title: 'x' },
     };
 
-    expect(stripAudioUrls(body)).toBe(body);
+    expect(stripMemberFileUrls(body)).toBe(body);
   });
 
   it('copies instead of changing what it was given', () => {
     const file = audio(1);
     const body = { files: [file] };
 
-    const stripped = stripAudioUrls(body);
+    const stripped = stripMemberFileUrls(body);
 
     expect(stripped).not.toBe(body);
     expect(file.url).toBe('/static/s1.mp3');
@@ -59,8 +81,8 @@ describe('stripAudioUrls', () => {
   it('passes through values that are not plain data', () => {
     const date = new Date();
 
-    expect(stripAudioUrls(date)).toBe(date);
-    expect(stripAudioUrls(null)).toBeNull();
-    expect(stripAudioUrls('x')).toBe('x');
+    expect(stripMemberFileUrls(date)).toBe(date);
+    expect(stripMemberFileUrls(null)).toBeNull();
+    expect(stripMemberFileUrls('x')).toBe('x');
   });
 });

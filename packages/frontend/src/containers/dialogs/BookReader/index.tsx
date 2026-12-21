@@ -113,17 +113,19 @@ const BookReader: FC<Props> = ({ file, onRequestClose }) => {
             )}
           </div>
 
-          <a
-            className={classNames(styles.action, styles.download)}
-            href={url}
-            download={format ? `${title}.${format}` : file.name}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Скачать"
-          >
-            <DownloadIcon size={20} />
-            <span className={styles.label}>Скачать</span>
-          </a>
+          {!!url && (
+            <a
+              className={classNames(styles.action, styles.download)}
+              href={url}
+              download={format ? `${title}.${format}` : file.name}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Скачать"
+            >
+              <DownloadIcon size={20} />
+              <span className={styles.label}>Скачать</span>
+            </a>
+          )}
 
           <button
             type="button"
@@ -137,7 +139,7 @@ const BookReader: FC<Props> = ({ file, onRequestClose }) => {
         </div>
 
         <div className={styles.body}>
-          {Engine && format ? (
+          {Engine && format && url ? (
             <Suspense fallback={<LoaderCircle size={32} />}>
               <Engine
                 file={file}
@@ -148,7 +150,9 @@ const BookReader: FC<Props> = ({ file, onRequestClose }) => {
             </Suspense>
           ) : (
             <div className={styles.message}>
-              Этот формат пока нельзя открыть, но его можно скачать
+              {url
+                ? 'Этот формат пока нельзя открыть, но его можно скачать'
+                : 'Книга недоступна'}
             </div>
           )}
         </div>
