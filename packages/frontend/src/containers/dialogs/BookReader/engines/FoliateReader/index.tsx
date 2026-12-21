@@ -127,6 +127,9 @@ const FoliateReader: FC<ReaderEngineProps> = ({
   const [fraction, setFraction] = useState(0);
   const [chapter, setChapter] = useState<string>();
   const [chapterHref, setChapterHref] = useState<string>();
+  const [atStart, setAtStart] = useState(false);
+  const [atEnd, setAtEnd] = useState(false);
+  const [rtl, setRtl] = useState(false);
 
   const onRequestCloseRef = useRef(onRequestClose);
 
@@ -293,6 +296,12 @@ const FoliateReader: FC<ReaderEngineProps> = ({
       const detail = (event as CustomEvent<FoliateRelocateDetail>).detail;
 
       setFraction(detail.fraction ?? 0);
+
+      if (view) {
+        setAtStart(!!view.renderer.atStart);
+        setAtEnd(!!view.renderer.atEnd);
+        setRtl(view.book.dir === 'rtl');
+      }
       setChapter(detail.tocItem?.label?.trim());
       setChapterHref(detail.tocItem?.href);
 
@@ -508,26 +517,26 @@ const FoliateReader: FC<ReaderEngineProps> = ({
           </div>
         )}
 
-        {ready && (
-          <>
-            <button
-              type="button"
-              className={classNames(styles.turn, styles.left)}
-              onClick={goLeft}
-              aria-label="Назад"
-            >
-              <ChevronLeftIcon size={28} />
-            </button>
+        {ready && !(rtl ? atEnd : atStart) && (
+          <button
+            type="button"
+            className={classNames(styles.turn, styles.left)}
+            onClick={goLeft}
+            aria-label="Назад"
+          >
+            <ChevronLeftIcon size={28} />
+          </button>
+        )}
 
-            <button
-              type="button"
-              className={classNames(styles.turn, styles.right)}
-              onClick={goRight}
-              aria-label="Вперёд"
-            >
-              <ChevronRightIcon size={28} />
-            </button>
-          </>
+        {ready && !(rtl ? atStart : atEnd) && (
+          <button
+            type="button"
+            className={classNames(styles.turn, styles.right)}
+            onClick={goRight}
+            aria-label="Вперёд"
+          >
+            <ChevronRightIcon size={28} />
+          </button>
         )}
 
         {tocShown && (

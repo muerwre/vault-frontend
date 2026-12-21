@@ -1,12 +1,27 @@
 @import 'src/styles/variables';
 
 .outside {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
   cursor: pointer;
+}
+
+// The book's cover, blurred into a wash of its colors behind the reader. Lets
+// clicks through to the area around the reader, which closes it.
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  filter: blur(48px) brightness(0.5) saturate(1.2);
+  transform: scale(1.2);
+  opacity: 0.4;
 }
 
 .reader {
@@ -40,6 +55,16 @@
   padding: $gap $gap $gap $gap * 2;
   background: $content_bg_dark;
   border-bottom: 1px solid $content_bg_lighter;
+}
+
+.cover {
+  flex: 0 0 auto;
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: $radius;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .info {

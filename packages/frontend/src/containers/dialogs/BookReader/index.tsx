@@ -1,4 +1,5 @@
 import {
+  CSSProperties,
   FC,
   MouseEvent,
   Suspense,
@@ -12,9 +13,10 @@ import classNames from 'classnames';
 import { DownloadIcon, XIcon } from 'lucide-react';
 
 import { LoaderCircle } from '~/components/common/LoaderCircle';
+import { imagePresets } from '~/constants/urls';
 import { IFile } from '~/types';
 import { DialogComponentProps } from '~/types/modal';
-import { getURL } from '~/utils/dom';
+import { getURL, getURLFromString } from '~/utils/dom';
 import { readerEngineOf } from '~/utils/reader';
 import { documentDisplayName } from '~/utils/uploader';
 
@@ -89,6 +91,11 @@ const BookReader: FC<Props> = ({ file, onRequestClose }) => {
   const Engine = engine ? READER_ENGINES[engine] : null;
   const title = metadata?.document_title || documentDisplayName(file.name);
   const url = getURL(file);
+  // the preset the comment's card loads, so it is already cached
+  const cover = metadata?.cover
+    ? getURLFromString(metadata.cover, imagePresets['300'])
+    : '';
+  const backdropStyle = { backgroundImage: `url("${cover}")` } as CSSProperties;
 
   return (
     <div
@@ -96,6 +103,8 @@ const BookReader: FC<Props> = ({ file, onRequestClose }) => {
       onMouseDown={onOutsideMouseDown}
       onClick={onOutsideClick}
     >
+      {!!cover && <div className={styles.backdrop} style={backdropStyle} />}
+
       <div
         ref={reader}
         className={styles.reader}
@@ -105,6 +114,8 @@ const BookReader: FC<Props> = ({ file, onRequestClose }) => {
         tabIndex={-1}
       >
         <div className={styles.bar}>
+          {!!cover && <img className={styles.cover} src={cover} alt="" />}
+
           <div className={styles.info}>
             <div className={styles.title}>{title}</div>
 

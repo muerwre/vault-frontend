@@ -1,24 +1,21 @@
 @import 'src/styles/variables';
 
-// sits in the submit button's column, see SubmitBar's styles
+// Mirrors the submit button on the other side of the post: in the left
+// gutter, or at the screen's left edge where there is none. Kept above the
+// player bar while it shows.
 .wrap {
   position: fixed;
-  bottom: $gap;
+  bottom: calc(#{$gap} + #{$player_room});
   left: 50%;
-  transform: translate($content_width * 0.5 + $gap, 0);
-  // under the submit bar, whose menu unfolds over this button
+  transform: translate(-($content_width * 0.5 + $gap + $bar_item_size), 0);
   z-index: 13;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 250ms;
+  transition: opacity 250ms, bottom 250ms;
 
   @media (max-width: $content_width + ($bar_height + $gap) * 2) {
-    left: 100%;
-    transform: translate(-($bar_item_size + $gap), 0);
-  }
-
-  &.above_submit {
-    bottom: $bar_item_size + $gap * 2;
+    left: $gap;
+    transform: none;
   }
 
   &.shown {
@@ -28,26 +25,63 @@
 }
 
 .button {
-  @include outer_shadow;
+  // On wide screens an outlined pill half again as tall as it is wide, the
+  // arrow in the end it points to; round and filled where the button sits over
+  // the post.
+  $height: $bar_item_size * 1.5;
+  $shift: ($height - $bar_item_size) * 0.5;
+  $turn: 200ms;
 
-  background: $content_bg_lighter;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px $gray_75;
   width: $bar_item_size;
-  height: $bar_item_size;
+  height: $height;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: $bar_item_size * 0.5;
   cursor: pointer;
   border: none;
   outline: none;
-  color: white;
+  color: $gray_50;
+  opacity: 0.75;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 250ms, color 250ms, box-shadow 250ms,
+    opacity 250ms;
 
+  &:hover,
+  &:focus-visible {
+    background: $content_bg_lighter;
+    box-shadow: inset 0 0 0 1px transparent;
+    color: white;
+    opacity: 1;
+  }
+
+  // slides to the other end first, then turns around
   svg {
-    transition: transform 250ms;
+    translate: 0 $shift;
+    transition: translate $turn, rotate $turn $turn;
   }
 
   &.up svg {
-    transform: rotate(180deg);
+    translate: 0 (-$shift);
+    rotate: 180deg;
+  }
+
+  @media (max-width: $content_width + ($bar_height + $gap) * 2) {
+    background: $content_bg;
+    height: $bar_item_size;
+    opacity: 1;
+
+    &,
+    &:hover,
+    &:focus-visible {
+      @include outer_shadow;
+    }
+
+    svg,
+    &.up svg {
+      translate: none;
+    }
   }
 }

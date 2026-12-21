@@ -39,6 +39,10 @@ declare module 'foliate-js/view.js' {
 
   export interface FoliateRenderer extends HTMLElement {
     setStyles?: (css: string | [string, string]) => void;
+    /** On the book's first page; only paginated renderers know. */
+    readonly atStart?: boolean;
+    /** On the book's last page; only paginated renderers know. */
+    readonly atEnd?: boolean;
   }
 
   /** Parses a file into a book; throws for formats it can't read. */

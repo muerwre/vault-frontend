@@ -4,7 +4,6 @@ import classNames from 'classnames';
 import { ArrowDownIcon } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 
-import { useAuth } from '~/hooks/auth/useAuth';
 import { usePageScrollPosition } from '~/hooks/dom/usePageScrollPosition';
 
 import styles from './styles.module.scss';
@@ -16,11 +15,9 @@ const NEAR_BOTTOM_SCREENS = 2;
 
 /**
  * A round button beside the post that jumps to the page's end, or back to
- * its top once the reader is near the end. It stacks above the submit
- * button, which only members see.
+ * its top once the reader is near the end.
  */
 const NodeScrollControl: FC = observer(() => {
-  const { isUser, fetched } = useAuth();
   const position = usePageScrollPosition();
 
   const isShown =
@@ -37,12 +34,7 @@ const NodeScrollControl: FC = observer(() => {
   }, [goesUp]);
 
   return (
-    <div
-      className={classNames(styles.wrap, {
-        [styles.shown]: isShown,
-        [styles.above_submit]: isUser && fetched,
-      })}
-    >
+    <div className={classNames(styles.wrap, { [styles.shown]: isShown })}>
       <button
         type="button"
         className={classNames(styles.button, { [styles.up]: goesUp })}
