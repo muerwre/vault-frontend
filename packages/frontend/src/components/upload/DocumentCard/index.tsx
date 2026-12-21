@@ -48,7 +48,8 @@ const DocumentCard: FC<Props> = ({
   const metadata = file?.metadata;
   const uploading = !file;
   const fileName = documentDisplayName(file?.name || name || '');
-  const title = metadata?.document_title || fileName;
+  // A guest gets no file name to fall back on.
+  const title = metadata?.document_title || fileName || 'Без названия';
   const format = metadata?.document_format;
 
   // Inside a sortable list a press starts a drag, so controls act on press and

@@ -10,13 +10,14 @@ import { map, type Observable } from 'rxjs';
 import type { AuthedRequest } from '../modules/auth/auth.guards';
 
 /**
- * Songs and books are for members: a guest gets every such file without the
- * address to play or read it from. Applied to whole responses, so a file is
- * covered wherever it sits (a node's files, a text node's blocks, a flow cell,
- * a comment).
+ * Songs and books are for members: a guest gets every such file as its id,
+ * type and metadata alone. Its name, dates and size would let the stored
+ * address be rebuilt, since uploads are named after their upload time.
+ * Applied to whole responses, so a file is covered wherever it sits (a node's
+ * files, a text node's blocks, a flow cell, a comment).
  */
 
-/** File types whose address only members get. */
+/** File types only members get in full. */
 const MEMBER_FILE_TYPES: readonly unknown[] = [
   FILE_TYPES.AUDIO,
   FILE_TYPES.DOCUMENT,
@@ -36,17 +37,26 @@ const isPlain = (value: unknown): value is Record<string, unknown> => {
 const isMemberFile = (value: Record<string, unknown>): boolean =>
   MEMBER_FILE_TYPES.includes(value.type) && 'url' in value && 'mime' in value;
 
+/** What a guest gets of a members-only file. */
+const redactFile = (
+  file: Record<string, unknown>,
+): Record<string, unknown> => ({
+  id: file.id,
+  type: file.type,
+  metadata: file.metadata,
+});
+
 /**
- * The value with every members-only file's `url` and `path` emptied. Copies
- * only what changes: responses may hold objects a service keeps between
- * requests, and a guest's copy must never reach a member.
+ * The value with every members-only file cut down to what a guest gets.
+ * Copies only what changes: responses may hold objects a service keeps
+ * between requests, and a guest's copy must never reach a member.
  */
-export const stripMemberFileUrls = <T>(value: T): T => {
+export const redactMemberFiles = <T>(value: T): T => {
   if (Array.isArray(value)) {
     let changed = false;
 
     const next = value.map((item) => {
-      const stripped = stripMemberFileUrls(item);
+      const stripped = redactMemberFiles(item);
       changed ||= stripped !== item;
       return stripped;
     });
@@ -61,7 +71,7 @@ export const stripMemberFileUrls = <T>(value: T): T => {
   let next: Record<string, unknown> | null = null;
 
   for (const [key, item] of Object.entries(value)) {
-    const stripped = stripMemberFileUrls(item);
+    const stripped = redactMemberFiles(item);
 
     if (stripped !== item) {
       next ??= { ...value };
@@ -70,12 +80,7 @@ export const stripMemberFileUrls = <T>(value: T): T => {
   }
 
   if (isMemberFile(value)) {
-    next ??= { ...value };
-    next.url = '';
-
-    if ('path' in next) {
-      next.path = '';
-    }
+    return redactFile(next ?? value) as T;
   }
 
   return (next ?? value) as T;
@@ -93,8 +98,6 @@ export class GuestFilesInterceptor implements NestInterceptor {
     // routes without an auth guard know nobody, so they count as a guest
     const isGuest = (request.auth?.uid ?? GUEST_USER_ID) === GUEST_USER_ID;
 
-    return isGuest
-      ? next.handle().pipe(map(stripMemberFileUrls))
-      : next.handle();
+    return isGuest ? next.handle().pipe(map(redactMemberFiles)) : next.handle();
   }
 }

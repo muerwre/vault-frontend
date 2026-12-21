@@ -33,20 +33,20 @@ $card_height: $comment_height - $gap;
 }
 
 .cover {
-  // Flush with the card's left edge and as tall as the card, like the
-  // download link on its right edge. As wide as the cover's proportions ask
-  // (2:3 when unknown), kept between half and the whole of its height.
+  // Inside the card's padding, at a fixed height, so a card is no taller than
+  // its cover needs. As wide as the cover's proportions ask (2:3 when
+  // unknown), kept between half and the whole of its height.
+  $cover_height: $card_height - $gap;
   $cover_width: clamp(
-    #{$card_height * 0.5},
-    calc(#{$card_height} * var(--cover-ratio, 0.6667)),
-    #{$card_height}
+    #{$cover_height * 0.5},
+    calc(#{$cover_height} * var(--cover-ratio, 0.6667)),
+    #{$cover_height}
   );
 
   flex: 0 0 $cover_width;
-  align-self: stretch;
   width: $cover_width;
-  margin: (-$gap * 0.5) 0 (-$gap * 0.5) (-$gap * 0.5);
-  border-radius: $radius 0 0 $radius;
+  height: $cover_height;
+  border-radius: $radius * 0.5;
   overflow: hidden;
   position: relative;
   display: flex;
@@ -86,8 +86,8 @@ $card_height: $comment_height - $gap;
   overflow-wrap: anywhere;
 }
 
-// With the details line below, two lines of title would make the card
-// taller than its cover is sized for.
+// With the details line below, two lines of title would make the card, and
+// its comment, taller than an empty one.
 .titleSingle {
   -webkit-line-clamp: 1;
   line-clamp: 1;
