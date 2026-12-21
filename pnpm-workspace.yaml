@@ -1,0 +1,16 @@
+packages:
+  - packages/*
+
+# pnpm runs dependencies' install scripts only for the packages listed here.
+# sharp and @swc/core fetch their native binaries this way, and the backend and
+# the frontend's image optimizer cannot start without them.
+onlyBuiltDependencies:
+  - sharp
+  - '@swc/core'
+
+# Install scripts deliberately skipped: the first two ship prebuilt binaries and
+# only build from source when none fits; core-js-pure's prints a banner.
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - unrs-resolver
+  - core-js-pure

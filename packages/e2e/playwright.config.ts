@@ -20,7 +20,7 @@ const port = (url: string) => new URL(url).port || '80';
  * In CI, Playwright starts the backend and the frontend itself, both pointed at
  * the throwaway database the workflow prepared, and both told the public
  * address so every link the app builds points back at the backend. Locally the
- * processes are started by hand (`yarn dev`, see README), so nothing is
+ * processes are started by hand (`pnpm dev`, see README), so nothing is
  * launched here.
  *
  * The frontend runs `next dev` rather than a production build: `next build`
@@ -43,7 +43,7 @@ const webServer = CI
         stdout: 'pipe' as const,
       },
       {
-        command: `yarn next dev -p ${FRONTEND_DEV_PORT}`,
+        command: `pnpm exec next dev -p ${FRONTEND_DEV_PORT}`,
         cwd: '../frontend',
         // A static file through the backend: proves the proxy works, and
         // answers before any page compiles.

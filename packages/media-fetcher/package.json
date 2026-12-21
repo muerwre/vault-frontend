@@ -15,7 +15,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "@vault/common": "*"
+    "@vault/common": "workspace:*"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",

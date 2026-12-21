@@ -48,13 +48,14 @@ jobs:
           images: git.vault48.org/${{ github.repository_owner }}/vault-media-fetcher
           tags: type=ref,event=branch
 
-      # Repo root as context for both: the lockfile and hoisted dependencies
-      # live there, and the backend builds @vault/common alongside itself.
+      # One Dockerfile, one target per image. The targets share its `deps`
+      # stage, so the packages are downloaded once for all three.
       - name: Build frontend
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./packages/frontend/docker/nextjs-standalone/Dockerfile
+          file: ./ci/Dockerfile
+          target: frontend
           push: false
           tags: ${{ steps.frontend_meta.outputs.tags }}
           labels: ${{ steps.frontend_meta.outputs.labels }}
@@ -67,7 +68,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./ci/backend.Dockerfile
+          file: ./ci/Dockerfile
+          target: backend
           push: false
           tags: ${{ steps.backend_meta.outputs.tags }}
           labels: ${{ steps.backend_meta.outputs.labels }}
@@ -77,7 +79,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./ci/media-fetcher.Dockerfile
+          file: ./ci/Dockerfile
+          target: fetcher
           push: false
           tags: ${{ steps.fetcher_meta.outputs.tags }}
           labels: ${{ steps.fetcher_meta.outputs.labels }}
@@ -87,7 +90,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./packages/frontend/docker/nextjs-standalone/Dockerfile
+          file: ./ci/Dockerfile
+          target: frontend
           push: true
           tags: ${{ steps.frontend_meta.outputs.tags }}
           labels: ${{ steps.frontend_meta.outputs.labels }}
@@ -100,7 +104,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./ci/backend.Dockerfile
+          file: ./ci/Dockerfile
+          target: backend
           push: true
           tags: ${{ steps.backend_meta.outputs.tags }}
           labels: ${{ steps.backend_meta.outputs.labels }}
@@ -109,7 +114,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./ci/media-fetcher.Dockerfile
+          file: ./ci/Dockerfile
+          target: fetcher
           push: true
           tags: ${{ steps.fetcher_meta.outputs.tags }}
           labels: ${{ steps.fetcher_meta.outputs.labels }}
@@ -118,51 +124,64 @@ jobs:
     name: Unit tests
     # Gated on the image build: no point testing a revision that does not build.
     needs: images
-    # The same image as the e2e job, so both share one yarn cache — the cache
-    # version is derived from the path list *and* the compression method, so an
-    # entry written under one image is invisible to a lookup from another.
+    # The same image as the e2e job, so both share one pnpm store cache — the
+    # cache version is derived from the path list *and* the compression method,
+    # so an entry written under one image is invisible to a lookup from another.
     runs-on: playwright
     env:
-      YARN_CACHE_FOLDER: /tmp/yarn-cache
+      PNPM_STORE: /tmp/pnpm-store
       # Git hooks are for people, not runners.
       HUSKY: "0"
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The pnpm version comes from `packageManager` in package.json.
+      - name: Enable pnpm
+        run: corepack enable
+
       # cache@v4 speaks a protocol Forgejo does not implement and silently misses
       # every run, so v3. Restore and save are split so a red suite still leaves
       # the cache warm for the next run. No `runner.os` in the key: the runners
-      # report it with different casing.
-      - name: Restore Yarn downloads
-        id: yarn-cache
+      # report it with different casing. The store is content-addressed, so an
+      # older one from `restore-keys` still holds most of what is needed.
+      - name: Restore pnpm store
+        id: pnpm-cache
         uses: actions/cache/restore@v3
         with:
-          path: ${{ env.YARN_CACHE_FOLDER }}
-          key: yarn-${{ hashFiles('yarn.lock') }}
-          restore-keys: yarn-
+          path: ${{ env.PNPM_STORE }}
+          key: pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-
 
-      # Install scripts stay on: sharp downloads its native binary in one, and
-      # the backend cannot start without it.
+      # Only what the suites below need: the frontend's tree is never installed.
+      # Install scripts of the packages allowed in pnpm-workspace.yaml run: sharp
+      # fetches its native binary in one, and the backend cannot start without it.
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: >-
+          pnpm install --frozen-lockfile --store-dir "$PNPM_STORE"
+          --filter @vault/backend... --filter @vault/media-fetcher...
 
-      - name: Save Yarn downloads
-        if: ${{ steps.yarn-cache.outputs.cache-hit != 'true' }}
+      - name: Save pnpm store
+        if: ${{ steps.pnpm-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v3
         with:
-          path: ${{ env.YARN_CACHE_FOLDER }}
-          key: yarn-${{ hashFiles('yarn.lock') }}
+          path: ${{ env.PNPM_STORE }}
+          key: pnpm-${{ hashFiles('pnpm-lock.yaml') }}
 
       # The backend and the fetcher resolve @vault/common through its built dist.
       - name: Build shared package
-        run: yarn common:build
+        run: pnpm common:build
+
+      # The image build compiles with SWC, which does not check types.
+      - name: Typecheck backend
+        run: pnpm --filter @vault/backend run typecheck
 
       # Unit specs only. The integration specs run against the production dump,
       # which carries real user data and is never available to CI.
       - name: Run backend unit tests
-        run: yarn backend:test
+        run: pnpm backend:test
 
       # Child processes and the backend are faked; nothing reaches YouTube.
       - name: Run media fetcher unit tests
-        run: yarn fetcher:test
+        run: pnpm fetcher:test

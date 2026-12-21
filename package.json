@@ -5,36 +5,33 @@
   "engines": {
     "node": ">=22.12.0"
   },
-  "workspaces": [
-    "packages/*"
-  ],
   "scripts": {
     "prepare": "husky install",
-    "build": "yarn lerna run build",
-    "dev": "NODE_ENV=development lerna run dev --parallel",
-    "typecheck": "yarn lerna run typecheck",
-    "lint": "yarn lerna run lint --no-bail",
-    "frontend:dev": "yarn workspace @vault/frontend run dev",
-    "frontend:build": "yarn workspace @vault/frontend run build",
-    "backend:dev": "yarn workspace @vault/backend run dev",
-    "backend:build": "yarn workspace @vault/backend run build",
-    "common:build": "yarn workspace @vault/common run build",
-    "fetcher:dev": "yarn workspace @vault/media-fetcher run dev",
-    "fetcher:build": "yarn workspace @vault/media-fetcher run build",
-    "fetcher:test": "yarn workspace @vault/media-fetcher run test",
+    "build": "pnpm -r run build",
+    "dev": "NODE_ENV=development pnpm -r --parallel run dev",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r --no-bail run lint",
+    "frontend:dev": "pnpm --filter @vault/frontend run dev",
+    "frontend:build": "pnpm --filter @vault/frontend run build",
+    "backend:dev": "pnpm --filter @vault/backend run dev",
+    "backend:build": "pnpm --filter @vault/backend run build",
+    "common:build": "pnpm --filter @vault/common run build",
+    "fetcher:dev": "pnpm --filter @vault/media-fetcher run dev",
+    "fetcher:build": "pnpm --filter @vault/media-fetcher run build",
+    "fetcher:test": "pnpm --filter @vault/media-fetcher run test",
     "db:up": "docker compose -f ci/dev.compose.yml up -d",
     "db:down": "docker compose -f ci/dev.compose.yml down",
     "db:reset": "docker compose -f ci/dev.compose.yml down -v && docker compose -f ci/dev.compose.yml up -d",
     "db:cli": "docker exec -it vault-db mariadb -uroot -ppassword adonis",
-    "backend:migration:run": "yarn workspace @vault/backend run migration:run",
-    "backend:schema:drift": "yarn workspace @vault/backend run schema:drift",
-    "backend:read-check": "yarn workspace @vault/backend run read-check",
-    "backend:auth-check": "yarn workspace @vault/backend run auth-check",
-    "backend:test": "yarn workspace @vault/backend run test",
-    "backend:test:int": "yarn workspace @vault/backend run test:int",
-    "backend:test:all": "yarn workspace @vault/backend run test:all",
-    "backend:coverage": "yarn workspace @vault/backend run coverage",
-    "e2e:test": "yarn workspace @vault/e2e run test"
+    "backend:migration:run": "pnpm --filter @vault/backend run migration:run",
+    "backend:schema:drift": "pnpm --filter @vault/backend run schema:drift",
+    "backend:read-check": "pnpm --filter @vault/backend run read-check",
+    "backend:auth-check": "pnpm --filter @vault/backend run auth-check",
+    "backend:test": "pnpm --filter @vault/backend run test",
+    "backend:test:int": "pnpm --filter @vault/backend run test:int",
+    "backend:test:all": "pnpm --filter @vault/backend run test:all",
+    "backend:coverage": "pnpm --filter @vault/backend run coverage",
+    "e2e:test": "pnpm --filter @vault/e2e run test"
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.10",
@@ -45,7 +42,6 @@
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-prettier": "^5.1.3",
     "husky": "^7.0.4",
-    "lerna": "^8.1.8",
     "lint-staged": "^12.1.6",
     "prettier": "^3.0.0",
     "typescript": "^5.3.3"
@@ -54,5 +50,6 @@
     "packages/frontend/**/*.{js,jsx,ts,tsx}": [
       "eslint --fix --no-error-on-unmatched-pattern"
     ]
-  }
+  },
+  "packageManager": "pnpm@10.34.10"
 }

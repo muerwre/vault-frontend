@@ -11,13 +11,13 @@ Start the app as usual, then point the suite at its one public address — the
 backend, which proxies pages to the frontend:
 
 ```sh
-yarn db:up        # seeded database
-yarn dev          # backend on PORT (3000), proxying pages to next dev
+pnpm db:up        # seeded database
+pnpm dev          # backend on PORT (3000), proxying pages to next dev
 
 cd packages/e2e
 E2E_BASE_URL=http://localhost:3000 \
 E2E_JWT_SECRET=<the backend's JWT_SECRET> \
-yarn test
+pnpm test
 ```
 
 `E2E_BASE_URL` must be the same address the app was configured with
@@ -41,14 +41,14 @@ database:
 docker run -d --rm --name vault-e2e-db -e MARIADB_ROOT_PASSWORD=password \
   -e MARIADB_DATABASE=adonis -p 3399:3306 mariadb:10.8
 export DB_HOST=127.0.0.1 DB_PORT=3399
-yarn workspace @vault/e2e db:wait
-yarn backend:migration:run
-yarn workspace @vault/e2e db:seed        # refuses a non-empty database
-yarn common:build && yarn backend:build
+pnpm --filter @vault/e2e run db:wait
+pnpm backend:migration:run
+pnpm --filter @vault/e2e run db:seed        # refuses a non-empty database
+pnpm common:build && pnpm backend:build
 
 CI=true JWT_SECRET=s E2E_JWT_SECRET=s UPLOADS_PATH=/tmp/uploads \
 E2E_BASE_URL=http://localhost:3010 \
-yarn e2e:test
+pnpm e2e:test
 ```
 
 Flow posts in the seed are backdated past 30 days: the flow's `after` page holds
