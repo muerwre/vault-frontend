@@ -6,7 +6,7 @@
  * Boots the real AppModule plus a throwaway controller exercising each guard
  * level, then drives it over HTTP.
  *
- * Usage: yarn auth-check
+ * Usage: pnpm auth-check
  */
 import { Controller, Get, Module, UseGuards } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';

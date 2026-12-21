@@ -155,8 +155,8 @@ jobs:
           restore-keys: pnpm-
 
       # Only what the suites below need: the frontend's tree is never installed.
-      # Install scripts of the packages allowed in pnpm-workspace.yaml run: sharp
-      # fetches its native binary in one, and the backend cannot start without it.
+      # Native binaries (sharp's, SWC's) come as optional packages or from the
+      # install scripts pnpm-workspace.yaml allows.
       - name: Install dependencies
         run: >-
           pnpm install --frozen-lockfile --store-dir "$PNPM_STORE"

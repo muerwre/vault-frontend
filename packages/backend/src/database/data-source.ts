@@ -37,7 +37,7 @@ export const dataSourceOptions: DataSourceOptions = {
   synchronize: false,
 
   /**
-   * Pending migrations are applied when the connection opens — on `yarn dev`
+   * Pending migrations are applied when the connection opens — on `pnpm dev`
    * restarts and on container start alike, so the schema never lags the code
    * that expects it.
    *

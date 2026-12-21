@@ -22,7 +22,7 @@ services:
       MARIADB_ROOT_PASSWORD: password
       MARIADB_DATABASE: adonis
       # Creates the `mysql@localhost` socket-auth account the healthcheck uses.
-      # Applied at initdb time, so it needs a fresh volume (`yarn db:reset`).
+      # Applied at initdb time, so it needs a fresh volume (`pnpm db:reset`).
       MARIADB_MYSQL_LOCALHOST_USER: 1
     ports:
       - '3306:3306'
@@ -30,7 +30,7 @@ services:
       # The entrypoint decompresses and runs *.sql.xz from initdb.d, so the dump
       # mounts as-is. It is applied against MARIADB_DATABASE and, being an initdb
       # script, runs ONLY when the data volume is empty — re-seeding means wiping
-      # the volume (`yarn db:reset`).
+      # the volume (`pnpm db:reset`).
       - ../examples/2026-07-15-vault-stable__db.sql.xz:/docker-entrypoint-initdb.d/dump.sql.xz:ro
       - vault-db-data:/var/lib/mysql
     healthcheck:
