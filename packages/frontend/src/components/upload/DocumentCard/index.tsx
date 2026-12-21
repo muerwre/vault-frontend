@@ -5,9 +5,12 @@ import { BookIcon, DownloadIcon, XIcon } from 'lucide-react';
 
 import { ArcProgress } from '~/components/common/ArcProgress';
 import { InputText } from '~/components/input/InputText';
+import { Dialog } from '~/constants/modal/dialog';
 import { imagePresets } from '~/constants/urls';
+import { useShowModal } from '~/hooks/modal/useShowModal';
 import { IFile } from '~/types';
 import { getURL, getURLFromString } from '~/utils/dom';
+import { readerEngineOf } from '~/utils/reader';
 import { documentDisplayName } from '~/utils/uploader';
 
 import styles from './styles.module.scss';
@@ -31,7 +34,10 @@ const formatSize = (bytes: number) =>
     ? `${(bytes / 1024 / 1024).toFixed(1)} МБ`
     : `${Math.max(1, Math.round(bytes / 1024))} КБ`;
 
-/** A document attached to a comment: its cover, title and author, as a download. */
+/**
+ * A document attached to a comment: its cover, title and author. A format the
+ * reader handles opens in it; any other is a download.
+ */
 const DocumentCard: FC<Props> = ({
   file,
   name,
@@ -75,6 +81,12 @@ const DocumentCard: FC<Props> = ({
   );
 
   const editable = !!file && !!onChange;
+
+  const showReader = useShowModal(Dialog.BookReader);
+  const openReader = useCallback(
+    () => file && showReader({ file }),
+    [file, showReader],
+  );
 
   const content = (
     <>
@@ -163,11 +175,42 @@ const DocumentCard: FC<Props> = ({
     );
   }
 
+  const href = getURL(file);
+  const download = format ? `${title}.${format}` : file.name;
+
+  // A button stretched over the card opens the reader; the download link sits
+  // beside it rather than inside, so each stays a control of its own.
+  if (readerEngineOf(file)) {
+    return (
+      <div className={classNames(styles.card, styles.link, styles.readable)}>
+        <button
+          type="button"
+          className={styles.open}
+          onClick={openReader}
+          aria-label={`Читать: ${title}`}
+          title="Читать"
+        />
+        {content}
+        <a
+          className={styles.downloadLink}
+          href={href}
+          download={download}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Скачать"
+          title="Скачать"
+        >
+          <DownloadIcon size={18} />
+        </a>
+      </div>
+    );
+  }
+
   return (
     <a
       className={classNames(styles.card, styles.link)}
-      href={getURL(file)}
-      download={format ? `${title}.${format}` : file.name}
+      href={href}
+      download={download}
       target="_blank"
       rel="noopener noreferrer"
     >

@@ -18,6 +18,7 @@ export enum Dialog {
   EditNode = 'EditNode',
   TelegramAttach = 'TelegramAttach',
   GoogleLoginDisabled = 'GoogleLoginDisabled',
+  BookReader = 'BookReader',
 }
 
 /** Sign-in and signup dialogs: they share the login scene while switching. */

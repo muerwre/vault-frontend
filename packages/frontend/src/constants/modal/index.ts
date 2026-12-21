@@ -21,6 +21,12 @@ const PhotoSwipe = lazy(() =>
   })),
 );
 
+const BookReader = lazy(() =>
+  import('~/containers/dialogs/BookReader').then((it) => ({
+    default: it.BookReader,
+  })),
+);
+
 export const DIALOG_CONTENT = {
   [Dialog.Login]: LoginDialog,
   [Dialog.Register]: LoginDialog, // TODO: make inviting dialog
@@ -36,4 +42,5 @@ export const DIALOG_CONTENT = {
   [Dialog.EditNode]: EditorEditDialog,
   [Dialog.TelegramAttach]: TelegramAttachDialog,
   [Dialog.GoogleLoginDisabled]: GoogleLoginDisabledDialog,
+  [Dialog.BookReader]: BookReader,
 } as const;

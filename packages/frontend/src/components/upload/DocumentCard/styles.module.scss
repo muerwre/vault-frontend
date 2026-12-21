@@ -14,7 +14,11 @@
   text-decoration: none;
   min-width: 0;
 
-  a#{&}:hover {
+  &.link {
+    cursor: pointer;
+  }
+
+  &.link:hover {
     background: $content_bg_light;
   }
 }
@@ -109,7 +113,58 @@
   }
 }
 
+// Covers the card that opens the reader, under its download link.
+.open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: none;
+  border-radius: inherit;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $color_primary;
+    outline-offset: -2px;
+  }
+}
+
+// On a card that opens the reader, the download icon is a link of its own,
+// with room for a finger: the full height of the card's right edge.
+.downloadLink {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 $radius $radius 0;
+  color: inherit;
+  opacity: 0.5;
+  transition: opacity 250ms, color 250ms, background-color 250ms;
+
+  .card:hover & {
+    opacity: 0.8;
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    color: $color_primary;
+    background: $content_bg_lightest;
+  }
+}
+
 // Keeps the text clear of the download icon.
 .link .info {
   padding-right: $gap * 1.5;
+}
+
+.readable .info {
+  padding-right: 44px;
 }

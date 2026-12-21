@@ -9,7 +9,7 @@ type Props = {
   files: IFile[];
 };
 
-/** Documents of a posted comment, each a download link. */
+/** Documents of a posted comment: readable ones open in the reader, the rest download. */
 const DocumentList: FC<Props> = ({ files }) => (
   <div className={styles.list}>
     {files.map((file) => (

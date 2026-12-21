@@ -1,5 +1,5 @@
 const { existsSync, readFileSync } = require('fs');
-const { join } = require('path');
+const { dirname, join } = require('path');
 
 /**
  * Reads only the given keys from the repo-root env files. The root `.env.local`
@@ -74,6 +74,16 @@ module.exports = withBundleAnalyzer(
       // they would be left out and the server would fail to start.
       outputFileTracingRoot: join(__dirname, '../..'),
     },
+    webpack(config) {
+      // foliate-js exports its modules by a `./*.js` pattern, which this webpack
+      // can't resolve. Node can, so the package is found here and aliased.
+      config.resolve.alias['foliate-js'] = dirname(
+        require.resolve('foliate-js/view.js'),
+      );
+
+      return config;
+    },
+
     /** rewrite old-style node paths */
     async rewrites() {
       return [
