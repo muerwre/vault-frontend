@@ -13,6 +13,7 @@ import {
   remoteYoutubeThumbUrl,
   remoteFileName,
   resolveUploadPath,
+  storagePathOf,
   youtubeThumbPath,
 } from './upload.paths';
 
@@ -148,6 +149,22 @@ describe('upload paths', () => {
       expect(needsScaling('image/svg+xml')).toBe(false);
       expect(needsScaling('image/jpeg')).toBe(true);
       expect(needsScaling('image/png')).toBe(true);
+    });
+  });
+
+  describe('storagePathOf', () => {
+    it('reads the path under the uploads root from the url', () => {
+      expect(
+        storagePathOf('REMOTE_CURRENT://uploads/2015/8/image/photo.jpg'),
+      ).toBe('uploads/2015/8/image/photo.jpg');
+    });
+
+    it('has no path for files hosted elsewhere or without a url', () => {
+      expect(storagePathOf('REMOTE_OLD://attached/a.mp3')).toBeNull();
+      expect(storagePathOf('https://example.org/a.jpg')).toBeNull();
+      expect(storagePathOf('REMOTE_CURRENT://')).toBeNull();
+      expect(storagePathOf('')).toBeNull();
+      expect(storagePathOf(null)).toBeNull();
     });
   });
 

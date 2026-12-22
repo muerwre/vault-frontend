@@ -123,6 +123,22 @@ describe('image metadata backfill on node read (integration)', () => {
     });
   });
 
+  it('finds an older image whose stored full path points at another host', async () => {
+    const fileId = await imageOnDisk({});
+    await db.query(
+      "UPDATE file SET full_path = CONCAT('/var/legacy/host/', full_path) WHERE id = ?",
+      [fileId],
+    );
+    const nodeId = await imageNode(fileId);
+
+    await http().get(`/api/nodes/${nodeId}`).expect(200);
+
+    expect((await readFile(db, fileId)).metadata).toMatchObject({
+      width: 40,
+      height: 30,
+    });
+  });
+
   it('leaves complete metadata alone', async () => {
     const complete = { width: 1, height: 2, dominant_color: '#ABCDEF' };
     const fileId = await imageOnDisk(complete);

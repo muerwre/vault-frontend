@@ -35,6 +35,7 @@ import {
   needsScaling,
   remoteFileName,
   resolveUploadPath,
+  storagePathOf,
 } from './upload.paths';
 import { toStoredText } from './utf8mb3';
 
@@ -301,10 +302,11 @@ export class UploadService {
    * disk, and saves it. An image needs it when it has no dimensions or no
    * dominant colour; clients size layouts and placeholders from both. Files
    * are updated in place. Best-effort: a missing or unreadable file is left
-   * as it is.
+   * as it is. Returns how many were filled.
    */
-  async backfillImageMetadata(files: File[]): Promise<void> {
+  async backfillImageMetadata(files: File[]): Promise<number> {
     const { path: root } = getUploadsConfig();
+    let filled = 0;
 
     for (const file of files) {
       const metadata = file.metadata ?? {};
@@ -319,24 +321,28 @@ export class UploadService {
         continue;
       }
 
-      const absolute = resolveUploadPath(root, file.fullPath ?? '');
+      const relative = storagePathOf(file.url);
+      const absolute = relative ? resolveUploadPath(root, relative) : null;
 
       if (!absolute) {
         continue;
       }
 
       try {
-        const filled = {
+        const complete = {
           ...metadata,
           ...(await this.imageMetadata(await readFile(absolute))),
         };
 
-        await this.files.update(file.id, { metadata: filled });
-        file.metadata = filled;
+        await this.files.update(file.id, { metadata: complete });
+        file.metadata = complete;
+        filled += 1;
       } catch {
         // Missing on disk or undecodable: leave the stored metadata alone.
       }
     }
+
+    return filled;
   }
 
   private async imageMetadata(contents: Buffer): Promise<FileMetadata> {

@@ -157,6 +157,14 @@ export const isUploadTargetAllowed = (target: string): target is UploadTarget =>
 export const needsScaling = (mime: string): boolean => mime !== 'image/svg+xml';
 
 /**
+ * Where a stored file lives under the uploads root, read from its url, which
+ * is what the static route serves; null for files hosted elsewhere.
+ * `full_path` is not reliable for this: older rows hold absolute paths.
+ */
+export const storagePathOf = (url: string | null | undefined): string | null =>
+  url?.startsWith(URL_PREFIX) ? url.slice(URL_PREFIX.length) || null : null;
+
+/**
  * Resolves a request path under the uploads root, refusing anything that escapes
  * it. Returns null rather than throwing so callers answer 404.
  */
