@@ -30,8 +30,6 @@ const BorisLayout = observer(({ title, stats, isLoadingStats }: Props) => {
           <div className={styles.caption}>
             <div className={styles.caption_text}>{title}</div>
           </div>
-
-          <img src="/images/boris_robot.svg" alt="Борис" />
         </div>
 
         <div className={styles.container}>
