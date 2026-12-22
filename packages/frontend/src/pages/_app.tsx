@@ -1,5 +1,6 @@
 import App from 'next/app';
 import Head from 'next/head';
+import Script from 'next/script';
 
 import { BottomContainer } from '~/components/common/BottomContainer';
 import { Modal } from '~/containers/dialogs/Modal';
@@ -52,16 +53,16 @@ export default class MyApp extends App {
                                   content="width=device-width, initial-scale=1.0, minimum-scale=1.0, user-scalable=0"
                                 />
 
-                                <script
-                                  async
-                                  src="https://anal.vault48.org/script.js"
-                                  data-website-id="609209de-4241-48ba-9317-769f45a632a5"
-                                />
-
                                 {!!canonicalURL && (
                                   <link rel="canonical" href={canonicalURL} />
                                 )}
                               </Head>
+
+                              <Script
+                                src="https://anal.vault48.org/script.js"
+                                data-website-id="609209de-4241-48ba-9317-769f45a632a5"
+                                strategy="afterInteractive"
+                              />
 
                               <MainLayout>
                                 <ToastProvider />

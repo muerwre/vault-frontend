@@ -8,7 +8,7 @@
   "scripts": {
     "prepare": "husky install",
     "build": "pnpm -r run build",
-    "dev": "NODE_ENV=development pnpm -r --parallel run dev",
+    "dev": "NODE_ENV=development pnpm --parallel --filter @vault/common --filter @vault/backend --filter @vault/frontend run dev",
     "typecheck": "pnpm -r run typecheck",
     "lint": "pnpm -r --no-bail run lint",
     "frontend:dev": "pnpm --filter @vault/frontend run dev",

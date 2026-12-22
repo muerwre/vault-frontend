@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -149,7 +150,7 @@ const NodeComments = observer(({ order }: Props) => {
         {order === 'DESC' && more}
 
         {groupped.map((group, index) => (
-          <>
+          <Fragment key={group.ids.join()}>
             {isFirstGroupWithNewComment(group, groupped[index - 1]) && (
               <a
                 id={NEW_COMMENT_ANCHOR_NAME}
@@ -159,7 +160,6 @@ const NodeComments = observer(({ order }: Props) => {
 
             <Comment
               nodeId={node.id!}
-              key={group.ids.join()}
               group={group}
               highlighted={
                 node.id === BORIS_NODE_ID && group.user.id === ANNOUNCE_USER_ID
@@ -172,7 +172,7 @@ const NodeComments = observer(({ order }: Props) => {
               isSame={group.user.id === user.id}
               saveComment={onSaveComment}
             />
-          </>
+          </Fragment>
         ))}
 
         {order === 'ASC' && more}

@@ -1,4 +1,4 @@
-import { HTMLAttributes, memo } from 'react';
+import { Fragment, HTMLAttributes, memo } from 'react';
 
 import classNames from 'classnames';
 import { parseISO } from 'date-fns';
@@ -84,7 +84,7 @@ const Comment = memo(
             );
 
             return (
-              <>
+              <Fragment key={comment.id}>
                 <a id={getCommentId(comment.id)} className={styles.anchor} />
 
                 <CommentContent
@@ -97,9 +97,8 @@ const Comment = memo(
                   onLike={() => onLike(comment.id, !comment.liked)}
                   onDelete={(val: boolean) => onDelete(comment.id, val)}
                   onShowImageModal={onShowImageModal}
-                  key={comment.id}
                 />
-              </>
+              </Fragment>
             );
           })}
         </div>
