@@ -2153,11 +2153,6 @@
   <use transform="translate(0 400)" width="100%" height="100%" xlink:href="#fO"/>
   <path d="M1091.54 1106.262c-.016.034-.025.065-.04.1-6.433 18.41-11.22 19.475-25.092 20.976 1.686.432 4.72 1.486 7.164 3.93 3.561 3.56 35.428 34.195 35.428 34.195s-16.134-41.095-16.459-46.406c-.325-5.31-.342-12.795-.342-12.795z" fill="#7b7b7b"/>
   <path d="M899.5 1048.862v-75.5l-1.525-.408v-12.092l2.014.54v-150.54" fill="none" opacity=".585" stroke="url(#gc)" stroke-linejoin="round"/>
-  <g id="glow" transform="matrix(2.8719 0 0 2.8719 -3430.2 -2552.2)">
-   <circle transform="matrix(2.1518 0 0 2.1518 -1650 -1191.7)" cx="1432.5" cy="1034.6" r="2.25" fill="#f00" filter="url(#gd)"/>
-   <circle cx="1432.2" cy="1034.6" r="2.25" fill="#ffd5d5"/>
-   <circle transform="matrix(.56733 0 0 .56733 619.69 447.64)" cx="1432.2" cy="1034.6" r="5.75" fill="#f95" filter="url(#ge)"/>
-  </g>
   <g stroke-width="1.6994">
    <g transform="translate(642.26 508.14) scale(.58845)">
     <path d="M570 302.362h57.718v749H570z" fill="url(#gn)"/>

@@ -17,8 +17,105 @@
   z-index: 1;
   inset: 0;
   overflow: hidden;
-  background: url('/images/muro_pipes.min.svg') var(--content_bg_darker);
+  background: var(--content_bg_darker);
+}
+
+// Viewport-sized layer; height is extended from JS by the distance it drifts
+.pipes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  overflow: hidden;
+  container-type: inline-size;
+  will-change: transform;
+  background: url('/images/muro_pipes.min.svg');
   background-size: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in;
+
+  &.loaded {
+    opacity: 1;
+  }
+}
+
+// One glow per background tile, placed over the lamp in muro_pipes.min.svg.
+// Sizes come from the 1052.4 x 744.09 canvas: the tile is 100cqw wide,
+// glow box is 72 units at (646.94, 74.8).
+.glow {
+  position: absolute;
+  left: 61.473cqw;
+  top: calc(7.1076cqw + var(--tile) * 70.7041cqw);
+  width: 6.8416cqw;
+  height: 6.8416cqw;
+  background: url('/images/muro_pipes_glow.min.svg') no-repeat;
+  background-size: 100%;
+  animation: flicker 4s infinite linear;
+  will-change: transform, opacity;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  8% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  12% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+  20% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  27% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+  35% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+  44% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  52% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  57% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+  66% {
+    opacity: 0.55;
+    transform: scale(0.93);
+  }
+  74% {
+    opacity: 0.95;
+    transform: scale(1.14);
+  }
+  83% {
+    opacity: 0.75;
+    transform: scale(1.01);
+  }
+  90% {
+    opacity: 0.9;
+    transform: scale(1.09);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
 }
 
 .header {

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="72" height="72" viewBox="646.94 74.8 72 72" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <filter id="gd" x="-.6576" y="-.6576" width="2.3152" height="2.3152" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation="1.233"/>
+  </filter>
+  <filter id="ge" x="-.40445" y="-.40445" width="1.8089" height="1.8089" color-interpolation-filters="sRGB">
+   <feGaussianBlur stdDeviation="1.938"/>
+  </filter>
+ </defs>
+ <g transform="translate(0 -308.27)">
+  <g id="glow" transform="matrix(2.8719 0 0 2.8719 -3430.2 -2552.2)">
+   <circle transform="matrix(2.1518 0 0 2.1518 -1650 -1191.7)" cx="1432.5" cy="1034.6" r="2.25" fill="#f00" filter="url(#gd)"/>
+   <circle cx="1432.2" cy="1034.6" r="2.25" fill="#ffd5d5"/>
+   <circle transform="matrix(.56733 0 0 .56733 619.69 447.64)" cx="1432.2" cy="1034.6" r="5.75" fill="#f95" filter="url(#ge)"/>
+  </g>
+ </g>
+</svg>
