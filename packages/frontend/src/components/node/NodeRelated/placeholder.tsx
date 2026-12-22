@@ -1,4 +1,4 @@
-import { FC, memo } from 'react';
+import { memo } from 'react';
 
 import classNames from 'classnames';
 
@@ -11,7 +11,7 @@ import styles from './styles.module.scss';
 
 interface Props {}
 
-const NodeRelatedPlaceholder: FC<Props> = memo(() => {
+const NodeRelatedPlaceholder = memo(() => {
   return (
     <Group className={classNames(styles.wrap, styles.placeholder)}>
       <div className={styles.title}>

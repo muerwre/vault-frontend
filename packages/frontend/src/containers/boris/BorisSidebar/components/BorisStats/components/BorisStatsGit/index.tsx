@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { Placeholder } from '~/components/placeholders/Placeholder';
 import { GithubIssue } from '~/types/boris';
@@ -12,7 +12,7 @@ interface Props {
   isLoading: boolean;
 }
 
-const BorisStatsGit: FC<Props> = ({ issues, isLoading }) => {
+const BorisStatsGit = ({ issues, isLoading }: Props) => {
   const open = useMemo(
     () =>
       issues

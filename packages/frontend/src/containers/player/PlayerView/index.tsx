@@ -1,11 +1,11 @@
-import { useEffect, VFC } from 'react';
+import { useEffect } from 'react';
 
 import { PlayerState } from '~/constants/player';
 import { useAudioPlayer } from '~/utils/providers/AudioPlayerProvider';
 
 import { PlayerBar } from './components/PlayerBar';
 
-const PlayerView: VFC = () => {
+const PlayerView = () => {
   const { file, stop, status } = useAudioPlayer();
   const isShown = status !== PlayerState.UNSET && !!file;
 

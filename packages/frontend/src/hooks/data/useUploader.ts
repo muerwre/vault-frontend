@@ -11,7 +11,7 @@ import {
   UploadTarget,
 } from '~/constants/uploads';
 import { UploaderStore } from '~/store/uploader/UploaderStore';
-import { IFile } from '~/types';
+import { IFile, IUploadProgressHandler } from '~/types';
 import { showErrorToast } from '~/utils/errors/showToast';
 import { keys } from '~/utils/ramda';
 
@@ -39,8 +39,9 @@ export const useUploader = (
         // TODO: cancel all uploads on unmount
 
         const pending = await store.addPending(id, file);
-        const onProgress = ({ loaded, total }) =>
-          store.updateProgress(id, loaded, total);
+        // total is absent when the size is unknown; ProgressEvent reported 0.
+        const onProgress: IUploadProgressHandler = ({ loaded, total }) =>
+          store.updateProgress(id, loaded, total ?? 0);
         const result = await apiUploadFile({
           file,
           target,

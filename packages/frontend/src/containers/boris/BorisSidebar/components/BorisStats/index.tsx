@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { BorisUsageStats } from '~/types/boris';
 
 import { BorisStatsBackend } from './components/BorisStatsBackend';
@@ -10,7 +8,7 @@ interface Props {
   isLoading: boolean;
 }
 
-const BorisStats: FC<Props> = ({ stats, isLoading }) => {
+const BorisStats = ({ stats, isLoading }: Props) => {
   return (
     <>
       <BorisStatsBackend stats={stats.backend} isLoading={isLoading} />

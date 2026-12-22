@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { Tags } from '~/containers/tags/Tags';
 import { useNodeFormContext } from '~/hooks/node/useNodeFormFormik';
@@ -11,7 +11,7 @@ import styles from './styles.module.scss';
  * sent until the post is saved, when they are matched or created by title.
  * Tags not saved yet get negative ids, so they can be deleted like the rest.
  */
-const SubmitTags: FC = () => {
+const SubmitTags = () => {
   const { values, setFieldValue } = useNodeFormContext();
   const tags = useMemo(() => values.tags || [], [values.tags]);
 

@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { UploadDropzone } from '~/components/upload/UploadDropzone';
 import { UploadImageGrid } from '~/components/upload/UploadImageGrid';
 import { NodeEditorProps } from '~/types/node';
@@ -10,7 +8,7 @@ import styles from './styles.module.scss';
 
 type Props = NodeEditorProps;
 
-const ImageEditor: FC<Props> = () => {
+const ImageEditor = () => {
   const { pending, files, setFiles, uploadFiles } = useUploaderContext()!;
 
   return (

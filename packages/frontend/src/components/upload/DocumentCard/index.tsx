@@ -1,4 +1,4 @@
-import { CSSProperties, FC, SyntheticEvent, useCallback } from 'react';
+import { CSSProperties, SyntheticEvent, useCallback } from 'react';
 
 import classNames from 'classnames';
 import { BookIcon, DownloadIcon, SearchIcon, XIcon } from 'lucide-react';
@@ -38,13 +38,7 @@ const formatSize = (bytes: number) =>
  * A document attached to a comment: its cover, title and author. A format the
  * reader handles opens in it; any other is a download.
  */
-const DocumentCard: FC<Props> = ({
-  file,
-  name,
-  progress,
-  onDelete,
-  onChange,
-}) => {
+const DocumentCard = ({ file, name, progress, onDelete, onChange }: Props) => {
   const metadata = file?.metadata;
   const uploading = !file;
   const fileName = documentDisplayName(file?.name || name || '');

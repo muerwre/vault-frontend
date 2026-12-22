@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { observer } from 'mobx-react-lite';
 import { useRouter } from 'next/router';
@@ -18,7 +18,7 @@ import { INode } from '~/types';
 import { getPageTitle } from '~/utils/ssr/getPageTitle';
 
 /** Edits an existing post on the submission page. Its type stays as it is. */
-const EditPage: FC = observer(() => {
+const EditPage = observer(() => {
   const router = useRouter();
   const canRender = useUsersOnly();
 

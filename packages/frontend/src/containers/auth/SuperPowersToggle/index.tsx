@@ -1,9 +1,7 @@
-import { FC } from 'react';
-
 import { PreferenceToggle } from '~/containers/auth/PreferenceToggle';
 
 /** Superpowers: unfinished features shown early. */
-const SuperPowersToggle: FC = () => (
+const SuperPowersToggle = () => (
   <PreferenceToggle
     preference="superpowers"
     title="Прорицатель"

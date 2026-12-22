@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import type { UserPreferences } from '@vault/common/constants';
 import { observer } from 'mobx-react-lite';
@@ -24,8 +24,8 @@ interface Props {
 }
 
 /** A switch for one on/off preference, saved to the user's account. */
-const PreferenceToggle: FC<Props> = observer(
-  ({ preference, title, subtitleOn, subtitleOff }) => {
+const PreferenceToggle = observer(
+  ({ preference, title, subtitleOn, subtitleOff }: Props) => {
     const { isUser } = useAuth();
     const { preferences, setPreferences } = usePreferences();
     const [isSaving, setIsSaving] = useState(false);

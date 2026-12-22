@@ -1,4 +1,4 @@
-import { FC, FocusEventHandler, useCallback } from 'react';
+import { FocusEventHandler, useCallback } from 'react';
 
 import { TagWrapper } from '~/components/tags/TagWrapper';
 import { ITag } from '~/types';
@@ -16,7 +16,7 @@ interface Props {
   onDelete?: (id: ITag['ID']) => void;
 }
 
-const Tag: FC<Props> = ({
+const Tag = ({
   tag,
   deletable: deletable,
   hoverable: hoverable,
@@ -24,7 +24,7 @@ const Tag: FC<Props> = ({
   size = 'normal',
   onClick,
   onDelete,
-}) => {
+}: Props) => {
   const onClickHandler = useCallback(() => {
     if (!onClick) return;
     onClick(tag);

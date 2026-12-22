@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { NodeImageLazy } from '~/components/node/NodeImageLazy';
 import { Placeholder } from '~/components/placeholders/Placeholder';
 import { NodeComponentProps } from '~/constants/node';
@@ -13,7 +11,7 @@ import styles from './styles.module.scss';
 
 interface Props extends NodeComponentProps {}
 
-const LabImage: FC<Props> = ({ node, isLoading }) => {
+const LabImage = ({ node, isLoading }: Props) => {
   const images = useNodeImages(node);
   const onClick = useGotoNode(node.id);
 

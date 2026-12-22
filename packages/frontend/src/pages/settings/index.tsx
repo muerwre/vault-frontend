@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { observer } from 'mobx-react-lite';
 
 import { PageTitle } from '~/components/common/PageTitle';
@@ -13,7 +11,7 @@ import { getPageTitle } from '~/utils/ssr/getPageTitle';
  * The viewer's own settings. To guests the page does not exist. An observer:
  * the auth store's `fetched` flips after the user loads.
  */
-const SettingsPage: FC = observer(() => {
+const SettingsPage = observer(() => {
   const { isUser, fetched, user } = useAuth();
 
   useGlobalLoader();

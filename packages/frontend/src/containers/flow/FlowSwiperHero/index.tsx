@@ -1,8 +1,8 @@
-import { FC, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import classNames from 'classnames';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import Image from 'next/future/image';
+import Image from 'next/image';
 import { Autoplay, EffectFade, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperClass from 'swiper/types/swiper-class';
@@ -27,7 +27,7 @@ const autoplay = {
   disableOnInteraction: false,
 };
 
-export const FlowSwiperHero: FC<Props> = ({ heroes }) => {
+export const FlowSwiperHero = ({ heroes }: Props) => {
   const { isTablet } = useWindowSize();
   const { push } = useNavigation();
 

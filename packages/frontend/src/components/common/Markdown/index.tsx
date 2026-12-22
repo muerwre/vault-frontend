@@ -1,4 +1,4 @@
-import { DetailedHTMLProps, VFC, HTMLAttributes } from 'react';
+import { DetailedHTMLProps, HTMLAttributes, PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -11,12 +11,12 @@ interface Props
   children?: string;
 }
 
-const Markdown: VFC<Props> = ({
+const Markdown = ({
   className,
   children = '',
   onClick,
   ...props
-}) => {
+}: PropsWithChildren<Props>) => {
   const onMentionClick = useMentionClicks();
 
   return (

@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -6,8 +6,8 @@ import { Store } from '~/store';
 
 export const StoreContext = createContext<Store>(new Store());
 
-export const StoreContextProvider: FC<{ store: Store }> = observer(
-  ({ children, store }) => {
+export const StoreContextProvider = observer(
+  ({ children, store }: PropsWithChildren<{ store: Store }>) => {
     if (!store.isHydrated) return null;
 
     return (

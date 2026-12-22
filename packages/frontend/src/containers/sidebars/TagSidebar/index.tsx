@@ -1,4 +1,4 @@
-import { useMemo, VFC } from 'react';
+import { useMemo } from 'react';
 
 import { FrownIcon } from 'lucide-react';
 
@@ -20,7 +20,7 @@ interface TagSidebarProps extends SidebarComponentProps<SidebarName.Tag> {
   feature?: string;
 }
 
-const TagSidebar: VFC<TagSidebarProps> = ({ tag, feature, onRequestClose }) => {
+const TagSidebar = ({ tag, feature, onRequestClose }: TagSidebarProps) => {
   const { nodes, hasMore, isLoading, loadMore } = useTagNodes(
     tag,
     feature === 'lab',

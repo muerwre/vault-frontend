@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 import { XIcon } from 'lucide-react';
 
@@ -32,7 +30,7 @@ interface Props {
   onReset?: () => void;
 }
 
-const FlowCellMenu: FC<Props> = ({
+const FlowCellMenu = ({
   onClose,
   currentView,
   hasDescription,
@@ -43,7 +41,7 @@ const FlowCellMenu: FC<Props> = ({
   setViewVertical,
   setViewQuadro,
   onReset,
-}) => {
+}: Props) => {
   return (
     <div className={classNames(styles.dropdown)}>
       {onClose && (

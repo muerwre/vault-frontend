@@ -1,4 +1,4 @@
-import { useMemo, VFC } from 'react';
+import { useMemo } from 'react';
 
 import { CornerMenu } from '~/components/menu/CornerMenu';
 
@@ -7,7 +7,7 @@ interface NoteMenuProps {
   onDelete: () => void;
 }
 
-const NoteMenu: VFC<NoteMenuProps> = ({ onEdit, onDelete }) => {
+const NoteMenu = ({ onEdit, onDelete }: NoteMenuProps) => {
   const actions = useMemo(
     () => [
       {

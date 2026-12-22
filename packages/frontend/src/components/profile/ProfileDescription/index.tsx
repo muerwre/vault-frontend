@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 
 import { Group } from '~/components/common/Group';
@@ -11,7 +9,7 @@ import { useProfileContext } from '~/utils/providers/ProfileProvider';
 
 import styles from './styles.module.scss';
 
-const ProfileDescription: FC = () => {
+const ProfileDescription = () => {
   const { profile, isLoading } = useProfileContext();
   const { user } = useUser();
 

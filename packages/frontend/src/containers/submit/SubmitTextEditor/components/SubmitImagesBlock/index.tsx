@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { IMAGE_BLOCK_MODES, ImageBlockMode } from '@vault/common/constants';
 import classNames from 'classnames';
 import { ImagePlusIcon } from 'lucide-react';
@@ -27,8 +25,14 @@ const MODES: { mode: ImageBlockMode; label: string }[] = [
  * post shows them: a slider, or a grid. A single photo is shown on its own
  * either way, so the choice is offered from the second one.
  */
-const SubmitImagesBlock: FC<BlockEditorProps<IBlockImages>> = observer(
-  ({ block, onChange, disabled, left, onUploading }) => {
+const SubmitImagesBlock = observer(
+  ({
+    block,
+    onChange,
+    disabled,
+    left,
+    onUploading,
+  }: BlockEditorProps<IBlockImages>) => {
     const { uploader, isFull } = useBlockUploader(
       block,
       UploadType.Image,

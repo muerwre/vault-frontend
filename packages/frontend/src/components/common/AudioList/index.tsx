@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 
 import { AudioPlayer } from '~/components/common/AudioPlayer';
@@ -17,12 +15,12 @@ interface Props {
 }
 
 /** Songs as one card of player rows. */
-const AudioList: FC<Props> = ({
+const AudioList = ({
   files,
   compact,
   className,
   onDisabledPlayPress,
-}) => (
+}: Props) => (
   <div className={classNames(styles.wrap, className)}>
     {files.map((file) => (
       <AudioPlayer

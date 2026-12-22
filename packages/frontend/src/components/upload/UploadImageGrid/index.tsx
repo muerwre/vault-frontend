@@ -1,4 +1,4 @@
-import { FC, ReactNode, useCallback } from 'react';
+import { ReactNode, useCallback } from 'react';
 
 import { SortableImageGrid } from '~/components/sortable/SortableImageGrid';
 import { useWindowSize } from '~/hooks/dom/useWindowSize';
@@ -16,13 +16,13 @@ interface Props {
   compact?: boolean;
 }
 
-const UploadImageGrid: FC<Props> = ({
+const UploadImageGrid = ({
   files,
   setFiles,
   locked,
   trailing,
   compact,
-}) => {
+}: Props) => {
   const { isTablet } = useWindowSize();
 
   const onMove = useCallback(

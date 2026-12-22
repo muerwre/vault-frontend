@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import type { IBookFetcher } from '@vault/common/types';
 import useSWR from 'swr';
@@ -11,7 +11,7 @@ import { BookFetcherCard } from './components/BookFetcherCard';
 import styles from './styles.module.scss';
 
 /** The catalogs the shelf searches and downloads from, and their settings. */
-const AdminBookFetchers: FC = () => {
+const AdminBookFetchers = () => {
   const { data, mutate } = useSWR(API.ADMIN.BOOK_FETCHERS, async () => {
     const result = await apiGetBookFetchers();
     return result.fetchers;

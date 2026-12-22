@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes, memo } from 'react';
+import { HTMLAttributes, memo } from 'react';
 
 import classNames from 'classnames';
 import { parseISO } from 'date-fns';
@@ -29,7 +29,7 @@ type Props = HTMLAttributes<HTMLDivElement> & {
   onShowImageModal: (images: IFile[], index: number) => void;
 };
 
-const Comment: FC<Props> = memo(
+const Comment = memo(
   ({
     group,
     nodeId,
@@ -45,7 +45,7 @@ const Comment: FC<Props> = memo(
     onShowImageModal,
     saveComment,
     ...props
-  }) => {
+  }: Props) => {
     return (
       <CommentWrapper
         className={classNames(styles.container, className, {

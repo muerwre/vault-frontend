@@ -1,4 +1,4 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { PropsWithChildren, ReactNode, useMemo } from 'react';
 
 import classNames from 'classnames';
 
@@ -8,7 +8,10 @@ export interface SeparatedMenuProps {
   className?: string;
 }
 
-const SeparatedMenu: FC<SeparatedMenuProps> = ({ children, className }) => {
+const SeparatedMenu = ({
+  children,
+  className,
+}: PropsWithChildren<SeparatedMenuProps>) => {
   const items = useMemo<ReactNode[]>(() => {
     if (!children) {
       return [];

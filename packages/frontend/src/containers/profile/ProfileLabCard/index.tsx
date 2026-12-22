@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Avatar } from '~/components/common/Avatar';
 import { Card } from '~/components/common/Card';
 import { Placeholder } from '~/components/placeholders/Placeholder';
@@ -17,7 +15,7 @@ interface Props {
 }
 
 /** The profile as the first of its lab cards: avatar, then who and info. */
-const ProfileLabCard: FC<Props> = ({ username, profile, isLoading }) => (
+const ProfileLabCard = ({ username, profile, isLoading }: Props) => (
   <div className={styles.wrap}>
     <Card.Row className={styles.head}>
       <Avatar

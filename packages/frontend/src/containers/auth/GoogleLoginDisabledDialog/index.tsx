@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { BetterScrollDialog } from '~/components/common/BetterScrollDialog';
 import { Group } from '~/components/common/Group';
@@ -17,9 +17,9 @@ type GoogleLoginDisabledDialogProps = DialogComponentProps & {};
  * password at signup, so they can still log in with their username and
  * password, or restore the password by email.
  */
-const GoogleLoginDisabledDialog: FC<GoogleLoginDisabledDialogProps> = ({
+const GoogleLoginDisabledDialog = ({
   onRequestClose,
-}) => {
+}: GoogleLoginDisabledDialogProps) => {
   useCloseOnEscape(onRequestClose);
 
   const showRestoreDialog = useShowModal(Dialog.RestoreRequest);

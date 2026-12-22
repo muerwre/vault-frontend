@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes } from 'react';
+import { HTMLAttributes, PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -12,7 +12,7 @@ type Props = HTMLAttributes<HTMLDivElement> & {
   seamless?: boolean;
 };
 
-const Group: FC<Props> = ({
+const Group = ({
   children,
   className = '',
   horizontal = false,
@@ -21,7 +21,7 @@ const Group: FC<Props> = ({
   wrap = false,
   seamless = false,
   ...props
-}) => (
+}: PropsWithChildren<Props>) => (
   <div
     className={classNames(
       styles.group,

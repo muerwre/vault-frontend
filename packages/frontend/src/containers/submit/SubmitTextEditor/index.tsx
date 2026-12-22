@@ -9,7 +9,6 @@ import {
 import { useNodeFormContext } from '~/hooks/node/useNodeFormFormik';
 import { useSortableActions } from '~/hooks/sortable/useSortableActions';
 import { IBlock } from '~/types';
-import { NodeEditorProps } from '~/types/node';
 import {
   BlockType,
   createBlock,
@@ -42,7 +41,7 @@ const getKey = (block: IBlock) => block.key ?? '';
  * and after the blocks inserts new ones there. Empty blocks are dropped on
  * save.
  */
-const SubmitTextEditor: FC<NodeEditorProps> = () => {
+const SubmitTextEditor = () => {
   const { values, setFieldValue, isSubmitting } = useNodeFormContext();
 
   const blocks = useMemo(

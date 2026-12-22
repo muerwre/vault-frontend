@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import { XIcon } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
@@ -8,7 +8,6 @@ import { imagePresets } from '~/constants/urls';
 import { useYoutubeMetadata } from '~/hooks/metadata/useYoutubeMetadata';
 import { useNodeFormContext } from '~/hooks/node/useNodeFormFormik';
 import { IBlock } from '~/types';
-import { NodeEditorProps } from '~/types/node';
 import { getYoutubeId, getYoutubeThumbById } from '~/utils/dom';
 
 import { SubmitCard } from '../SubmitCard';
@@ -27,7 +26,7 @@ interface CardProps {
   onRemove: (id: string) => void;
 }
 
-const SubmitVideoCard: FC<CardProps> = observer(({ item, onRemove }) => {
+const SubmitVideoCard = observer(({ item, onRemove }: CardProps) => {
   const { id } = item;
   const metadata = useYoutubeMetadata(id);
   const title = metadata?.metadata?.title;
@@ -57,13 +56,13 @@ const SubmitVideoCard: FC<CardProps> = observer(({ item, onRemove }) => {
 });
 
 const getVideoId = (it: Video) => it.id;
-const noLocked: FC = () => null;
+const noLocked = () => null;
 
 /**
  * Video node content: a sortable list of YouTube videos ending in an add card.
  * Before the first one, the add card sits centred in the empty zone.
  */
-const SubmitVideoEditor: FC<NodeEditorProps> = () => {
+const SubmitVideoEditor = () => {
   const { values, setFieldValue } = useNodeFormContext();
 
   const videos = useMemo<Video[]>(

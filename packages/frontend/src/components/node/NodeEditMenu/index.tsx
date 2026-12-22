@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import Tippy from '@tippyjs/react';
 import {
   EllipsisVerticalIcon,
@@ -37,7 +35,7 @@ interface NodeEditMenuProps {
   onEdit: () => void;
 }
 
-const NodeEditMenu: VFC<NodeEditMenuProps> = ({
+const NodeEditMenu = ({
   className,
   canStar,
   canPin,
@@ -48,7 +46,7 @@ const NodeEditMenu: VFC<NodeEditMenuProps> = ({
   onPin,
   onLock,
   onEdit,
-}) => {
+}: NodeEditMenuProps) => {
   const { isTablet } = useWindowSize();
 
   if (isTablet) {

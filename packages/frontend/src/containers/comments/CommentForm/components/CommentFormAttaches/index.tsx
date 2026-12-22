@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { SortableAudioGrid } from '~/components/sortable/SortableAudioGrid';
 import { SortableDocumentList } from '~/components/sortable/SortableDocumentList';
@@ -8,7 +8,7 @@ import { useUploaderContext } from '~/utils/context/UploaderContextProvider';
 
 import styles from './styles.module.scss';
 
-const CommentFormAttaches: FC = () => {
+const CommentFormAttaches = () => {
   const {
     files,
     pendingImages,

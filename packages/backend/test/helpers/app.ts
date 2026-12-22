@@ -36,7 +36,7 @@ loadConfig();
  * filter — configured exactly as `main.ts` does, so specs exercise the same
  * request pipeline production will.
  *
- * Requires the seeded local database (`yarn db:up`). Integration specs run
+ * Requires the seeded local database (`pnpm db:up`). Integration specs run
  * serially because they share it.
  */
 export const createTestApp = async (): Promise<INestApplication> => {

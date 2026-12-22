@@ -1,4 +1,4 @@
-import { FC, FormEvent, useCallback, useState } from 'react';
+import { FormEvent, useCallback, useState } from 'react';
 
 import type {
   IBookFetcher,
@@ -52,7 +52,7 @@ const parseAddresses = (value: string, multiple: boolean) =>
     .filter(Boolean);
 
 /** One catalog's settings, with saving and a connection check. */
-const BookFetcherCard: FC<Props> = ({ fetcher, onSaved }) => {
+const BookFetcherCard = ({ fetcher, onSaved }: Props) => {
   const [form, setForm] = useState<FormState>(() => toForm(fetcher));
   const [isSaving, setIsSaving] = useState(false);
   const [isTesting, setIsTesting] = useState(false);

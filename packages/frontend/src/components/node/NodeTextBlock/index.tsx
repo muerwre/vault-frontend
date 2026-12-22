@@ -1,4 +1,4 @@
-import { FC, ReactNode, useCallback, useMemo } from 'react';
+import { ReactNode, useCallback, useMemo } from 'react';
 
 import { IMAGE_BLOCK_MODES, ImageBlockMode } from '@vault/common/constants';
 import classNames from 'classnames';
@@ -26,7 +26,7 @@ interface Props extends NodeComponentProps {
   plain?: boolean;
 }
 
-const TextContent: FC<{ text: string }> = ({ text }) => {
+const TextContent = ({ text }: { text: string }) => {
   const html = useMemo(() => formatTextParagraphs(text), [text]);
 
   return (
@@ -42,11 +42,15 @@ const TextContent: FC<{ text: string }> = ({ text }) => {
 const SLIDER_BLEED = 16;
 const PLAIN_SLIDER_BLEED = 8;
 
-const ImagesContent: FC<{
+const ImagesContent = ({
+  files,
+  mode,
+  plain,
+}: {
   files: IFile[];
   mode: ImageBlockMode;
   plain?: boolean;
-}> = ({ files, mode, plain }) => {
+}) => {
   const showImageModal = useImageModal();
 
   const onClick = useCallback(
@@ -104,7 +108,7 @@ const renderBlock = (
 };
 
 /** A text post's content: its blocks of text, photos, video and songs, in order. */
-const NodeTextBlock: FC<Props> = ({ node, plain }) => {
+const NodeTextBlock = ({ node, plain }: Props) => {
   const background = useColorGradientFromString(node.title, 3, 2);
   const { isTablet } = useWindowSize();
   const askToLogIn = useAskToLogIn('song');

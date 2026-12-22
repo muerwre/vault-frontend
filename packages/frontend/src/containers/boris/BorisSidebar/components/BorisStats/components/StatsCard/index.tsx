@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import classNames from 'classnames';
 
@@ -15,13 +15,13 @@ interface StatsCardProps extends CardProps {
   background?: ReactNode;
 }
 
-const StatsCard: FC<StatsCardProps> = ({
+const StatsCard = ({
   children,
   title,
   background,
   total,
   ...props
-}) => (
+}: PropsWithChildren<StatsCardProps>) => (
   <Card
     {...props}
     className={classNames(styles.card, props.className)}

@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { Placeholder } from '~/components/placeholders/Placeholder';
 import { Tag } from '~/components/tags/Tag';
@@ -12,7 +12,7 @@ interface Props {
   isLoading: boolean;
 }
 
-const LabTags: FC<Props> = ({ tags, isLoading }) => {
+const LabTags = ({ tags, isLoading }: Props) => {
   const openTagSidebar = useTagSidebar();
 
   const onTagClick = useCallback(

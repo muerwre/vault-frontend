@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { ImagePlusIcon } from 'lucide-react';
 
 import { UploadButton } from '~/components/upload/UploadButton';
@@ -8,7 +6,7 @@ import { IEditorComponentProps } from '~/types/node';
 
 type Props = IEditorComponentProps & {};
 
-const UploadImageButton: FC<Props> = () => (
+const UploadImageButton = () => (
   <UploadButton
     accept="image/*"
     icon={<ImagePlusIcon size={24} />}

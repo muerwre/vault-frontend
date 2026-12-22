@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes } from 'react';
+import { HTMLAttributes, PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -10,7 +10,7 @@ type Props = HTMLAttributes<HTMLDivElement> & {
   horizontal?: boolean;
 };
 
-const Padder: FC<Props> = ({
+const Padder = ({
   padding,
   children,
   className,
@@ -18,7 +18,7 @@ const Padder: FC<Props> = ({
   vertical,
   horizontal,
   ...props
-}) => (
+}: PropsWithChildren<Props>) => (
   <div
     className={classNames(styles.padder, className, { vertical, horizontal })}
     style={padding ? { ...style, padding } : style}

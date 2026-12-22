@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { NODE_PLACEMENT, NodePlacement } from '@vault/common/constants';
 import { FlaskConicalIcon, UserIcon, WavesHorizontalIcon } from 'lucide-react';
@@ -25,7 +25,7 @@ const LABELS: Record<PlacementName, string> = {
 };
 
 /** Cycles the node through the flow, the lab and the author's profile. */
-const EditorPublicSwitch: FC<Props> = () => {
+const EditorPublicSwitch = () => {
   const { values, setFieldValue } = useNodeFormContext();
   const placement = getPlacementName(values);
 

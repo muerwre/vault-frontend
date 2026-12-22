@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 import Link from 'next/link';
@@ -18,7 +18,7 @@ interface Props {
  * The admin page: sections in a sidebar on the left, the open one in the main
  * area beside it. On mobile the sidebar sits above.
  */
-const AdminLayout: FC<Props> = ({ active, children }) => (
+const AdminLayout = ({ active, children }: PropsWithChildren<Props>) => (
   <Container>
     <div className={styles.wrap}>
       <aside className={styles.sidebar}>
@@ -26,7 +26,7 @@ const AdminLayout: FC<Props> = ({ active, children }) => (
 
         <VerticalMenu appearance="flat">
           {ADMIN_SECTIONS.map((section) => (
-            <Link key={section.key} href={section.url} passHref>
+            <Link key={section.key} href={section.url} passHref legacyBehavior>
               <VerticalMenu.Item
                 className={classNames({
                   [styles.active]: section.key === active,

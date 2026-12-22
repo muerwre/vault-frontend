@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 
 import { LoaderCircle } from '../LoaderCircle';
@@ -11,10 +9,7 @@ interface LoaderScreenProps {
   align?: 'top' | 'middle';
 }
 
-const LoaderScreen: FC<LoaderScreenProps> = ({
-  className,
-  align = 'middle',
-}) => (
+const LoaderScreen = ({ className, align = 'middle' }: LoaderScreenProps) => (
   <div
     className={classNames(styles.screen, styles[`align-${align}`], className)}
   >

@@ -4,7 +4,12 @@
     // Inside dist, so `deleteOutDir` removes it with the output. Kept outside,
     // it survives the wipe and tells tsc the deleted files are still current,
     // so a rebuild emits only what changed and leaves dist half-empty.
-    "tsBuildInfoFile": "./dist/tsconfig.build.tsbuildinfo"
+    "tsBuildInfoFile": "./dist/tsconfig.build.tsbuildinfo",
+    // The build (SWC) would rewrite `@vault/common` into relative paths to the
+    // sibling's dist, tying the output to the source tree's layout. Left as a
+    // package import, Node resolves it through node_modules and the package's
+    // `exports`. Type checking still needs the mapping and uses tsconfig.json.
+    "paths": {}
   },
   "exclude": ["node_modules", "dist", "test", "**/*.spec.ts"]
 }

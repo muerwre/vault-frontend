@@ -1,4 +1,4 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { ReactNode, useMemo } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -48,7 +48,7 @@ const renderLocked = observer(
   ),
 );
 
-const SortableImageGrid: FC<SortableImageGridProps> = ({
+const SortableImageGrid = ({
   items,
   locked,
   onDelete,
@@ -56,7 +56,7 @@ const SortableImageGrid: FC<SortableImageGridProps> = ({
   onSortEnd,
   trailing,
   size,
-}) => {
+}: SortableImageGridProps) => {
   const props = useMemo(() => ({ onDelete }), [onDelete]);
 
   return (

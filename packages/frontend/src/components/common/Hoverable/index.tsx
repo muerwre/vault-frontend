@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import classNames from 'classnames';
 
@@ -13,13 +13,13 @@ interface HoverableProps extends DivProps {
   effect?: HoverableEffect;
 }
 
-const Hoverable: FC<HoverableProps> = ({
+const Hoverable = ({
   children,
   className,
   icon,
   effect = 'rise',
   ...rest
-}) => (
+}: PropsWithChildren<HoverableProps>) => (
   <div
     {...rest}
     className={classNames(styles.hoverable, styles[effect], className, {

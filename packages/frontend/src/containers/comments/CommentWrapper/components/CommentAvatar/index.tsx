@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Avatar } from '~/components/common/Avatar';
 import { ProfileLink } from '~/components/profile/ProfileLink';
 import { IUser } from '~/types/auth';
@@ -11,7 +9,7 @@ interface Props {
 }
 
 /** Leads to the commenter's profile. */
-const CommentAvatar: FC<Props> = ({ user, className }) => {
+const CommentAvatar = ({ user, className }: Props) => {
   if (!user) {
     return <Avatar className={className} />;
   }

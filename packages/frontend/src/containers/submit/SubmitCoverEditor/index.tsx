@@ -1,4 +1,4 @@
-import { FC, useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 
 import { PhotoUploadPill } from '~/components/upload/PhotoUploadPill';
 import { UploadSubject, UploadTarget } from '~/constants/uploads';
@@ -10,7 +10,7 @@ import { getURL } from '~/utils/dom';
 import styles from './styles.module.scss';
 
 /** The node's cover: a preview of the picked image; clicking it picks one. */
-const SubmitCoverEditor: FC = () => {
+const SubmitCoverEditor = () => {
   const { values, setFieldValue } = useNodeFormContext();
   const inputRef = useRef<HTMLInputElement>(null);
   const openPicker = useCallback(() => inputRef.current?.click(), []);

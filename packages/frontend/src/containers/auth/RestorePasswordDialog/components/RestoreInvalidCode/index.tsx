@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { XIcon } from 'lucide-react';
 
 import { Group } from '~/components/common/Group';
@@ -13,10 +11,7 @@ interface RestoreInvalidCodeProps {
   onClose: () => void;
 }
 
-const RestoreInvalidCode: VFC<RestoreInvalidCodeProps> = ({
-  error,
-  onClose,
-}) => (
+const RestoreInvalidCode = ({ error, onClose }: RestoreInvalidCodeProps) => (
   <Group className={styles.error_shade}>
     <XIcon size={64} />
 

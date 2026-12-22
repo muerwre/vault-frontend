@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import Tippy from '@tippyjs/react';
 
 import { Group } from '~/components/common/Group';
@@ -11,7 +9,7 @@ import { LabBlockProps } from '../../constants';
 
 import styles from './styles.module.scss';
 
-const LabNodeTitle: FC<LabBlockProps> = ({ node, isLoading, titleIcon }) => {
+const LabNodeTitle = ({ node, isLoading, titleIcon }: LabBlockProps) => {
   const onClick = useGotoNode(node.id);
 
   if (!node.title) return null;

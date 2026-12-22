@@ -1,4 +1,4 @@
-import { FC, MouseEvent } from 'react';
+import { MouseEvent } from 'react';
 
 import { YOUTUBE_PROVIDER } from '@vault/common/media';
 import type { IEmbedVideo } from '@vault/common/types';
@@ -26,7 +26,7 @@ const keepToItself = (event: MouseEvent) => event.stopPropagation();
  * A stored copy's download link, with its quality and size, and a link to the
  * original on YouTube. Shown only for videos we have a copy of.
  */
-const CopyBadges: FC<Props> = ({ id, video, className }) => {
+const CopyBadges = ({ id, video, className }: Props) => {
   if (video?.status !== 'ready' || !video.url) {
     return null;
   }

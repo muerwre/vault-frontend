@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -19,8 +19,8 @@ const defaultValue = {
 
 const NotificationContext = createContext(defaultValue);
 
-const NotificationProvider: FC<NotificationProviderProps> = observer(
-  ({ children }) => {
+const NotificationProvider = observer(
+  ({ children }: PropsWithChildren<NotificationProviderProps>) => {
     const value = useNotificationSettings();
 
     return (

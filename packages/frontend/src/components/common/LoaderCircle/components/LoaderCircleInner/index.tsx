@@ -1,4 +1,4 @@
-import { FC, SVGAttributes } from 'react';
+import { SVGAttributes } from 'react';
 
 import classNames from 'classnames';
 
@@ -11,7 +11,7 @@ interface Props extends SVGAttributes<SVGElement> {
   className?: string;
 }
 
-const LoaderCircleInner: FC<Props> = ({ size, className, ...props }) => (
+const LoaderCircleInner = ({ size, className, ...props }: Props) => (
   <svg
     className={classNames(styles.icon, className)}
     width={size}

@@ -1,4 +1,4 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { PropsWithChildren, ReactNode, useMemo } from 'react';
 
 import { ChevronRightIcon, XIcon } from 'lucide-react';
 
@@ -14,13 +14,13 @@ interface SidebarStackCardProps {
   onBackPress?: () => void;
 }
 
-const SidebarStackCard: FC<SidebarStackCardProps> = ({
+const SidebarStackCard = ({
   children,
   title,
   width,
   headerFeature,
   onBackPress,
-}) => {
+}: PropsWithChildren<SidebarStackCardProps>) => {
   const style = useMemo(() => ({ maxWidth: width, flexBasis: width }), [width]);
   const backIcon =
     headerFeature === 'close' ? (

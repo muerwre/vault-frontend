@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { CardProps } from '~/components/common/Card';
 import { Filler } from '~/components/common/Filler';
 
@@ -16,13 +14,13 @@ interface StatsGraphCardProps extends CardProps {
   right?: string | number;
 }
 
-const StatsGraphCard: VFC<StatsGraphCardProps> = ({
+const StatsGraphCard = ({
   total,
   title,
   data,
   left,
   right,
-}) => (
+}: StatsGraphCardProps) => (
   <StatsCard
     title={title}
     total={total}

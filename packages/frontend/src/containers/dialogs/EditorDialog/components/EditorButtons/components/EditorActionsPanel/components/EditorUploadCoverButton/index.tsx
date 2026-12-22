@@ -1,4 +1,4 @@
-import { ChangeEvent, FC, useCallback, useEffect } from 'react';
+import { ChangeEvent, useCallback, useEffect } from 'react';
 
 import { XIcon } from 'lucide-react';
 
@@ -14,7 +14,7 @@ import styles from './styles.module.scss';
 
 type Props = IEditorComponentProps & {};
 
-const EditorUploadCoverButton: FC<Props> = () => {
+const EditorUploadCoverButton = () => {
   const { values, setFieldValue } = useNodeFormContext();
   const { uploadFile, files, pendingImages } = useUploader(
     UploadSubject.Editor,

@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 import classNames from 'classnames';
 import { isAfter, parseISO } from 'date-fns';
@@ -16,7 +16,7 @@ import styles from './styles.module.scss';
 
 interface NotificationListProps {}
 
-const NotificationList: FC<NotificationListProps> = () => {
+const NotificationList = () => {
   const { isLoading, items } = useNotificationsList();
   const { enabled, toggleEnabled, lastSeen } = useNotifications();
   const { markAsRead } = useNotifications();

@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { Toggle } from '~/components/input/Toggle';
 
@@ -15,13 +15,13 @@ interface Props {
 }
 
 /** A labelled switch, as Boris and the profile settings show it. */
-const PreferenceSwitch: FC<Props> = ({
+const PreferenceSwitch = ({
   active,
   onChange,
   title,
   subtitleOn,
   subtitleOff,
-}) => {
+}: Props) => {
   const onToggle = useCallback(() => {
     if (!onChange) {
       return;

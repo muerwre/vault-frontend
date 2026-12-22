@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import {
   MarkdownEditor,
@@ -12,7 +12,7 @@ interface Props {
   onFormatter?: (formatter: MarkdownFormatter | null) => void;
 }
 
-const CommentFormTextarea: FC<Props> = ({ onPaste, onFormatter }) => {
+const CommentFormTextarea = ({ onPaste, onFormatter }: Props) => {
   const { values, handleChange, handleSubmit, isSubmitting } =
     useCommentFormContext();
 

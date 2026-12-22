@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import classNames from 'classnames';
 
@@ -11,7 +11,7 @@ import styles from './styles.module.scss';
 
 interface Props extends ICommentBlockProps {}
 
-const CommentTextBlock: FC<Props> = ({ block }) => {
+const CommentTextBlock = ({ block }: Props) => {
   const content = useMemo(() => formatText(block.content), [block.content]);
   const onClick = useMentionClicks();
 

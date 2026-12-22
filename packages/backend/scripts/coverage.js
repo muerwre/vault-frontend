@@ -7,7 +7,7 @@
  *   node scripts/coverage.js           run both suites, then merge and gate
  *   node scripts/coverage.js --merge   only merge and gate existing results
  *
- * The integration suite needs the database (`yarn db:up`).
+ * The integration suite needs the database (`pnpm db:up`).
  *
  * Floors only ever go up: raise them as modules gain specs, never lower them to
  * get a red run through.

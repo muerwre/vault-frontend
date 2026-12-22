@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { observer } from 'mobx-react-lite';
 
@@ -13,7 +13,7 @@ import { useAuthStore } from '~/store/auth/useAuthStore';
  * first client render; only then is the login consulted. Otherwise the server's
  * 404 and the member's page would be merged during hydration.
  */
-const MembersOnly: FC = observer(({ children }) => {
+const MembersOnly = observer(({ children }: PropsWithChildren) => {
   const isMounted = useIsMounted();
   const { isHydrated, isUser } = useAuthStore();
 

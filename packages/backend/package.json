@@ -9,21 +9,21 @@
     "dev": "nest start --watch",
     "build": "nest build",
     "start": "node dist/main.js",
-    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint \"{src,test}/**/*.ts\" --fix",
-    "typeorm": "TS_NODE_PROJECT=./tsconfig.json ts-node -r tsconfig-paths/register ../../node_modules/typeorm/cli.js -d src/database/data-source.ts",
-    "migration:generate": "yarn typeorm migration:generate",
-    "migration:create": "yarn typeorm migration:create",
-    "migration:run": "yarn typeorm migration:run",
-    "migration:run:dist": "node ../../node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
-    "migration:revert": "yarn typeorm migration:revert",
-    "migration:show": "yarn typeorm migration:show",
+    "typeorm": "TS_NODE_PROJECT=./tsconfig.json ts-node -r tsconfig-paths/register node_modules/typeorm/cli.js -d src/database/data-source.ts",
+    "migration:generate": "pnpm typeorm migration:generate",
+    "migration:create": "pnpm typeorm migration:create",
+    "migration:run": "pnpm typeorm migration:run",
+    "migration:run:dist": "node node_modules/typeorm/cli.js migration:run -d dist/database/data-source.js",
+    "migration:revert": "pnpm typeorm migration:revert",
+    "migration:show": "pnpm typeorm migration:show",
     "schema:drift": "ts-node src/database/schema-drift.ts",
     "read-check": "ts-node src/database/read-check.ts",
     "auth-check": "ts-node src/globals/auth-check.ts",
     "test": "jest",
     "test:int": "jest --config test/jest-integration.js --runInBand",
-    "test:all": "yarn test && yarn test:int",
+    "test:all": "pnpm test && pnpm test:int",
     "coverage": "node scripts/coverage.js",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\""
   },
@@ -36,9 +36,12 @@
     "@nestjs/platform-express": "^11.0.0",
     "@nestjs/schedule": "^6.0.0",
     "@nestjs/typeorm": "^11.0.2",
+    "@vault/common": "workspace:*",
     "bcryptjs": "^3.0.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
+    "cron": "4.4.0",
+    "dotenv": "^16.6.1",
     "express-session": "^1.19.0",
     "fast-xml-parser": "^5.12.1",
     "fflate": "^0.8.3",
@@ -62,7 +65,9 @@
   "devDependencies": {
     "@nestjs/cli": "^11.0.0",
     "@nestjs/schematics": "^11.0.0",
-    "@nestjs/testing": "^12.0.1",
+    "@nestjs/testing": "^11.1.28",
+    "@swc/cli": "^0.8.2",
+    "@swc/core": "^1.16.32",
     "@types/bcryptjs": "^3.0.0",
     "@types/express": "^5.0.0",
     "@types/express-session": "^1.19.0",
@@ -85,5 +90,8 @@
   },
   "peerDependencies": {
     "@vault/common": "*"
-  }
+  },
+  "files": [
+    "dist"
+  ]
 }

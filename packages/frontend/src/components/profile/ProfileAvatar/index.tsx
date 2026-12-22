@@ -1,4 +1,4 @@
-import { ChangeEvent, FC, useCallback } from 'react';
+import { ChangeEvent, useCallback } from 'react';
 
 import classNames from 'classnames';
 import { ImagePlusIcon } from 'lucide-react';
@@ -16,12 +16,12 @@ export interface ProfileAvatarProps {
   onChangePhoto?: (file: File) => void;
 }
 
-const ProfileAvatar: FC<ProfileAvatarProps> = ({
+const ProfileAvatar = ({
   photo,
   onChangePhoto,
   canEdit,
   size,
-}) => {
+}: ProfileAvatarProps) => {
   const onInputChange = useCallback(
     async (event: ChangeEvent<HTMLInputElement>) => {
       if (!event.target.files?.length) {

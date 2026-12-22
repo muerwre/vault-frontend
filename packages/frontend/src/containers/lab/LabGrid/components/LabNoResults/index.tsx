@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { Card } from '~/components/common/Card';
 import { Button } from '~/components/input/Button';
 
@@ -9,7 +7,7 @@ interface LabNoResultsProps {
   resetSearch: () => void;
 }
 
-const LabNoResults: VFC<LabNoResultsProps> = ({ resetSearch }) => (
+const LabNoResults = ({ resetSearch }: LabNoResultsProps) => (
   <Card className={styles.wrap}>
     <div className={styles.title}> Здесь ничего нет</div>
     <Button onClick={resetSearch}>Сбросить поиск</Button>

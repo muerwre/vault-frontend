@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { Filler } from '~/components/common/Filler';
 import { Group } from '~/components/common/Group';
 import { ProfileAvatar } from '~/components/profile/ProfileAvatar';
@@ -11,7 +9,7 @@ import styles from './styles.module.scss';
 
 interface ProfileSidebarHeadProps {}
 
-const ProfileSidebarHead: VFC<ProfileSidebarHeadProps> = () => {
+const ProfileSidebarHead = () => {
   const { user } = useUser();
 
   return (

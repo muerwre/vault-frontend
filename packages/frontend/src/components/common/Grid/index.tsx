@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes } from 'react';
+import { HTMLAttributes, PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -15,7 +15,7 @@ type Props = HTMLAttributes<HTMLDivElement> & {
   stretchy?: boolean;
 };
 
-const Grid: FC<Props> = ({
+const Grid = ({
   children,
   className = '',
   horizontal = false,
@@ -28,7 +28,7 @@ const Grid: FC<Props> = ({
   gap = 10,
   stretchy,
   ...props
-}) => (
+}: PropsWithChildren<Props>) => (
   <div
     className={classNames(styles.grid, className, {
       [styles.horizontal]: horizontal,

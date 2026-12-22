@@ -1,4 +1,4 @@
-import { FC, ReactElement } from 'react';
+import { PropsWithChildren, ReactElement } from 'react';
 
 import classNames from 'classnames';
 
@@ -14,7 +14,12 @@ interface Props extends DivProps {
   color?: string;
 }
 
-const FlowCellText: FC<Props> = ({ children, heading, color, ...rest }) => {
+const FlowCellText = ({
+  children,
+  heading,
+  color,
+  ...rest
+}: PropsWithChildren<Props>) => {
   return (
     <div
       {...rest}

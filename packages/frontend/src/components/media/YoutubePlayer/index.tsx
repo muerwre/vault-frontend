@@ -1,4 +1,4 @@
-import { FC, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { YOUTUBE_PROVIDER } from '@vault/common/media';
 import type { IEmbedVideo } from '@vault/common/types';
@@ -31,13 +31,7 @@ interface Props {
  * reachable everywhere; YouTube's own player otherwise, at once. If a copy
  * becomes known after playback started, the player switches to it.
  */
-const YoutubePlayer: FC<Props> = ({
-  id,
-  title,
-  autoplay,
-  video,
-  className,
-}) => {
+const YoutubePlayer = ({ id, title, autoplay, video, className }: Props) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [embedFailed, setEmbedFailed] = useState(false);
   // The embed reports errors over postMessage once asked to.

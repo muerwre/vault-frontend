@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { PROFILE_NODES_VIEW, ProfileNodesView } from '@vault/common/constants';
 import {
   LayoutPanelLeftIcon,
@@ -20,11 +18,11 @@ interface Props {
  * Flow cells or lab cards for the profile's nodes, or the aura: the profile
  * alone. The first two only change how the same listing is drawn.
  */
-const ProfileNodesViewSwitch: FC<Props> = ({
+const ProfileNodesViewSwitch = ({
   value,
   onChange,
   withTitles = false,
-}) => (
+}: Props) => (
   <HorizontalMenu>
     <HorizontalMenu.Item
       color="neutral"

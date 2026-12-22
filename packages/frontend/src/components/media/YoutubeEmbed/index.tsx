@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import classNames from 'classnames';
 import { XIcon } from 'lucide-react';
@@ -30,7 +30,7 @@ interface Props {
  * video at a time among those under the same `VideoPlayerProvider`; phones
  * open it instead.
  */
-const YoutubeEmbed: FC<Props> = observer(({ url, big, asLink, onDelete }) => {
+const YoutubeEmbed = observer(({ url, big, asLink, onDelete }: Props) => {
   const { isTablet } = useWindowSize();
   // the video playing among those sharing the player, if any
   const { url: playing, setUrl } = useVideoPlayer();

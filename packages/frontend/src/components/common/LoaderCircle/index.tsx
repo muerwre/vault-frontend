@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classNames from 'classnames';
 
 import { SVGProps } from '~/utils/types';
@@ -12,7 +10,7 @@ interface Props extends SVGProps {
   className?: string;
 }
 
-export const LoaderCircle: FC<Props> = ({ size = 24, className }) => (
+export const LoaderCircle = ({ size = 24, className }: Props) => (
   <div className={classNames(styles.wrap, 'loader-circle', className)}>
     <LoaderCircleInner size={size} />
   </div>

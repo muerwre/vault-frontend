@@ -1,4 +1,4 @@
-import { FC, MouseEvent } from 'react';
+import { MouseEvent } from 'react';
 
 import classNames from 'classnames';
 import { BoldIcon, Heading2Icon, ItalicIcon, Link2Icon } from 'lucide-react';
@@ -18,11 +18,7 @@ interface Props {
 
 const HEADING_LEVELS = [1, 2, 3];
 
-const MarkdownFormatButtons: FC<Props> = ({
-  formatter,
-  headings,
-  className,
-}) => {
+const MarkdownFormatButtons = ({ formatter, headings, className }: Props) => {
   const run = (action: () => void) => (event: MouseEvent) => {
     event.preventDefault();
     action();

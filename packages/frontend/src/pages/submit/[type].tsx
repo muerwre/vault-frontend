@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { NODE_PLACEMENT } from '@vault/common/constants';
 import { observer } from 'mobx-react-lite';
@@ -18,7 +18,7 @@ import { values } from '~/utils/ramda';
 import { getPageTitle } from '~/utils/ssr/getPageTitle';
 
 /** A new post. The URL names its type, and the type tabs change the URL. */
-const SubmitPage: FC = observer(() => {
+const SubmitPage = observer(() => {
   const router = useRouter();
   const canRender = useUsersOnly();
   const createNode = useCreateNode();

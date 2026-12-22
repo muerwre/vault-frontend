@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { PropsWithChildren, useCallback } from 'react';
 
 import classNames from 'classnames';
 import { XIcon } from 'lucide-react';
@@ -17,7 +17,7 @@ interface Props {
   title?: string;
 }
 
-const TagWrapper: FC<Props> = ({
+const TagWrapper = ({
   className,
   color = 'default',
   children,
@@ -28,7 +28,7 @@ const TagWrapper: FC<Props> = ({
   onClick,
   onDelete,
   title = '',
-}) => {
+}: PropsWithChildren<Props>) => {
   const canBeDeleted = deletable && !editing;
   const onDeletePress = useCallback(
     (event) => {

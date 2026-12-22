@@ -1,6 +1,5 @@
 import {
   ChangeEvent,
-  FC,
   Fragment,
   useCallback,
   useEffect,
@@ -109,12 +108,12 @@ const tagOf = (target: EventTarget | null) =>
   (target as Element | null)?.tagName?.toUpperCase() ?? '';
 
 /** EPUB and FictionBook through foliate-js, paginated like a book. */
-const FoliateReader: FC<ReaderEngineProps> = ({
+const FoliateReader = ({
   file,
   format,
   url,
   onRequestClose,
-}) => {
+}: ReaderEngineProps) => {
   const host = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
   const tocPanel = useRef<HTMLDivElement>(null);

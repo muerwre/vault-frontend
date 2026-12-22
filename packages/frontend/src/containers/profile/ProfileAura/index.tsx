@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Avatar } from '~/components/common/Avatar';
 import { Placeholder } from '~/components/placeholders/Placeholder';
 import { imagePresets } from '~/constants/urls';
@@ -19,7 +17,7 @@ interface Props {
  * The profile as an aura: no posts, just who it is, centred over the cover:
  * the avatar, the name, the description and the additional info.
  */
-const ProfileAura: FC<Props> = ({ profile, username, isLoading }) => (
+const ProfileAura = ({ profile, username, isLoading }: Props) => (
   <div className={styles.wrap}>
     <Avatar
       username={username}

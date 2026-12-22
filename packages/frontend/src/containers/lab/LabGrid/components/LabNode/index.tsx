@@ -1,4 +1,4 @@
-import { FC, ReactNode, useMemo } from 'react';
+import { ReactNode, useMemo } from 'react';
 
 import classNames from 'classnames';
 import { isAfter, parseISO } from 'date-fns';
@@ -27,13 +27,13 @@ interface Props {
   titleIcon?: ReactNode;
 }
 
-const LabNode: FC<Props> = ({
+const LabNode = ({
   node,
   isLoading,
   lastSeen,
   commentCount,
   titleIcon,
-}) => {
+}: Props) => {
   const blocks = useLabNodeBlocks(node, !!isLoading, titleIcon);
 
   const hasNewComments = useMemo(

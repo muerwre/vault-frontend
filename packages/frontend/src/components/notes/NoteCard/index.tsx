@@ -1,4 +1,4 @@
-import { useCallback, useState, VFC } from 'react';
+import { useCallback, useState } from 'react';
 
 import { Card } from '~/components/common/Card';
 import { Markdown } from '~/components/common/Markdown';
@@ -17,12 +17,7 @@ interface NoteCardProps {
   createdAt: string;
 }
 
-const NoteCard: VFC<NoteCardProps> = ({
-  content,
-  createdAt,
-  remove,
-  update,
-}) => {
+const NoteCard = ({ content, createdAt, remove, update }: NoteCardProps) => {
   const [editing, setEditing] = useState(false);
 
   const toggleEditing = useCallback(() => setEditing((v) => !v), []);

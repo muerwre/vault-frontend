@@ -1,4 +1,4 @@
-import { FC, useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 
 import { PhotoUploadPill } from '~/components/upload/PhotoUploadPill';
 import { imagePresets } from '~/constants/urls';
@@ -12,7 +12,7 @@ import styles from './styles.module.scss';
  * The user's cover, as the node editor's background: a preview of it that
  * picks a new one on click. It shows behind the profile and settings pages.
  */
-const ProfileCoverEditor: FC = () => {
+const ProfileCoverEditor = () => {
   const { user } = useUser();
   const { updateCover, deleteCover } = usePatchUser();
   const inputRef = useRef<HTMLInputElement>(null);

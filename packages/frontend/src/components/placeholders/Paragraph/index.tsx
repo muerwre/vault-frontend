@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { Group } from '~/components/common/Group';
 import {
@@ -13,7 +13,7 @@ type Props = PlaceholderProps & {
   wordsLimit?: number;
 };
 
-const Paragraph: FC<Props> = ({ lines = 3, wordsLimit = 12, ...props }) => {
+const Paragraph = ({ lines = 3, wordsLimit = 12, ...props }: Props) => {
   const iters = useMemo(
     () =>
       [...new Array(lines)].map(() =>

@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import classNames from 'classnames';
 import { XIcon } from 'lucide-react';
@@ -16,7 +16,7 @@ interface Props {
   uploading?: boolean;
 }
 
-const AudioUpload: FC<Props> = ({ title, progress, uploading, id, onDrop }) => {
+const AudioUpload = ({ title, progress, uploading, id, onDrop }: Props) => {
   const onDropFile = useCallback(() => {
     if (!id || !onDrop) return;
     onDrop(id);

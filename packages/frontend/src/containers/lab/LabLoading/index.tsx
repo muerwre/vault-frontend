@@ -1,4 +1,4 @@
-import { FC, memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { MasonryGrid } from '~/components/common/MasonryGrid';
 import { EMPTY_NODE, NODE_TYPES } from '~/constants/node';
@@ -20,7 +20,7 @@ const renderNode = (node: INode) => (
   <LabNode node={node} isLoading lastSeen="" commentCount={0} />
 );
 
-const LabLoading: FC<LabLoadingProps> = memo(() => {
+const LabLoading = memo(() => {
   const nodes = useMemo(
     () =>
       Array.from({ length: PLACEHOLDER_COUNT }, (_, i) => ({

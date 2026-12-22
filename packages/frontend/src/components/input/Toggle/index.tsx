@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import classNames from 'classnames';
 
@@ -14,7 +14,7 @@ type Props = Omit<ButtonProps, 'value' | 'color'> & {
   color?: ToggleColor;
 };
 
-const Toggle: FC<Props> = ({ value, handler, color = 'primary', ...rest }) => {
+const Toggle = ({ value, handler, color = 'primary', ...rest }: Props) => {
   const onClick = useCallback(() => {
     if (!handler) {
       return;

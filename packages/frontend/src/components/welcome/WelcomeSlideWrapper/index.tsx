@@ -1,4 +1,4 @@
-import { FC, PropsWithChildren, useMemo } from 'react';
+import { PropsWithChildren, useMemo } from 'react';
 
 import styles from './styles.module.scss';
 
@@ -7,11 +7,11 @@ interface Props {
   color?: string;
 }
 
-const WelcomeSlideWrapper: FC<PropsWithChildren<Props>> = ({
+const WelcomeSlideWrapper = ({
   children,
   color,
   background = '',
-}) => {
+}: PropsWithChildren<PropsWithChildren<Props>>) => {
   const style = useMemo(
     () =>
       background || color

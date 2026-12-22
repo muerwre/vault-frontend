@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { StatsRow } from '~/components/common/StatsRow';
 import { SubTitle } from '~/components/common/SubTitle';
@@ -14,7 +14,7 @@ interface Props {
   isLoading: boolean;
 }
 
-const BorisStatsBackend: FC<Props> = ({ isLoading, stats }) => {
+const BorisStatsBackend = ({ isLoading, stats }: Props) => {
   const commentsByMonth = useMemo(
     () => stats.comments.by_month?.slice(0, -1),
     [stats.comments.by_month],

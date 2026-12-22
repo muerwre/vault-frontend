@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import Head from 'next/head';
 
 import { PageTitle } from '~/components/common/PageTitle';
@@ -9,7 +7,7 @@ import { getPageTitle } from '~/utils/ssr/getPageTitle';
 
 interface NodeHeadMetadataProps {}
 
-const NodeHeadMetadata: VFC<NodeHeadMetadataProps> = () => {
+const NodeHeadMetadata = () => {
   const { node } = useNodeContext();
 
   return (

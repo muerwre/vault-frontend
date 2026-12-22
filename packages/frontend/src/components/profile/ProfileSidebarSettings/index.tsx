@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Filler } from '~/components/common/Filler';
 import { Button } from '~/components/input/Button';
 import { useStackContext } from '~/components/sidebar/SidebarStack';
@@ -24,7 +22,7 @@ const Form = ({ children, className }) => {
   );
 };
 
-const ProfileSidebarSettings: FC<Props> = () => {
+const ProfileSidebarSettings = () => {
   const { closeAllTabs } = useStackContext();
 
   return (

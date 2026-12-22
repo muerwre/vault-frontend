@@ -1,14 +1,14 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { Placeholder } from '~/components/placeholders/Placeholder';
 
 import styles from './styles.module.scss';
 
-const StatsRow: FC<{ isLoading: boolean; label: string }> = ({
+const StatsRow = ({
   isLoading,
   label,
   children,
-}) => (
+}: PropsWithChildren<{ isLoading: boolean; label: string }>) => (
   <li className={styles.row}>
     {isLoading ? (
       <>

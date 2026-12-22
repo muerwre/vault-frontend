@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { describeArc } from '~/utils/dom';
 
 import styles from './styles.module.scss';
@@ -9,7 +7,7 @@ interface Props {
   progress?: number;
 }
 
-export const ArcProgress: FC<Props> = ({ size, progress = 0 }) => (
+export const ArcProgress = ({ size, progress = 0 }: Props) => (
   <svg className={styles.icon} width={size} height={size}>
     <path
       d={describeArc(

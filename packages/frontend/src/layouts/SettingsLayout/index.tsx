@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { Card } from '~/components/common/Card';
 import { Container } from '~/components/common/Container';
@@ -9,7 +9,9 @@ import styles from './styles.module.scss';
 
 interface SettingsLayoutProps {}
 
-const SettingsLayout: FC<SettingsLayoutProps> = ({ children }) => {
+const SettingsLayout = ({
+  children,
+}: PropsWithChildren<SettingsLayoutProps>) => {
   return (
     <Container className={styles.container}>
       <Card className={styles.card}>

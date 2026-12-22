@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { EMPTY_NODE } from '~/constants/node';
 import { INode, NodeBackLink } from '~/types';
@@ -17,10 +17,10 @@ export const NodeContext = createContext<NodeContextProps>({
   isLoading: false,
 });
 
-export const NodeContextProvider: FC<NodeContextProps> = ({
+export const NodeContextProvider = ({
   children,
   ...contextValue
-}) => {
+}: PropsWithChildren<NodeContextProps>) => {
   return (
     <NodeContext.Provider value={contextValue}>{children}</NodeContext.Provider>
   );

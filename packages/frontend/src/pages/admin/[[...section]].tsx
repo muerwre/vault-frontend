@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { observer } from 'mobx-react-lite';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
@@ -21,7 +19,7 @@ const AdminPanel = dynamic(() => import('~/containers/admin/AdminPanel'), {
  * `/admin` and `/admin/<section>`. Anyone but an admin sees the ordinary 404
  * page at once; an admin is checked against the server first.
  */
-const AdminPage: FC = observer(() => {
+const AdminPage = observer(() => {
   const router = useRouter();
   const gate = useAdminGate();
 

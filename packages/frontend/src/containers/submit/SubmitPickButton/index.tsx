@@ -1,4 +1,4 @@
-import { ComponentProps, FC } from 'react';
+import { ComponentProps } from 'react';
 
 import { Button } from '~/components/input/Button';
 import { UploadType } from '~/constants/uploads';
@@ -13,7 +13,7 @@ type Props = Pick<ComponentProps<typeof Button>, 'color' | 'iconLeft'> & {
 };
 
 /** A pill button that opens the file picker and uploads what is picked. */
-const SubmitPickButton: FC<Props> = ({ type, label, color, iconLeft }) => {
+const SubmitPickButton = ({ type, label, color, iconLeft }: Props) => {
   const onChange = useUploadPicked(type);
 
   return (

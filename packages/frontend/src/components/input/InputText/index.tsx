@@ -1,7 +1,6 @@
 import {
   ChangeEvent,
   DetailedHTMLProps,
-  FC,
   InputHTMLAttributes,
   ReactNode,
   useCallback,
@@ -30,7 +29,7 @@ export type InputTextProps = Omit<
   variant?: 'default' | 'compact';
 };
 
-const InputText: FC<InputTextProps> = ({
+const InputText = ({
   className = '',
   handler,
   required = false,
@@ -41,7 +40,7 @@ const InputText: FC<InputTextProps> = ({
   prefix,
   variant = 'default',
   ...props
-}) => {
+}: InputTextProps) => {
   const { focused, onFocus, onBlur } = useFocusEvent();
   const [revealed, setRevealed] = useState(false);
 

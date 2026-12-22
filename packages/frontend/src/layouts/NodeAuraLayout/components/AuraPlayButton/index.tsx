@@ -1,4 +1,4 @@
-import { FC, MouseEvent, useCallback, useEffect } from 'react';
+import { MouseEvent, useCallback, useEffect } from 'react';
 
 import classNames from 'classnames';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
@@ -41,11 +41,7 @@ const getAudioTitle = (file?: IFile): string =>
  * Below it, that song's title and progress; before any is played, the node's
  * title and the length of all its songs.
  */
-const AuraPlayButton: FC<Props> = ({
-  audios,
-  nodeTitle,
-  onDisabledPlayPress,
-}) => {
+const AuraPlayButton = ({ audios, nodeTitle, onDisabledPlayPress }: Props) => {
   const { file, status, progress, setFile, play, pause, toPercent, onEnded } =
     useAudioPlayer();
   const totalDuration = useTotalDuration(audios);

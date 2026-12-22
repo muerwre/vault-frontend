@@ -1,14 +1,11 @@
-import { FC } from 'react';
-
 import { UploadAudioGrid } from '~/components/upload/UploadAudioGrid';
 import { UploadDropzone } from '~/components/upload/UploadDropzone';
 import { UploadImageGrid } from '~/components/upload/UploadImageGrid';
-import { NodeEditorProps } from '~/types/node';
 import { useUploaderContext } from '~/utils/context/UploaderContextProvider';
 
 import styles from './styles.module.scss';
 
-const AudioEditor: FC<NodeEditorProps> = () => {
+const AudioEditor = () => {
   const {
     filesImages,
     filesAudios,

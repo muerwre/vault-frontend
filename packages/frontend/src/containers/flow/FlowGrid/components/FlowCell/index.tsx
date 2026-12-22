@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import Tippy from '@tippyjs/react';
 import classNames from 'classnames';
@@ -47,7 +47,7 @@ const POST_TYPES: string[] = [NODE_TYPES.TEXT, NODE_TYPES.AUDIO];
 
 const PIN_TOOLTIP = 'Закреплено наверху профиля';
 
-const FlowCell: FC<Props> = ({
+const FlowCell = ({
   id,
   color,
   to,
@@ -61,7 +61,7 @@ const FlowCell: FC<Props> = ({
   onChange,
   onReset,
   isPinned = false,
-}) => {
+}: Props) => {
   const { isTablet } = useWindowSize();
 
   // a text or song post always has its own preview; the menu's text switch

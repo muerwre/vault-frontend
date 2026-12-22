@@ -1,10 +1,4 @@
-import {
-  DetailedHTMLProps,
-  ImgHTMLAttributes,
-  useEffect,
-  useRef,
-  VFC,
-} from 'react';
+import { DetailedHTMLProps, ImgHTMLAttributes, useEffect, useRef } from 'react';
 
 interface ImgProps
   extends DetailedHTMLProps<
@@ -15,7 +9,7 @@ interface ImgProps
 }
 
 /** fixes the situation when img not fires onLoad at SSR */
-const ImageWithSSRLoad: VFC<ImgProps> = ({ onLoad, ...rest }) => {
+const ImageWithSSRLoad = ({ onLoad, ...rest }: ImgProps) => {
   const ref = useRef<HTMLImageElement>(null);
 
   useEffect(() => {

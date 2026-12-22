@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, VFC } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import classNames from 'classnames';
 import { usePopper } from 'react-popper';
@@ -17,14 +17,14 @@ interface TagAutocompleteProps {
   visible: boolean;
 }
 
-const TagAutocomplete: VFC<TagAutocompleteProps> = ({
+const TagAutocomplete = ({
   exclude,
   input,
   onSelect,
   search,
   options,
   visible,
-}) => {
+}: TagAutocompleteProps) => {
   const [selected, setSelected] = useState(-1);
   const [categories, tags] = useMemo(
     () =>

@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 import classnames from 'classnames';
 
@@ -12,7 +12,7 @@ import styles from './styles.module.scss';
 
 type Props = NodeEditorProps & {};
 
-const VideoEditor: FC<Props> = () => {
+const VideoEditor = () => {
   const { values, setFieldValue } = useNodeFormContext();
 
   // Edits the first video only; a node can carry more, which stay as they are.

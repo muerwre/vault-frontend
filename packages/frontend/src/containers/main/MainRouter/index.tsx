@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Redirect, Route, Switch, useLocation } from 'react-router';
 
 import { URLS } from '~/constants/urls';
@@ -12,7 +10,7 @@ import NodePage from '~/pages/node/[id]';
 
 interface Props {}
 
-const MainRouter: FC<Props> = () => {
+const MainRouter = () => {
   const { isUser } = useAuth();
   const location = useLocation();
 

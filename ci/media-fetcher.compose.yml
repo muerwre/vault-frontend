@@ -9,7 +9,8 @@ services:
     image: git.vault48.org/muerwre/vault-media-fetcher:${VAULT_TAG:-master}
     build:
       context: ..
-      dockerfile: ci/media-fetcher.Dockerfile
+      dockerfile: ci/Dockerfile
+      target: fetcher
     restart: unless-stopped
     # Lets a job in progress be handed back before the container is killed.
     stop_grace_period: 30s

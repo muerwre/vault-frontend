@@ -1,4 +1,4 @@
-import { useCallback, useState, VFC } from 'react';
+import { useCallback, useState } from 'react';
 
 import { MenuDots } from '~/components/menu/MenuDots';
 
@@ -12,7 +12,7 @@ interface CornerMenuProps {
   actions: MenuAction[];
 }
 
-const CornerMenu: VFC<CornerMenuProps> = ({ actions }) => {
+const CornerMenu = ({ actions }: CornerMenuProps) => {
   const [is_menu_opened, setIsMenuOpened] = useState(false);
 
   const onFocus = useCallback(() => setIsMenuOpened(true), [setIsMenuOpened]);

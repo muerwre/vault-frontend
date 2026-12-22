@@ -1,6 +1,6 @@
 import {
   createContext,
-  FC,
+  PropsWithChildren,
   useCallback,
   useContext,
   useEffect,
@@ -12,7 +12,7 @@ const DragContext = createContext({
   setIsDragging: (val: boolean) => {},
 });
 
-export const DragDetectorProvider: FC = ({ children }) => {
+export const DragDetectorProvider = ({ children }: PropsWithChildren) => {
   const [isDragging, setIsDragging] = useState(false);
 
   return (

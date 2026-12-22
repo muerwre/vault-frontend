@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import classNames from 'classnames';
 import { transparentize } from 'color2k';
@@ -15,7 +15,7 @@ interface Props extends DivProps {
   angle?: number;
 }
 
-const CellShade: FC<Props> = ({ color, size = 50, angle = 7, ...rest }) => {
+const CellShade = ({ color, size = 50, angle = 7, ...rest }: Props) => {
   const background = useMemo(() => {
     const normalized = normalizeBrightColor(color);
 

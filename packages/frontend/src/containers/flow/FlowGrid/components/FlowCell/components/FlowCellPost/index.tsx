@@ -1,4 +1,4 @@
-import { FC, MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 import classNames from 'classnames';
 
@@ -49,7 +49,7 @@ const onSongsClick = (event: MouseEvent) => {
  * on a tinted panel at the bottom. Short text leaves the photo showing above
  * it; long text grows to the whole cell and fades out where it is cut.
  */
-const FlowCellPost: FC<Props> = ({ title, text, songs, image, color }) => {
+const FlowCellPost = ({ title, text, songs, image, color }: Props) => {
   const textRef = useRef<HTMLDivElement>(null);
   const askToLogIn = useAskToLogIn('song');
   const [isCut, setIsCut] = useState(false);

@@ -1,4 +1,4 @@
-import { VFC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import NextLink from 'next/link';
 import { Link } from 'react-router-dom';
@@ -8,9 +8,14 @@ import { LinkProps } from '~/utils/types';
 
 interface AnchorProps extends LinkProps {}
 
-const Anchor: VFC<AnchorProps> = ({ ref, href, children, ...rest }) =>
+const Anchor = ({
+  ref,
+  href,
+  children,
+  ...rest
+}: PropsWithChildren<AnchorProps>) =>
   CONFIG.isNextEnvironment ? (
-    <NextLink href={href ?? ''} passHref>
+    <NextLink href={href ?? ''} passHref legacyBehavior>
       <a {...rest}>{children}</a>
     </NextLink>
   ) : (

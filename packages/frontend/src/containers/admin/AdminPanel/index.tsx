@@ -17,7 +17,7 @@ interface Props {
 }
 
 /** The admin page past its gate. Loaded on demand, so others never fetch it. */
-const AdminPanel: FC<Props> = ({ section }) => {
+const AdminPanel = ({ section }: Props) => {
   const Section = SECTIONS[section];
 
   return (

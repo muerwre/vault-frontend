@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { observer } from 'mobx-react-lite';
 
 import { UploadDropzone } from '~/components/upload/UploadDropzone';
@@ -16,8 +14,8 @@ interface CommentEditingFormProps {
   onCancelEdit?: () => void;
 }
 
-const CommentEditingForm: FC<CommentEditingFormProps> = observer(
-  ({ saveComment, comment, onCancelEdit }) => {
+const CommentEditingForm = observer(
+  ({ saveComment, comment, onCancelEdit }: CommentEditingFormProps) => {
     const uploader = useUploader(
       UploadSubject.Comment,
       UploadTarget.Comments,

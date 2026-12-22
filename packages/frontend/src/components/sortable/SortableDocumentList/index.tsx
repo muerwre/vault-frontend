@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { DocumentCard } from '~/components/upload/DocumentCard';
 import { UploadStatus } from '~/store/uploader/UploaderStore';
@@ -33,13 +33,13 @@ const renderLocked = ({ locked }: { locked: UploadStatus }) => (
 );
 
 /** Documents being attached, laid out as in a comment and reordered by dragging. */
-const SortableDocumentList: FC<SortableDocumentListProps> = ({
+const SortableDocumentList = ({
   items,
   locked,
   onSortEnd,
   onDelete,
   onChange,
-}) => {
+}: SortableDocumentListProps) => {
   const renderItemProps = useMemo(
     () => ({ onDelete, onChange }),
     [onDelete, onChange],

@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { RotateCcwIcon } from 'lucide-react';
 
@@ -12,7 +12,7 @@ interface Props {
   onDelete: (id: IComment['id'], isLocked: boolean) => void;
 }
 
-const CommendDeleted: FC<Props> = ({ id, onDelete }) => {
+const CommendDeleted = ({ id, onDelete }: Props) => {
   const onRestore = useCallback(() => onDelete(id, false), [id, onDelete]);
 
   return (

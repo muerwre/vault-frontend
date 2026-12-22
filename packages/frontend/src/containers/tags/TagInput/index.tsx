@@ -1,6 +1,5 @@
 import {
   ChangeEvent,
-  FC,
   useCallback,
   useEffect,
   useMemo,
@@ -30,7 +29,7 @@ interface Props {
   exclude: string[];
 }
 
-const TagInput: FC<Props> = ({ exclude, onAppend, onClearTag, onSubmit }) => {
+const TagInput = ({ exclude, onAppend, onClearTag, onSubmit }: Props) => {
   const [focused, setFocused] = useState(false);
   const [input, setInput] = useState('');
   const ref = useRef<HTMLInputElement>(null);

@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { StatsGraphCard } from '../StatsGraphCard';
 
 import styles from './styles.module.scss';
@@ -11,12 +9,12 @@ interface BorisGraphicStatsProps {
   commentsByMonth: number[];
 }
 
-const BorisGraphicStats: VFC<BorisGraphicStatsProps> = ({
+const BorisGraphicStats = ({
   totalComments,
   commentsByMonth,
   totalNodes,
   nodesByMonth,
-}) => {
+}: BorisGraphicStatsProps) => {
   const year = new Date().getFullYear();
 
   return (

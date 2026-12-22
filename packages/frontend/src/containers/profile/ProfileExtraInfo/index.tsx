@@ -1,4 +1,4 @@
-import { FC, Fragment } from 'react';
+import { Fragment } from 'react';
 
 import type { IProfileInfoItem } from '@vault/common/types';
 
@@ -11,7 +11,7 @@ interface Props {
 }
 
 /** One entry: its title, then its value with any links made clickable. */
-const ProfileExtraInfoItem: FC<{ item: IProfileInfoItem }> = ({ item }) => (
+const ProfileExtraInfoItem = ({ item }: { item: IProfileInfoItem }) => (
   <div className={styles.item}>
     {!!item.title && <div className={styles.title}>{item.title}</div>}
 
@@ -37,7 +37,7 @@ const ProfileExtraInfoItem: FC<{ item: IProfileInfoItem }> = ({ item }) => (
 );
 
 /** A profile's additional info as a list. Edited in the settings. */
-const ProfileExtraInfo: FC<Props> = ({ info = [] }) => {
+const ProfileExtraInfo = ({ info = [] }: Props) => {
   if (!info.length) {
     return null;
   }

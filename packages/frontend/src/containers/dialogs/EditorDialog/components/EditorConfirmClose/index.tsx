@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Group } from '~/components/common/Group';
 import { Button } from '~/components/input/Button';
 
@@ -10,7 +8,7 @@ interface Props {
   onDecline: () => void;
 }
 
-const EditorConfirmClose: FC<Props> = ({ onApprove, onDecline }) => (
+const EditorConfirmClose = ({ onApprove, onDecline }: Props) => (
   <div className={styles.wrap}>
     <Group className={styles.content}>
       <div className={styles.title}>Точно закрыть?</div>

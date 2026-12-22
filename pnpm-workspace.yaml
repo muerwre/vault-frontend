@@ -1,0 +1,17 @@
+packages:
+  - packages/*
+
+# pnpm runs dependencies' install scripts only for the packages listed here.
+# @swc/core checks its native binary in one. sharp has none today (its binary is
+# an optional @img/sharp-* package) and is listed so a release that brings one
+# back still works.
+onlyBuiltDependencies:
+  - sharp
+  - '@swc/core'
+
+# Install scripts deliberately skipped: the first two ship prebuilt binaries and
+# only build from source when none fits; core-js-pure's prints a banner.
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - unrs-resolver
+  - core-js-pure

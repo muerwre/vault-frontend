@@ -1,4 +1,4 @@
-import { createElement, FC, HTMLAttributes } from 'react';
+import { createElement, HTMLAttributes } from 'react';
 
 import classNames from 'classnames';
 
@@ -13,7 +13,7 @@ interface Props extends HTMLAttributes<HTMLElement> {
  * The shell shared by the submission page's add cards (photos, songs, videos):
  * the same background and shadow as the Фон area. Sizing is up to the caller.
  */
-const SubmitCard: FC<Props> = ({ as = 'div', className, ...props }) =>
+const SubmitCard = ({ as = 'div', className, ...props }: Props) =>
   createElement(as, {
     ...props,
     className: classNames(styles.card, className),

@@ -1,4 +1,4 @@
-import { FC, KeyboardEvent, useCallback, useState } from 'react';
+import { KeyboardEvent, useCallback, useState } from 'react';
 
 import classNames from 'classnames';
 import { PlusIcon } from 'lucide-react';
@@ -30,12 +30,12 @@ interface Props {
  * Takes YouTube links, several at once if need be, and adds the ones not
  * listed yet. Enter adds; Shift+Enter breaks the line.
  */
-const SubmitVideoAddCard: FC<Props> = ({
+const SubmitVideoAddCard = ({
   existing,
   onAdd,
   variant = 'card',
   className,
-}) => {
+}: Props) => {
   const [url, setUrl] = useState('');
   const [error, setError] = useState('');
 

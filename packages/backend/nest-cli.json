@@ -10,6 +10,17 @@
         "outDir": "dist"
       }
     ],
-    "watchAssets": true
+    "watchAssets": true,
+    "builder": {
+      "type": "swc",
+      "options": {
+        "stripLeadingPaths": true,
+        "ignore": [
+          "**/*.spec.ts",
+          "**/*.d.ts"
+        ]
+      }
+    },
+    "typeCheck": false
   }
 }

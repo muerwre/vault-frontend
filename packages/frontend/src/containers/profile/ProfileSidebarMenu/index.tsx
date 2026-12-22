@@ -1,4 +1,4 @@
-import { useCallback, VFC } from 'react';
+import { useCallback } from 'react';
 
 import classNames from 'classnames';
 
@@ -23,7 +23,7 @@ interface ProfileSidebarMenuProps {
   onClose: () => void;
 }
 
-const ProfileSidebarMenu: VFC<ProfileSidebarMenuProps> = ({ onClose }) => {
+const ProfileSidebarMenu = ({ onClose }: ProfileSidebarMenuProps) => {
   const { logout } = useAuth();
   const { setActiveTab } = useStackContext();
   const { hasNew } = useNotifications();

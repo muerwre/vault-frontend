@@ -1,12 +1,10 @@
-import { VFC } from 'react';
-
 import Head from 'next/head';
 
 interface PageTitleProps {
   title: string;
 }
 
-const PageTitle: VFC<PageTitleProps> = ({ title }) => (
+const PageTitle = ({ title }: PageTitleProps) => (
   <Head>
     <title>{title}</title>
   </Head>

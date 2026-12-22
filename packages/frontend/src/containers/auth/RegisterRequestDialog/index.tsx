@@ -1,4 +1,4 @@
-import { FC, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { useFormik } from 'formik';
 import { CheckIcon } from 'lucide-react';
@@ -25,9 +25,7 @@ const SENT_TEXT: Record<ApiRegistrationOutcome, string> = {
 };
 
 /** Asks for an account by email; with approval on, also for a short resume. */
-const RegisterRequestDialog: FC<DialogComponentProps> = ({
-  onRequestClose,
-}) => {
+const RegisterRequestDialog = ({ onRequestClose }: DialogComponentProps) => {
   useCloseOnEscape(onRequestClose);
 
   const { features, isLoading } = useFeatures();

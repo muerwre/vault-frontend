@@ -1,4 +1,4 @@
-import { createElement, FC, Fragment } from 'react';
+import { createElement, Fragment } from 'react';
 
 import { XIcon } from 'lucide-react';
 
@@ -15,7 +15,7 @@ import styles from './styles.module.scss';
 
 type ProfileAccountsProps = {};
 
-const ProfileAccounts: FC<ProfileAccountsProps> = () => {
+const ProfileAccounts = () => {
   const {
     isLoading,
     accounts,

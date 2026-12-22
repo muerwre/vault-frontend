@@ -1,4 +1,4 @@
-import { createContext, FC, useContext } from 'react';
+import { createContext, PropsWithChildren, useContext } from 'react';
 
 import { EMPTY_FILE } from '~/constants/uploads';
 import { useUploader } from '~/hooks/data/useUploader';
@@ -24,10 +24,13 @@ const UploaderContext = createContext<Uploader>({
   setDocuments: (files: IFile[]) => files,
 });
 
-export const UploaderContextProvider: FC<{
+export const UploaderContextProvider = ({
+  value,
+  children,
+}: PropsWithChildren<{
   value: Uploader;
   children;
-}> = ({ value, children }) => (
+}>) => (
   <UploaderContext.Provider value={value}>{children}</UploaderContext.Provider>
 );
 

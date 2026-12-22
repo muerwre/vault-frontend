@@ -1,11 +1,4 @@
-import {
-  FC,
-  MouseEvent,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
 
 import classNames from 'classnames';
 import isBefore from 'date-fns/isBefore';
@@ -34,7 +27,7 @@ import styles from './styles.module.scss';
 
 export interface HeaderProps {}
 
-const Header: FC<HeaderProps> = observer(() => {
+const Header = observer(() => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { showModal } = useModal();
   const { isUser, user, fetched } = useAuth();

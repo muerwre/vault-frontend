@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { SearchIcon } from 'lucide-react';
 
 import { InfiniteScroll } from '~/components/common/InfiniteScroll';
@@ -15,7 +13,7 @@ interface Props {
   onLoadMore: () => void;
 }
 
-const FlowSearchResults: FC<Props> = ({ results, onLoadMore, hasMore }) => {
+const FlowSearchResults = ({ results, onLoadMore, hasMore }: Props) => {
   if (!results.length) {
     return (
       <div className={styles.loading}>

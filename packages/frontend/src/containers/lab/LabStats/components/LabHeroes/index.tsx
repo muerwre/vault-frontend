@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Group } from '~/components/common/Group';
 import styles from '~/containers/lab/LabStats/styles.module.scss';
 import { INode } from '~/types';
@@ -13,7 +11,7 @@ interface Props {
 
 const empty = [...new Array(5)].map((_, i) => i);
 
-const LabHeroes: FC<Props> = ({ nodes, isLoading }) => {
+const LabHeroes = ({ nodes, isLoading }: Props) => {
   if (isLoading) {
     return (
       <Group className={styles.heroes}>

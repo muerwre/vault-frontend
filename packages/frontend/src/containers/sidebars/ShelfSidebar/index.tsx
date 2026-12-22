@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { observer } from 'mobx-react-lite';
 
 import { SidebarStack } from '~/components/sidebar/SidebarStack';
@@ -15,7 +13,7 @@ import styles from './styles.module.scss';
 type ShelfSidebarProps = SidebarComponentProps<SidebarName.Shelf>;
 
 /** Book search, for members who turned the shelf on. */
-const ShelfSidebar: VFC<ShelfSidebarProps> = observer(({ onRequestClose }) => {
+const ShelfSidebar = observer(({ onRequestClose }: ShelfSidebarProps) => {
   const { preferences } = usePreferences();
 
   return (

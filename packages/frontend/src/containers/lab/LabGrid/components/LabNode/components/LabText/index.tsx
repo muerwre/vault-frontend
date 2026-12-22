@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { Markdown } from '~/components/common/Markdown';
 import { Paragraph } from '~/components/placeholders/Paragraph';
@@ -8,7 +8,7 @@ import { getAllText } from '~/utils/blocks';
 
 import styles from './styles.module.scss';
 
-const LabText: FC<NodeComponentProps> = ({ node, isLoading }) => {
+const LabText = ({ node, isLoading }: NodeComponentProps) => {
   const content = useMemo(() => getAllText(node.blocks), [node]);
 
   const onClick = useGotoNode(node.id);

@@ -6,7 +6,7 @@
  * Preferred over `typeorm schema:log`, which reports connection and metadata
  * errors as a silent exit 1.
  *
- * Usage: yarn schema:drift
+ * Usage: pnpm schema:drift
  */
 import { dataSource } from './data-source';
 

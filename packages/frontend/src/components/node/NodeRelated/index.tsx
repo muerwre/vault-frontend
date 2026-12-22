@@ -1,4 +1,4 @@
-import { FC, ReactElement } from 'react';
+import { ReactElement } from 'react';
 
 import { Group } from '~/components/common/Group';
 import { Hoverable } from '~/components/common/Hoverable';
@@ -13,7 +13,7 @@ interface Props {
   items: Partial<INode>[];
 }
 
-const NodeRelated: FC<Props> = ({ title, items }) => {
+const NodeRelated = ({ title, items }: Props) => {
   return (
     <Group className={styles.wrap}>
       <SubTitle className={styles.title}>{title}</SubTitle>

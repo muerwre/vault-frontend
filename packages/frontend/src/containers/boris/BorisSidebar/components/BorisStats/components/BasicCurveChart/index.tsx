@@ -1,4 +1,4 @@
-import { useMemo, VFC } from 'react';
+import { useMemo } from 'react';
 
 import { makeBezierCurve, PathPoint } from '~/utils/dom/makeBezierCurve';
 import { SVGProps } from '~/utils/types';
@@ -10,12 +10,12 @@ interface BasicCurveChartProps extends SVGProps {
 }
 
 const gap = 5;
-const BasicCurveChart: VFC<BasicCurveChartProps> = ({
+const BasicCurveChart = ({
   stroke = '#007962',
   items = [],
   fullscreen = true,
   ...props
-}) => {
+}: BasicCurveChartProps) => {
   const max = Math.max(...items);
   const height = props.height ? parseFloat(props.height.toString()) : 100;
   const width = props.width ? parseFloat(props.width.toString()) : 100;

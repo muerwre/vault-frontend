@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import classNames from 'classnames';
 
@@ -9,7 +9,11 @@ interface InputRowProps {
   input?: ReactNode;
 }
 
-const InputRow: FC<InputRowProps> = ({ children, input, className }) => (
+const InputRow = ({
+  children,
+  input,
+  className,
+}: PropsWithChildren<InputRowProps>) => (
   <div className={classNames(styles.row, className)}>
     <div>{children}</div>
     {!!input && <div>{input}</div>}

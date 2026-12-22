@@ -1,15 +1,19 @@
-import { FC, ImgHTMLAttributes } from 'react';
+import { ImgHTMLAttributes } from 'react';
 
-import Image from 'next/future/image';
+import Image from 'next/image';
 
-interface NodeImageLazyProps extends ImgHTMLAttributes<HTMLImageElement> {
+// next/image takes numeric sizes only, unlike <img>.
+interface NodeImageLazyProps
+  extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'width' | 'height'> {
+  width?: number;
+  height?: number;
   color?: string;
   quality?: number;
   onLoad?: () => void;
 }
 
 /** Separates SVG-s and raster images to be used in NodeImageSwiperBlock */
-const NodeImageLazy: FC<NodeImageLazyProps> = ({
+const NodeImageLazy = ({
   src,
   color,
   onLoad,
@@ -18,7 +22,7 @@ const NodeImageLazy: FC<NodeImageLazyProps> = ({
   sizes,
   quality,
   ...rest
-}) => {
+}: NodeImageLazyProps) => {
   if (src?.endsWith('svg')) {
     return (
       <img

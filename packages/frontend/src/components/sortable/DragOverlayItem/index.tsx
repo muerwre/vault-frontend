@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -8,7 +8,10 @@ interface DragOverlayItemProps {
   className?: string;
 }
 
-const DragOverlayItem: FC<DragOverlayItemProps> = ({ className, children }) => (
+const DragOverlayItem = ({
+  className,
+  children,
+}: PropsWithChildren<DragOverlayItemProps>) => (
   <div className={classNames(styles.overlay, className)}>{children}</div>
 );
 

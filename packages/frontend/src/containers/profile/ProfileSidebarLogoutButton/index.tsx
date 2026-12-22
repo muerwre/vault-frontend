@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { LogOutIcon } from 'lucide-react';
 
 import { Group } from '~/components/common/Group';
@@ -13,9 +11,9 @@ interface ProfileSidebarLogoutButtonProps {
   onLogout?: () => void;
 }
 
-const ProfileSidebarLogoutButton: FC<ProfileSidebarLogoutButtonProps> = ({
+const ProfileSidebarLogoutButton = ({
   onLogout,
-}) => (
+}: ProfileSidebarLogoutButtonProps) => (
   <MenuButton
     icon={
       <Button color="link" iconRight={<LogOutIcon size={20} />}>

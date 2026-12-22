@@ -1,6 +1,6 @@
 import {
   createContext,
-  FC,
+  PropsWithChildren,
   useCallback,
   useContext,
   useEffect,
@@ -24,7 +24,7 @@ const themeClass: Record<Theme, string> = {
   [Theme.Sansevieria]: 'theme-sansevieria',
 };
 
-const ThemeProvider: FC<ProvidersProps> = ({ children }) => {
+const ThemeProvider = ({ children }: PropsWithChildren<ProvidersProps>) => {
   const [theme, setThemeValue] = useState(Theme.Default);
 
   const setTheme = useCallback(

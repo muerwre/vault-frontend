@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import {
   MarkdownEditor,
@@ -12,11 +12,11 @@ import { IBlockText } from '~/types';
 import { BlockEditorProps } from '../../types';
 
 /** A markdown editor with its formatting buttons. */
-const SubmitTextBlock: FC<BlockEditorProps<IBlockText>> = ({
+const SubmitTextBlock = ({
   block,
   onChange,
   disabled,
-}) => {
+}: BlockEditorProps<IBlockText>) => {
   const placeholder = useRandomPhrase('SIMPLE');
   const [formatter, setFormatter] = useState<MarkdownFormatter | null>(null);
   // mobile has no free height to fill, so it starts taller instead

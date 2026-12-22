@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Group } from '~/components/common/Group';
 import { NodeHorizontalCard } from '~/components/common/NodeHorizontalCard';
 import { SubTitle } from '~/components/common/SubTitle';
@@ -12,7 +10,7 @@ import styles from './styles.module.scss';
 
 interface Props {}
 
-const LabStats: FC<Props> = () => {
+const LabStats = () => {
   const { isLoadingStats, tags, heroes, updates } = useLabContext();
 
   return (

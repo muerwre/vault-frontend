@@ -1,4 +1,4 @@
-import { FC, FormEvent, useCallback, useMemo } from 'react';
+import { FormEvent, useCallback, useMemo } from 'react';
 
 import classNames from 'classnames';
 import { SearchIcon, XIcon } from 'lucide-react';
@@ -18,7 +18,7 @@ interface Props {
   onToggleLayout: () => void;
 }
 
-const FlowStamp: FC<Props> = ({ isFluid, onToggleLayout }) => {
+const FlowStamp = ({ isFluid, onToggleLayout }: Props) => {
   const {
     searchText,
     hasMore: searchHasMore,

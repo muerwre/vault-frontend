@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { useColorFromString } from '~/hooks/color/useColorFromString';
 import { formatUsername } from '~/utils/user';
@@ -9,7 +9,9 @@ interface InlineUsernameProps {
   children: string;
 }
 
-const InlineUsername: FC<InlineUsernameProps> = ({ children }) => {
+const InlineUsername = ({
+  children,
+}: PropsWithChildren<InlineUsernameProps>) => {
   const backgroundColor = useColorFromString(children);
   return (
     <span style={{ backgroundColor }} className={styles.username}>

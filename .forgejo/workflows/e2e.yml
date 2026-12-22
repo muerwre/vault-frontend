@@ -22,8 +22,9 @@ jobs:
           MARIADB_ROOT_PASSWORD: password
           MARIADB_DATABASE: adonis
     env:
-      YARN_CACHE_FOLDER: /tmp/yarn-cache
+      PNPM_STORE: /tmp/pnpm-store
       HUSKY: "0"
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
       CI: "true"
       # The db service above; user, password and name are the backend's defaults.
       DB_HOST: db
@@ -37,40 +38,47 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Restore Yarn downloads
-        id: yarn-cache
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Restore pnpm store
+        id: pnpm-cache
         uses: actions/cache/restore@v3
         with:
-          path: ${{ env.YARN_CACHE_FOLDER }}
-          key: yarn-${{ hashFiles('yarn.lock') }}
-          restore-keys: yarn-
+          path: ${{ env.PNPM_STORE }}
+          key: pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-
 
+      # Everything but the media fetcher, which the suite never starts.
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: >-
+          pnpm install --frozen-lockfile --store-dir "$PNPM_STORE"
+          --filter @vault/backend... --filter @vault/frontend...
+          --filter @vault/e2e...
 
       # Normally a no-op, since backend_tests saves first; a backstop for when
       # that job hit the cache and this one did not.
-      - name: Save Yarn downloads
-        if: ${{ steps.yarn-cache.outputs.cache-hit != 'true' }}
+      - name: Save pnpm store
+        if: ${{ steps.pnpm-cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v3
         with:
-          path: ${{ env.YARN_CACHE_FOLDER }}
-          key: yarn-${{ hashFiles('yarn.lock') }}
+          path: ${{ env.PNPM_STORE }}
+          key: pnpm-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: Build backend
-        run: yarn common:build && yarn backend:build
+        run: pnpm common:build && pnpm backend:build
 
       - name: Prepare database
         run: |
           mkdir -p "$UPLOADS_PATH"
-          yarn workspace @vault/e2e db:wait
-          yarn backend:migration:run
-          yarn workspace @vault/e2e db:seed
+          pnpm --filter @vault/e2e run db:wait
+          pnpm backend:migration:run
+          pnpm --filter @vault/e2e run db:seed
 
       # With CI set, Playwright starts the backend and the frontend itself (see
       # packages/e2e/playwright.config.ts) and runs serially with retries.
       - name: Run E2E tests
-        run: yarn e2e:test
+        run: pnpm e2e:test
 
       # upload-artifact@v4 uses an artifact API Forgejo does not implement.
       - name: Upload Playwright report

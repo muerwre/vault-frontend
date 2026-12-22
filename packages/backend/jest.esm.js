@@ -33,7 +33,9 @@ const ESM_PACKAGES = [
 const pattern = ESM_PACKAGES.map((name) => name.replace('/', '\\/')).join('|');
 
 module.exports = {
-  transformIgnorePatterns: [`/node_modules/(?!(${pattern})/)`],
+  // pnpm keeps packages under node_modules/.pnpm/<name>@<version>/node_modules,
+  // so the first `/node_modules/` in every path is followed by `.pnpm`.
+  transformIgnorePatterns: [`/node_modules/(?!(\\.pnpm|${pattern})/)`],
   esmTransform: {
     [`/node_modules/(${pattern})/.+\\.js$`]: [
       `${__dirname}/jest.esm-transformer.js`,

@@ -13,7 +13,7 @@ import type { MigrationInterface, QueryRunner } from 'typeorm';
  *
  * **Do not tidy this SQL.** The mixed utf8mb3/utf8mb4 charsets, the snake_case
  * `node_social_publications.node_id`, the dead tables and the missing unique
- * indexes are all faithful to the live schema. Verify with `yarn schema:drift`.
+ * indexes are all faithful to the live schema. Verify with `pnpm schema:drift`.
  */
 export class BaselineSchema1721000000000 implements MigrationInterface {
   name = 'BaselineSchema1721000000000';

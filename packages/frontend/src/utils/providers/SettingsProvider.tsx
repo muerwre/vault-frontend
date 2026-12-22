@@ -1,4 +1,4 @@
-import { FC, PropsWithChildren, useCallback, useRef } from 'react';
+import { PropsWithChildren, useCallback, useRef } from 'react';
 
 import {
   FormikConfig,
@@ -108,10 +108,10 @@ interface SettingsProviderProps {
   onSaved?: (user: IUser) => void;
 }
 
-export const SettingsProvider: FC<PropsWithChildren<SettingsProviderProps>> = ({
+export const SettingsProvider = ({
   children,
   onSaved,
-}) => {
+}: PropsWithChildren<PropsWithChildren<SettingsProviderProps>>) => {
   const { user } = useUser();
   const { save } = usePatchUser();
 

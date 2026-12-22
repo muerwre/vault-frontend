@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import classNames from 'classnames';
 
@@ -10,12 +10,12 @@ interface ZoneProps {
   color?: 'danger' | 'normal';
 }
 
-const Zone: FC<ZoneProps> = ({
+const Zone = ({
   title,
   className,
   children,
   color = 'normal',
-}) => (
+}: PropsWithChildren<ZoneProps>) => (
   <div
     className={classNames(className, styles.pad, styles[color], {
       [styles.with_title]: !!title,

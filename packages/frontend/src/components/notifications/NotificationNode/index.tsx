@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { NODE_PLACEMENT } from '@vault/common/constants';
 import classNames from 'classnames';
@@ -15,7 +15,7 @@ interface NotificationNodeProps {
   isNew?: boolean;
 }
 
-const NotificationNode: FC<NotificationNodeProps> = ({ item, isNew }) => {
+const NotificationNode = ({ item, isNew }: NotificationNodeProps) => {
   const thumbnail = useMemo(
     () => ({
       title: item.title,

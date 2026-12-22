@@ -1,4 +1,4 @@
-import { FC, PropsWithChildren } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { ArrowLeftIcon } from 'lucide-react';
 
@@ -18,10 +18,10 @@ import {
 
 import styles from './styles.module.scss';
 
-const Form: FC<PropsWithChildren<{ className?: string }>> = ({
+const Form = ({
   children,
   className,
-}) => {
+}: PropsWithChildren<PropsWithChildren<{ className?: string }>>) => {
   const { handleSubmit } = useSettings();
 
   return (
@@ -41,7 +41,7 @@ interface Props {
  * user's cover.
  * Cancelling leads to the user's profile.
  */
-const ProfileSettingsLayout: FC<Props> = ({ username }) => {
+const ProfileSettingsLayout = ({ username }: Props) => {
   const { push } = useNavigation();
   const { user } = useUser();
 

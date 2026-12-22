@@ -1,6 +1,5 @@
 import {
   ChangeEvent,
-  FC,
   MouseEvent,
   RefObject,
   useCallback,
@@ -34,7 +33,7 @@ const stopPropagation = (event: MouseEvent) => event.stopPropagation();
  * A dark pill of upload and delete buttons laid over a photo. Shows a loader
  * while either action runs. Positioning is up to the parent, via className.
  */
-const PhotoUploadPill: FC<Props> = ({
+const PhotoUploadPill = ({
   hasPhoto,
   onUpload,
   onDelete,
@@ -42,7 +41,7 @@ const PhotoUploadPill: FC<Props> = ({
   deleteTitle = 'Удалить фото',
   className,
   inputRef,
-}) => {
+}: Props) => {
   const [isBusy, setIsBusy] = useState(false);
 
   const run = useCallback(async (action: () => Promise<unknown> | void) => {

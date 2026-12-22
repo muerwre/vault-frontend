@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Group } from '~/components/common/Group';
 import { Placeholder } from '~/components/placeholders/Placeholder';
 import { ProfileAvatar } from '~/components/profile/ProfileAvatar';
@@ -17,7 +15,7 @@ interface Props {
   isOwn: boolean;
 }
 
-const ProfileInfo: FC<Props> = ({ isOwn }) => {
+const ProfileInfo = ({ isOwn }: Props) => {
   const { user } = useUser();
   const { updatePhoto } = usePatchUser();
   const { profile, isLoading } = useProfileContext();

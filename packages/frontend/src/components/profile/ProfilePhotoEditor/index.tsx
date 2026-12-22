@@ -1,4 +1,4 @@
-import { FC, useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 
 import { Avatar } from '~/components/common/Avatar';
 import { PhotoUploadPill } from '~/components/upload/PhotoUploadPill';
@@ -18,12 +18,12 @@ interface Props {
  * The user's own photo, large, with upload and delete controls under it.
  * Clicking the photo itself opens the file picker too.
  */
-const ProfilePhotoEditor: FC<Props> = ({
+const ProfilePhotoEditor = ({
   photo,
   size = 160,
   onUpload,
   onDelete,
-}) => {
+}: Props) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const openPicker = useCallback(() => inputRef.current?.click(), []);
 

@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Authorized } from '~/components/common/Authorized';
 
 import { SubmitBarSSR } from './components/SubmitBar/ssr';
@@ -9,7 +7,7 @@ interface Props {
   isLab?: boolean;
 }
 
-const SubmitBarRouter: FC<Props> = ({ isLab }) => (
+const SubmitBarRouter = ({ isLab }: Props) => (
   <Authorized>
     <SubmitBarSSR isLab={isLab} />
   </Authorized>

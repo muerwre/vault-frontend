@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
@@ -24,7 +24,7 @@ import styles from './styles.module.scss';
 
 interface Props extends NodeComponentProps {}
 
-const NodeImageSwiperBlock: FC<Props> = observer(({ node }) => {
+const NodeImageSwiperBlock = observer(({ node }: Props) => {
   const [controlledSwiper, setControlledSwiper] = useState<SwiperClass>();
   const showPhotoSwiper = useImageModal();
   const { isOpened: isModalActive } = useModal();

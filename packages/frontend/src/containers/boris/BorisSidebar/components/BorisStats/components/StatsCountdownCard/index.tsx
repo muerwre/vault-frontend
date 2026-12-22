@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import classNames from 'classnames';
 import { addYears, differenceInMonths, differenceInYears } from 'date-fns';
 
@@ -13,10 +11,7 @@ interface StatsCountdownCardProps extends CardProps {
   since: Date;
 }
 
-const StatsCountdownCard: VFC<StatsCountdownCardProps> = ({
-  since,
-  ...props
-}) => {
+const StatsCountdownCard = ({ since, ...props }: StatsCountdownCardProps) => {
   const years = differenceInYears(new Date(), since);
   const months = differenceInMonths(new Date(), addYears(since, years));
 

@@ -1,4 +1,4 @@
-import { FC, useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { FormikProvider } from 'formik';
 import { CheckIcon, CornerDownLeftIcon } from 'lucide-react';
@@ -28,8 +28,8 @@ interface Props {
   onCancelEdit?: () => void;
 }
 
-const CommentForm: FC<Props> = observer(
-  ({ comment, allowUploads, saveComment, onCancelEdit }) => {
+const CommentForm = observer(
+  ({ comment, allowUploads, saveComment, onCancelEdit }: Props) => {
     const [formatter, setFormatter] = useState<MarkdownFormatter | null>(null);
     const uploader = useUploaderContext();
 

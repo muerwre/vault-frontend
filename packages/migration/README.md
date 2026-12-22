@@ -11,9 +11,9 @@ entities from it, adding a build-order dependency between two halves of one
 concern. The TypeORM CLI is wired up in the backend package instead:
 
 ```bash
-yarn workspace @vault/backend run migration:generate src/database/migrations/Name
-yarn workspace @vault/backend run migration:run
-yarn workspace @vault/backend run migration:show
+pnpm --filter @vault/backend run migration:generate src/database/migrations/Name
+pnpm --filter @vault/backend run migration:run
+pnpm --filter @vault/backend run migration:show
 ```
 
 The name is inherited from the reference monorepo this layout was based on, whose
@@ -30,9 +30,9 @@ The local database itself is defined in `ci/dev.compose.yml` and seeded straight
 a production dump, which is not in the repository (see the root README):
 
 ```bash
-yarn db:up      # start MariaDB, seeded from the dump on first boot
-yarn db:reset   # wipe the volume and re-seed
-yarn db:cli     # mariadb shell
+pnpm db:up      # start MariaDB, seeded from the dump on first boot
+pnpm db:reset   # wipe the volume and re-seed
+pnpm db:cli     # mariadb shell
 ```
 
 If nothing lands here, this package can simply be deleted.

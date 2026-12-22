@@ -1,4 +1,4 @@
-import { createElement, FC } from 'react';
+import { createElement } from 'react';
 
 import { useNodeFormContext } from '~/hooks/node/useNodeFormFormik';
 import { has } from '~/utils/ramda';
@@ -6,7 +6,7 @@ import { has } from '~/utils/ramda';
 import { NODE_PANEL_COMPONENTS } from './constants';
 import styles from './styles.module.scss';
 
-const EditorActionsPanel: FC = () => {
+const EditorActionsPanel = () => {
   const { values } = useNodeFormContext();
 
   if (!values.type || !has(values.type, NODE_PANEL_COMPONENTS)) {

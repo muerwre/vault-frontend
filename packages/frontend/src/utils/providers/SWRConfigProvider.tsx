@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { SWRConfig, SWRConfiguration } from 'swr';
 
@@ -6,6 +6,6 @@ const config: SWRConfiguration = {
   revalidateOnFocus: false,
 };
 
-export const SWRConfigProvider: FC = ({ children }) => (
+export const SWRConfigProvider = ({ children }: PropsWithChildren) => (
   <SWRConfig value={config}>{children}</SWRConfig>
 );

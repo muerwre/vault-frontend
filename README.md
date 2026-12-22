@@ -20,16 +20,16 @@ NestJS serves only `/api`. A reverse proxy routes `/api` → NestJS and everythi
 ## Common commands
 
 ```bash
-yarn install            # install all workspaces
-yarn dev                # run all packages' dev scripts in parallel
-yarn frontend:dev       # Next.js dev server only
-yarn backend:dev        # NestJS dev server only (API under /api)
-yarn build              # build every package (common first)
-yarn typecheck          # typecheck all packages
+pnpm install            # install all workspaces (corepack enable, once)
+pnpm dev                # run all packages' dev scripts in parallel
+pnpm frontend:dev       # Next.js dev server only
+pnpm backend:dev        # NestJS dev server only (API under /api)
+pnpm build              # build every package (common first)
+pnpm typecheck          # typecheck all packages
 ```
 
 ## Local database
 
-`yarn db:up` starts MariaDB from `ci/dev.compose.yml`, seeded on first boot from a production dump.
+`pnpm db:up` starts MariaDB from `ci/dev.compose.yml`, seeded on first boot from a production dump.
 The dump is not in the repository: place it at `examples/2026-07-15-vault-stable__db.sql.xz`
 (git-ignored) before the first start, or point the volume in `ci/dev.compose.yml` at your own.

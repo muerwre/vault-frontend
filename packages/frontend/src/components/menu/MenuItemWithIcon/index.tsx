@@ -1,4 +1,4 @@
-import { FC, ReactNode } from 'react';
+import { PropsWithChildren, ReactNode } from 'react';
 
 import styles from './styles.module.scss';
 
@@ -8,11 +8,11 @@ interface MenuItemWithIconProps {
   onClick?: () => void;
 }
 
-const MenuItemWithIcon: FC<MenuItemWithIconProps> = ({
+const MenuItemWithIcon = ({
   children,
   icon,
   onClick,
-}) => (
+}: PropsWithChildren<MenuItemWithIconProps>) => (
   <button className={styles.item} onClick={onClick}>
     {icon && <div className={styles.icon}>{icon}</div>}
 

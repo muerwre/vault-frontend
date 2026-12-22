@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import { FormikConfig, useFormik } from 'formik';
 import { Asserts, object, string } from 'yup';
@@ -26,11 +26,11 @@ const validationSchema = object({
 
 type Values = Asserts<typeof validationSchema>;
 
-const NoteCreationForm: FC<NoteCreationFormProps> = ({
+const NoteCreationForm = ({
   text = '',
   onSubmit,
   onCancel,
-}) => {
+}: NoteCreationFormProps) => {
   const placeholder = useRandomPhrase('SIMPLE');
 
   const submit = useCallback<FormikConfig<Values>['onSubmit']>(

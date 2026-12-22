@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes, useCallback, useMemo, useState } from 'react';
+import { HTMLAttributes, useCallback, useMemo, useState } from 'react';
 
 import { TagField } from '~/components/common/TagField';
 import { Tag } from '~/components/tags/Tag';
@@ -16,7 +16,7 @@ type Props = HTMLAttributes<HTMLDivElement> & {
   onTagDelete?: (id: ITag['ID']) => void;
 };
 
-export const Tags: FC<Props> = ({
+export const Tags = ({
   tags,
   deletable,
   editable,
@@ -24,7 +24,7 @@ export const Tags: FC<Props> = ({
   onTagClick,
   onTagDelete,
   ...props
-}) => {
+}: Props) => {
   const [data, setData] = useState<string[]>([]);
 
   const [catTags, ordinaryTags] = useMemo(() => separateTags(tags), [tags]);

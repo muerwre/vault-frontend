@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import classNames from 'classnames';
 import {
@@ -26,12 +26,12 @@ type Props = {
   commentCount: number;
 };
 
-const LabBottomPanel: FC<Props> = ({
+const LabBottomPanel = ({
   node,
   hasNewComments,
   commentCount,
   isLoading,
-}) => {
+}: Props) => {
   const { push } = useNavigation();
   const onClick = useCallback(
     () => push(URLS.NODE_URL(node.id)),

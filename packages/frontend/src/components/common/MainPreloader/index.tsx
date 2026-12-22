@@ -1,8 +1,6 @@
-import { VFC } from 'react';
-
 interface MainPreloaderProps {}
 
-const MainPreloader: VFC<MainPreloaderProps> = () => (
+const MainPreloader = () => (
   <div id="main_loader">
     <div id="preload_shade">
       <span></span>

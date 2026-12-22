@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { Anchor } from '~/components/common/Anchor';
 import { InlineUsername } from '~/components/common/InlineUsername';
 import { Square } from '~/components/common/Square';
@@ -58,7 +56,7 @@ const getIcon = (item: NotificationItem) => {
   return <Square image={getURLFromString(item.thumbnail, 'avatar')} />;
 };
 
-const NotificationBadge: FC<NotificationBadgeProps> = ({ item }) => (
+const NotificationBadge = ({ item }: NotificationBadgeProps) => (
   <Anchor href={item.url} className={styles.link}>
     <div className={styles.message}>
       <div className={styles.icon}>{getIcon(item)}</div>

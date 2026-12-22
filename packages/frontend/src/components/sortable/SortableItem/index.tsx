@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { PropsWithChildren } from 'react';
 
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -12,12 +12,12 @@ interface SortableImageGridItemProps {
   className?: string;
 }
 
-const SortableItem: FC<SortableImageGridItemProps> = ({
+const SortableItem = ({
   children,
   id,
   disabled = false,
   className,
-}) => {
+}: PropsWithChildren<SortableImageGridItemProps>) => {
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({
       id,

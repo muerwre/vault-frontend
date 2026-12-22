@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import { NodeComponentProps } from '~/constants/node';
 import { imagePresets } from '~/constants/urls';
 import { useNodeImages } from '~/hooks/node/useNodeImages';
@@ -10,7 +8,7 @@ import styles from './styles.module.scss';
 
 interface Props extends NodeComponentProps {}
 
-const NodeAudioImageBlock: FC<Props> = ({ node }) => {
+const NodeAudioImageBlock = ({ node }: Props) => {
   const images = useNodeImages(node);
 
   if (images.length === 0) return null;

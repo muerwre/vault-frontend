@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { Placeholder } from '~/components/placeholders/Placeholder';
 import { NodeComponentProps } from '~/constants/node';
@@ -13,7 +13,7 @@ import styles from './styles.module.scss';
  * opening the post like any other picture. A post with several shows only
  * the first here; the rest are on the post itself.
  */
-const LabVideo: FC<NodeComponentProps> = ({ node, isLoading }) => {
+const LabVideo = ({ node, isLoading }: NodeComponentProps) => {
   const onClick = useGotoNode(node.id);
 
   const id = useMemo(() => {

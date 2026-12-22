@@ -1,5 +1,3 @@
-import { FC } from 'react';
-
 import classnames from 'classnames';
 import { HeartIcon } from 'lucide-react';
 
@@ -15,13 +13,13 @@ interface CommentLikeProps {
   onLike?: () => void;
 }
 
-const CommentLike: FC<CommentLikeProps> = ({
+const CommentLike = ({
   className,
   count,
   active,
   liked,
   onLike,
-}) => {
+}: CommentLikeProps) => {
   if (!active && !count) {
     return null;
   }

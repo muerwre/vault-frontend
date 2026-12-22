@@ -5,15 +5,15 @@ This is [vault48.org](https://vault48.org) frontend.
 ### Installation
 
 1. Clone this repo `git clone git@github.com:muerwre/vault-frontend.git`
-2. Run `yarn install`
+2. Run `pnpm install`
 3. Copy `.env_example` to `.env`
 4. Set it up. You can use https://staging.vault48.org as playground
 
 ### Starting
 
-`yarn start`
+`pnpm start`
 
 ### Building
 
-1. Run `yarn build`
+1. Run `pnpm build`
 2. Copy `./dist/*` somewhere

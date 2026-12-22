@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import classNames from 'classnames';
 
@@ -16,9 +16,9 @@ const stateLabels: Record<GithubIssue['state'], string> = {
   closed: 'Сделано',
 };
 
-const BorisStatsGitCard: FC<Props> = ({
+const BorisStatsGitCard = ({
   data: { created_at, title, html_url, state },
-}) => {
+}: Props) => {
   const date = useMemo(() => getPrettyDate(created_at), [created_at]);
 
   if (!title || !created_at) return null;

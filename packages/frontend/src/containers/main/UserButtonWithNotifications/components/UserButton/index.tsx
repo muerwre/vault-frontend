@@ -1,4 +1,4 @@
-import { FC, Ref } from 'react';
+import { Ref } from 'react';
 
 import { Avatar } from '~/components/common/Avatar';
 import { Group } from '~/components/common/Group';
@@ -17,9 +17,12 @@ interface Props {
 }
 
 /** The username and avatar, for a button or a menu to wrap. */
-const UserButtonFace: FC<
-  Omit<Props, 'onClick'> & { avatarRef?: Ref<HTMLDivElement> }
-> = ({ username, photo, hasUpdates, avatarRef }) => (
+const UserButtonFace = ({
+  username,
+  photo,
+  hasUpdates,
+  avatarRef,
+}: Omit<Props, 'onClick'> & { avatarRef?: Ref<HTMLDivElement> }) => (
   <Group horizontal className={styles.user_button}>
     <div className={styles.username}>{username}</div>
     <Avatar
@@ -31,7 +34,7 @@ const UserButtonFace: FC<
   </Group>
 );
 
-const UserButton: FC<Props> = ({ onClick, ...face }) => (
+const UserButton = ({ onClick, ...face }: Props) => (
   <button className={styles.wrap} onClick={onClick}>
     <UserButtonFace {...face} />
   </button>

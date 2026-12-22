@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect } from 'react';
+import { ReactNode, useEffect } from 'react';
 
 import {
   NewspaperIcon,
@@ -59,7 +59,7 @@ interface Props {
  * with the photos sliding behind it; aura needs a photo and falls back to a
  * post when the last one is removed. A text node is compact or full width.
  */
-const SubmitLayoutToggle: FC<Props> = ({ type }) => {
+const SubmitLayoutToggle = ({ type }: Props) => {
   const { values, setFieldValue } = useNodeFormContext();
   const { filesImages } = useUploaderContext()!;
 

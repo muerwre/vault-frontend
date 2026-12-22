@@ -1,5 +1,3 @@
-import { VFC } from 'react';
-
 import { CheckIcon } from 'lucide-react';
 
 import { Group } from '~/components/common/Group';
@@ -11,7 +9,7 @@ interface RestoreSentProps {
   onClose: () => void;
 }
 
-const RestoreSent: VFC<RestoreSentProps> = ({ onClose }) => (
+const RestoreSent = ({ onClose }: RestoreSentProps) => (
   <Group className={styles.shade}>
     <CheckIcon size={64} />
 

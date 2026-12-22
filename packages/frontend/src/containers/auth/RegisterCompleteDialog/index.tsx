@@ -1,4 +1,4 @@
-import { FC, useCallback } from 'react';
+import { useCallback } from 'react';
 
 import useSWR from 'swr';
 
@@ -15,10 +15,10 @@ import { getErrorMessage } from '~/utils/errors/getErrorMessage';
 type RegisterCompleteDialogProps = DialogComponentProps & { code: string };
 
 /** Opened by the mailed registration link: picks a username and password. */
-const RegisterCompleteDialog: FC<RegisterCompleteDialogProps> = ({
+const RegisterCompleteDialog = ({
   onRequestClose,
   code,
-}) => {
+}: RegisterCompleteDialogProps) => {
   const { data, error } = useSWR(
     API.REGISTRATION.CODE(code),
     () => apiCheckRegistrationCode(code),
