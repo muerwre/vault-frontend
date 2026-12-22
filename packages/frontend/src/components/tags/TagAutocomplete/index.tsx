@@ -70,11 +70,13 @@ const TagAutocomplete = ({
           return;
         case 'Enter':
           event.preventDefault();
-          onSelect(selected >= 0 ? all[selected] : search);
+          onSelect(all[selected] ?? search);
       }
     },
     [pop, categories, tags, selected, onSelect, search],
   );
+
+  useEffect(() => setSelected(-1), [search]);
 
   useEffect(() => {
     input.addEventListener('keydown', onKeyDown, false);
