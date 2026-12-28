@@ -98,6 +98,10 @@ export type ApiLockNodeResult = {
   deleted_at: string;
 };
 
+export type ApiDeleteNodeForeverRequest = {
+  id: INode['id'];
+};
+
 export type ApiLockCommentRequest = {
   id: IComment['id'];
   nodeId: INode['id'];

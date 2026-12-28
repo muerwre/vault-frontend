@@ -27,6 +27,16 @@ export class FlowStore {
     this.setUpdated(this.updated.filter((node) => node.id !== nodeId));
   };
 
+  /** drops the node from every list */
+  removeNode = (id: number) => {
+    const others = (it: IFlowNode) => it.id !== id;
+
+    this.setNodes(this.nodes.filter(others));
+    this.setHeroes(this.heroes.filter(others));
+    this.setRecent(this.recent.filter(others));
+    this.setUpdated(this.updated.filter(others));
+  };
+
   /** replaces node with value */
   updateNode = (id: number, node: Partial<IFlowNode>) => {
     this.setNodes(

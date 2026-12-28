@@ -236,7 +236,7 @@ describe('node tags (integration)', () => {
         .post(`/api/nodes/${nodeId}/tags`)
         .set(authHeader(strangerId))
         .send({ tags: [uniqueTitle('denied')] })
-        .expect(400);
+        .expect(404);
     });
 
     it('requires auth', async () => {
@@ -253,7 +253,7 @@ describe('node tags (integration)', () => {
         .post('/api/nodes/99999999/tags')
         .set(authHeader(authorId))
         .send({ tags: ['x'] })
-        .expect(400);
+        .expect(404);
     });
   });
 

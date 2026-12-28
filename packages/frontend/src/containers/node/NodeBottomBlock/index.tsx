@@ -8,6 +8,7 @@ import { NodeNoComments } from '~/components/node/NodeNoComments';
 import { NodeRelatedBlock } from '~/components/node/NodeRelatedBlock';
 import { NodeTagsBlock } from '~/components/node/NodeTagsBlock';
 import { NodeComments } from '~/containers/node/NodeComments';
+import { useNodeActions } from '~/hooks/node/useNodeActions';
 import { useNodeBlocks } from '~/hooks/node/useNodeBlocks';
 import { useCommentContext } from '~/utils/context/CommentContextProvider';
 import { useNodeContext } from '~/utils/context/NodeContextProvider';
@@ -25,7 +26,8 @@ interface Props {
 }
 
 const NodeBottomBlock = ({ commentsOrder, withInline = true }: Props) => {
-  const { node, isLoading, backlinks } = useNodeContext();
+  const { node, isLoading, backlinks, update } = useNodeContext();
+  const { onLock, onDeleteForever } = useNodeActions(node, update);
   const {
     comments,
     isLoading: isLoadingComments,
@@ -35,15 +37,18 @@ const NodeBottomBlock = ({ commentsOrder, withInline = true }: Props) => {
   const blocks = useNodeBlocks(node, isLoading);
   const inline = withInline ? blocks.inline : null;
 
-  if (node.deleted_at) {
-    return <NodeDeletedBadge />;
-  }
-
   return (
     <Group>
       <Padder>
         <Group horizontal className={styles.content}>
           <Group className={styles.comments}>
+            {!!node.deleted_at && (
+              <NodeDeletedBadge
+                onRestore={onLock}
+                onDeleteForever={onDeleteForever}
+              />
+            )}
+
             {inline && <div className={styles.inline}>{inline}</div>}
 
             <article>
@@ -56,7 +61,9 @@ const NodeBottomBlock = ({ commentsOrder, withInline = true }: Props) => {
               )}
             </article>
 
-            <NodeCommentFormSSR saveComment={onSaveComment} />
+            {!node.deleted_at && (
+              <NodeCommentFormSSR saveComment={onSaveComment} />
+            )}
 
             <div className={styles.subheader}>
               <Filler className={styles.backlinks}>

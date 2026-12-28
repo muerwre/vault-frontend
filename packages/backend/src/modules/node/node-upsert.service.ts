@@ -31,7 +31,7 @@ import {
   truncateTitle,
   validateNodeContent,
 } from './node.content';
-import { canCreateNode, canEditNode } from './node.permissions';
+import { canCreateNode, canEditNode, canSeeNode } from './node.permissions';
 
 const PLACEMENTS: readonly number[] = Object.values(NODE_PLACEMENT);
 
@@ -118,10 +118,10 @@ export class NodeUpsertService {
     if (isUpdate) {
       const existing = await this.nodes
         .createQueryBuilder('node')
-        .where('node.id = :id AND node.deleted_at IS NULL', { id })
+        .where('node.id = :id', { id })
         .getOne();
 
-      if (!existing) {
+      if (!existing || !canSeeNode(existing, user)) {
         return { ok: false, failure: { kind: 'not-found' } };
       }
 
@@ -245,7 +245,13 @@ export class NodeUpsertService {
     };
     node.flow = flow;
 
-    const saved = await this.nodes.save(node);
+    const saved = isUpdate
+      ? await this.saveExisting(node)
+      : await this.nodes.save(node);
+
+    if (!saved) {
+      return { ok: false, failure: { kind: 'not-found' } };
+    }
 
     await this.setNodeFiles(saved.id, node.filesOrder);
     await applyFileEdits(
@@ -333,6 +339,29 @@ export class NodeUpsertService {
     }
 
     return this.files.findOne({ where: { id, deletedAt: IsNull() } });
+  }
+
+  /**
+   * Saves over the stored row, or returns null if it has been erased since the
+   * node was read: a plain save would insert it again. Deletion is never part
+   * of an edit, so the stored `deleted_at` wins over the one read earlier.
+   */
+  private saveExisting(node: Node): Promise<Node | null> {
+    return this.nodes.manager.transaction(async (manager) => {
+      const stored = await manager.findOne(Node, {
+        where: { id: node.id },
+        select: { id: true, deletedAt: true },
+        lock: { mode: 'pessimistic_write' },
+      });
+
+      if (!stored) {
+        return null;
+      }
+
+      node.deletedAt = stored.deletedAt;
+
+      return manager.save(Node, node);
+    });
   }
 
   /** Rewrites the junction so stored rows match `files_order`. */

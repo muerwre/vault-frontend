@@ -73,7 +73,7 @@ const NodeLayout = observer(() => {
             />
           </div>
 
-          {isFull && !node.deleted_at && (
+          {isFull && (
             <div className={styles.full}>
               <NodeTextBlock node={node} isLoading={isLoading} plain />
             </div>

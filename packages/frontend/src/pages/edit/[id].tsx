@@ -7,6 +7,7 @@ import { Authorized } from '~/components/common/Authorized';
 import { LoaderScreen } from '~/components/common/LoaderScreen';
 import { PageTitle } from '~/components/common/PageTitle';
 import { URLS } from '~/constants/urls';
+import { useAuth } from '~/hooks/auth/useAuth';
 import { useUsersOnly } from '~/hooks/auth/useUsersOnly';
 import { useLoadNode } from '~/hooks/node/useLoadNode';
 import { useNodePermissions } from '~/hooks/node/useNodePermissions';
@@ -23,7 +24,8 @@ const EditPage = observer(() => {
   const canRender = useUsersOnly();
 
   const id = Number(router.query.id);
-  const { node } = useLoadNode(id);
+  const { node, error } = useLoadNode(id);
+  const { fetched } = useAuth();
   const [canEdit] = useNodePermissions(node);
   const updateNode = useUpdateNode(id);
   const saveTags = useSaveNodeTags();
@@ -51,6 +53,12 @@ const EditPage = observer(() => {
   }
 
   if (!node.id) {
+    // Missing, or hidden from this user. Until the user is fetched the node may
+    // have been asked for without a login, which says nothing yet.
+    if (error && fetched) {
+      return <NotFoundLayout />;
+    }
+
     return <LoaderScreen />;
   }
 

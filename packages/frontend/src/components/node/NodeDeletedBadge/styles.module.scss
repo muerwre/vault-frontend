@@ -1,11 +1,23 @@
 @import 'src/styles/variables';
 
 .badge {
-  padding: $gap;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $gap * 0.5 $gap;
+  padding: $gap $gap * 1.5;
   border-radius: $radius;
-  color: $color_danger;
-  padding: $gap * 4 $gap;
-  text-transform: uppercase;
-  font: $font_18_semibold;
+  background: $content_bg_danger;
+}
+
+.text {
+  flex: 1 1 200px;
+  color: white;
+  font: $font_14_semibold;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap * 0.5;
 }

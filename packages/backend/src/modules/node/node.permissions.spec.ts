@@ -6,6 +6,7 @@ import {
   canCreateNode,
   canEditNode,
   canHeroNode,
+  canSeeNode,
   isFlowOrLabType,
   isFlowType,
   isHiddenFromGuests,
@@ -123,6 +124,38 @@ describe('node permissions', () => {
     it('allows editing a profile node', () => {
       expect(canEditNode(node('image', PROFILE), author)).toBe(true);
       expect(canEditNode(node('image', PROFILE), stranger)).toBe(false);
+    });
+  });
+
+  describe('canSeeNode', () => {
+    const live = { ...node('image', true), deletedAt: null as Date | null };
+    const deleted = { ...live, deletedAt: new Date() };
+    const visitor = { id: 0, role: 'guest' };
+
+    it('shows a live node to everyone', () => {
+      for (const actor of [visitor, stranger, author, admin]) {
+        expect(canSeeNode(live, actor)).toBe(true);
+      }
+    });
+
+    it('shows a deleted node only to its author and admins', () => {
+      expect(canSeeNode(deleted, author)).toBe(true);
+      expect(canSeeNode(deleted, admin)).toBe(true);
+      expect(canSeeNode(deleted, stranger)).toBe(false);
+      expect(canSeeNode(deleted, visitor)).toBe(false);
+    });
+
+    it('never matches a visitor to a node without an author', () => {
+      const orphan = { ...deleted, userId: 0 };
+
+      expect(canSeeNode(orphan, visitor)).toBe(false);
+    });
+
+    it('hides a live lab node from visitors', () => {
+      const lab = { ...node('image', LAB), deletedAt: null as Date | null };
+
+      expect(canSeeNode(lab, visitor)).toBe(false);
+      expect(canSeeNode(lab, stranger)).toBe(true);
     });
   });
 

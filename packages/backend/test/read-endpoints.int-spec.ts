@@ -691,7 +691,7 @@ describe('read endpoints (integration)', () => {
       const [row] = await db.query(`
         SELECT c.nodeId, COUNT(*) AS c FROM comment c
           JOIN node n ON n.id = c.nodeId
-         WHERE c.deleted_at IS NULL AND n.type <> 'boris'
+         WHERE c.deleted_at IS NULL AND n.deleted_at IS NULL AND n.type <> 'boris'
            AND (n.is_promoted = 1 OR n.type = 'webm')
          GROUP BY c.nodeId ORDER BY c DESC LIMIT 1
       `);
@@ -765,7 +765,10 @@ describe('read endpoints (integration)', () => {
       const [row] = await db.query(`
         SELECT cl.commentId, cl.userId, c.nodeId FROM comment_user_likes cl
           JOIN comment c ON c.id = cl.commentId
-         WHERE c.deleted_at IS NULL LIMIT 1
+          JOIN node n ON n.id = c.nodeId
+         WHERE c.deleted_at IS NULL AND n.deleted_at IS NULL
+           AND n.type <> 'boris' AND n.is_promoted = 1
+         LIMIT 1
       `);
       const path = `/api/nodes/${Number(row.nodeId)}/comments`;
       const find = (body: {
@@ -790,7 +793,9 @@ describe('read endpoints (integration)', () => {
     it('returns an empty page for a node with no comments', async () => {
       const [row] = await db.query(`
         SELECT n.id FROM node n
-         WHERE NOT EXISTS (SELECT 1 FROM comment c WHERE c.nodeId = n.id) LIMIT 1
+         WHERE NOT EXISTS (SELECT 1 FROM comment c WHERE c.nodeId = n.id)
+           AND n.deleted_at IS NULL AND n.type <> 'boris' AND n.is_promoted = 1
+         LIMIT 1
       `);
 
       const { body } = await http()

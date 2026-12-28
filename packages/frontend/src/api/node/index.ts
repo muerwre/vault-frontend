@@ -4,6 +4,7 @@ import { API } from '~/constants/api';
 import { COMMENTS_DISPLAY } from '~/constants/node';
 import { IComment, INode } from '~/types';
 import {
+  ApiDeleteNodeForeverRequest,
   ApiDeleteNodeTagsRequest,
   ApiDeleteNodeTagsResult,
   ApiGetNodeRelatedRequest,
@@ -153,6 +154,10 @@ export const apiLockNode = ({ id, is_locked }: ApiLockNodeRequest) =>
   api
     .delete<ApiLockNodeResult>(API.NODES.DELETE(id), { params: { is_locked } })
     .then(unwrap);
+
+/** Erases a node that is already deleted; there is no way back. */
+export const apiDeleteNodeForever = ({ id }: ApiDeleteNodeForeverRequest) =>
+  api.delete<{ id: number }>(API.NODES.DELETE_FOREVER(id)).then(unwrap);
 
 export const apiLockComment = ({
   id,

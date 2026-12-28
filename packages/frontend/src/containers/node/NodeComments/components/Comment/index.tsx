@@ -64,6 +64,7 @@ const Comment = memo(
               return (
                 <CommendDeleted
                   id={comment.id}
+                  canRestore={canEdit}
                   onDelete={onDelete}
                   key={comment.id}
                 />

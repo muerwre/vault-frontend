@@ -60,6 +60,7 @@ export const API = {
     LIST: '/nodes/',
     GET: (id: number | string) => `/nodes/${id}`,
     DELETE: (id: INode['id']) => `/nodes/${id}`,
+    DELETE_FOREVER: (id: INode['id']) => `/nodes/${id}/forever`,
     LIKE: (id: INode['id']) => `/nodes/${id}/like`,
     HEROIC: (id: INode['id']) => `/nodes/${id}/heroic`,
     PIN: (id: INode['id']) => `/nodes/${id}/pin`,

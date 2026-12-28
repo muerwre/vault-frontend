@@ -101,7 +101,7 @@ const CommentContent = memo(
       [comment],
     );
 
-    if (isEditing) {
+    if (isEditing && canEdit) {
       return (
         <CommentEditingForm
           saveComment={saveComment}

@@ -88,7 +88,12 @@ export class UserNotificationConsumer implements NotificationConsumer {
       .where('comment.id = :commentId', { commentId })
       .getOne();
 
-    if (!comment?.node || !shouldAnnounceComment(comment.node)) {
+    // A deleted node is a 404 to nearly everyone who would be told.
+    if (
+      !comment?.node ||
+      comment.node.deletedAt ||
+      !shouldAnnounceComment(comment.node)
+    ) {
       return;
     }
 

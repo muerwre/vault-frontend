@@ -35,6 +35,7 @@ import {
   type WireLabList,
   type WireLabStats,
 } from './lab.service';
+import { NodeEraseService } from './node-erase.service';
 import { NodeTagsService } from './node-tags.service';
 import { NodeUpsertService, type NodeUpsertBody } from './node-upsert.service';
 import {
@@ -88,6 +89,7 @@ export class NodeController {
     private readonly tags: TagService,
     private readonly lab: LabService,
     private readonly upsert: NodeUpsertService,
+    private readonly eraser: NodeEraseService,
     private readonly notifications: NotificationDispatcher,
   ) {}
 
@@ -199,6 +201,7 @@ export class NodeController {
   async getRelated(
     @Param('id') id: string,
     @Uid() uid: number,
+    @Claims() claims: { rol?: string } | null,
   ): Promise<WireRelated> {
     const nodeId = Number.parseInt(id, 10);
 
@@ -209,7 +212,11 @@ export class NodeController {
       );
     }
 
-    const result = await this.nodes.getRelated(nodeId, uid);
+    const result = await this.nodes.getRelated(
+      nodeId,
+      uid,
+      claims?.rol ?? ROLES.GUEST,
+    );
 
     if (!result) {
       throw new VaultException(ERROR_CODES.NodeNotFound, HttpStatus.NOT_FOUND);
@@ -253,16 +260,13 @@ export class NodeController {
     @Param('id') id: string,
     @WithUser() user: User,
   ): Promise<{ is_liked: boolean }> {
-    // Any node the caller can see: deleted ones only by their author or an
-    // admin, as when reading a node. Its type does not matter.
-    const node = await this.nodes.findForEdit(
+    // Any node the caller can see, whatever its type.
+    const node = await this.nodes.findVisible(
       this.parseId(id, HttpStatus.NOT_FOUND),
+      user,
     );
 
-    if (
-      !node ||
-      (node.deletedAt && user.role !== ROLES.ADMIN && node.userId !== user.id)
-    ) {
+    if (!node) {
       throw new VaultException(ERROR_CODES.NodeNotFound, HttpStatus.NOT_FOUND);
     }
 
@@ -277,8 +281,9 @@ export class NodeController {
     @Param('id') id: string,
     @WithUser() user: User,
   ): Promise<{ is_heroic: boolean }> {
-    const node = await this.nodes.findLive(
+    const node = await this.nodes.findVisible(
       this.parseId(id, HttpStatus.BAD_REQUEST),
+      user,
     );
 
     if (!node || !this.nodes.canHero(node, user)) {
@@ -308,8 +313,9 @@ export class NodeController {
       );
     }
 
-    const node = await this.nodes.findLive(
+    const node = await this.nodes.findVisible(
       this.parseId(id, HttpStatus.BAD_REQUEST),
+      user,
     );
 
     if (!node || !this.nodes.canEdit(node, user)) {
@@ -342,8 +348,9 @@ export class NodeController {
       );
     }
 
-    const node = await this.nodes.findLive(
+    const node = await this.nodes.findVisible(
       this.parseId(id, HttpStatus.BAD_REQUEST),
+      user,
     );
 
     if (!node || !this.nodes.canEdit(node, user)) {
@@ -378,8 +385,9 @@ export class NodeController {
       );
     }
 
-    const node = await this.nodes.findLive(
+    const node = await this.nodes.findVisible(
       this.parseId(id, HttpStatus.BAD_REQUEST),
+      user,
     );
 
     if (!node || !this.nodes.canEdit(node, user)) {
@@ -390,8 +398,7 @@ export class NodeController {
   }
 
   /**
-   * Locks or restores a node via `?is_locked=`. Locking soft-deletes it, so this
-   * looks up the node including already-deleted ones.
+   * Locks or restores a node via `?is_locked=`. Locking soft-deletes it.
    */
   @Delete(':id')
   @UseGuards(AuthRequiredGuard, WithUserGuard)
@@ -400,8 +407,9 @@ export class NodeController {
     @Query('is_locked') isLocked: string,
     @WithUser() user: User,
   ): Promise<{ deleted_at: string | null }> {
-    const node = await this.nodes.findForEdit(
+    const node = await this.nodes.findVisible(
       this.parseId(id, HttpStatus.BAD_REQUEST),
+      user,
     );
 
     if (!node || !this.nodes.canEdit(node, user)) {
@@ -426,6 +434,37 @@ export class NodeController {
   }
 
   /**
+   * Erases a node for good, with its comments. Only a node already deleted can
+   * be erased: a live one is a 400.
+   */
+  @Delete(':id/forever')
+  @UseGuards(AuthRequiredGuard, WithUserGuard)
+  async erase(
+    @Param('id') id: string,
+    @WithUser() user: User,
+  ): Promise<{ id: number }> {
+    const node = await this.nodes.findVisible(
+      this.parseId(id, HttpStatus.BAD_REQUEST),
+      user,
+    );
+
+    if (!node || !this.nodes.canEdit(node, user)) {
+      throw new VaultException(ERROR_CODES.NodeNotFound, HttpStatus.NOT_FOUND);
+    }
+
+    if (!(await this.eraser.erase(node.id))) {
+      throw new VaultException(
+        ERROR_CODES.IncorrectData,
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
+    await this.notifications.nodeDeleted(node.id);
+
+    return { id: node.id };
+  }
+
+  /**
    * Sets a node's tags to the list sent, creating any that do not exist yet. An
    * empty list is a no-op that still returns the node.
    */
@@ -438,13 +477,10 @@ export class NodeController {
     @Body() body: { tags?: string[] },
   ): Promise<{ node: WireGetNode['node'] }> {
     const nodeId = this.parseId(id, HttpStatus.BAD_REQUEST);
-    const node = await this.nodes.findLive(nodeId);
+    const node = await this.nodes.findVisible(nodeId, user);
 
     if (!node || !this.nodes.canEdit(node, user)) {
-      throw new VaultException(
-        ERROR_CODES.NodeNotFound,
-        HttpStatus.BAD_REQUEST,
-      );
+      throw new VaultException(ERROR_CODES.NodeNotFound, HttpStatus.NOT_FOUND);
     }
 
     const titles = Array.isArray(body?.tags) ? body.tags : [];
@@ -477,7 +513,7 @@ export class NodeController {
       throw new VaultException(ERROR_CODES.TagNotFound, HttpStatus.BAD_REQUEST);
     }
 
-    const node = await this.nodes.findLive(nodeId);
+    const node = await this.nodes.findVisible(nodeId, user);
 
     if (!node || !this.nodes.canEdit(node, user)) {
       throw new VaultException(ERROR_CODES.NodeNotFound, HttpStatus.NOT_FOUND);

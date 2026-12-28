@@ -1,6 +1,9 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
+
+import { useSWRConfig } from 'swr';
 
 import {
+  apiDeleteNodeForever,
   apiLockNode,
   apiPostNodeHeroic,
   apiPostNodeLike,
@@ -9,11 +12,16 @@ import {
 import { features } from '~/constants/features';
 import { Dialog } from '~/constants/modal/dialog';
 import { URLS } from '~/constants/urls';
+import { useUser } from '~/hooks/auth/useUser';
+import { useConfirmation } from '~/hooks/dom/useConfirmation';
 import { useModal } from '~/hooks/modal/useModal';
 import { useNavigation } from '~/hooks/navigation/useNavigation';
+import { getNodeKey } from '~/hooks/node/useLoadNode';
 import { useInvalidateProfileNodes } from '~/hooks/profile/useProfileNodes';
+import { useFlowStore } from '~/store/flow/useFlowStore';
 import { INode } from '~/types';
 import { showErrorToast } from '~/utils/errors/showToast';
+import { isLabNode } from '~/utils/node';
 
 export const useNodeActions = (
   node: INode,
@@ -23,6 +31,11 @@ export const useNodeActions = (
   const { push } = useNavigation();
   const editOnPage = !features.editorModals;
   const invalidateProfile = useInvalidateProfileNodes();
+  const confirm = useConfirmation();
+  const flow = useFlowStore();
+  const { user } = useUser();
+  const { mutate } = useSWRConfig();
+  const isErasing = useRef(false);
 
   const onLike = useCallback(async () => {
     try {
@@ -81,6 +94,34 @@ export const useNodeActions = (
     invalidateProfile,
   ]);
 
+  /** Only for a node already deleted. Leaves the page, as nothing is left on it. */
+  const onDeleteForever = useCallback(() => {
+    if (isErasing.current) {
+      return;
+    }
+
+    confirm(
+      'Удалить навсегда? Пост и все комментарии к нему исчезнут, восстановить их будет нельзя.',
+      async () => {
+        isErasing.current = true;
+
+        try {
+          await apiDeleteNodeForever({ id: node.id });
+          flow.removeNode(node.id!);
+          await invalidateProfile(node.user?.username);
+          await push(isLabNode(node) ? URLS.LAB : URLS.BASE);
+          // after leaving, or the page would go blank; kept, the cached node
+          // would still open in the editor
+          await mutate(getNodeKey(node.id!, user.id), undefined, false);
+        } catch (error) {
+          showErrorToast(error);
+        } finally {
+          isErasing.current = false;
+        }
+      },
+    );
+  }, [confirm, flow, invalidateProfile, mutate, node, push, user.id]);
+
   // on the submission page, unless the old modals are switched back on
   const onEdit = useCallback(() => {
     if (editOnPage) {
@@ -91,5 +132,5 @@ export const useNodeActions = (
     showModal(Dialog.EditNode, { nodeId: node.id! });
   }, [editOnPage, node, push, showModal]);
 
-  return { onLike, onStar, onPin, onLock, onEdit };
+  return { onLike, onStar, onPin, onLock, onDeleteForever, onEdit };
 };

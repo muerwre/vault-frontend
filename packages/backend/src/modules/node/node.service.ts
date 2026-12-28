@@ -41,6 +41,7 @@ import {
   type Actor,
   canEditNode,
   canHeroNode,
+  canSeeNode,
   isHiddenFromGuests,
 } from './node.permissions';
 import { applyIsFlowNode, applyIsFlowOrLabNode } from './node.predicates';
@@ -190,7 +191,11 @@ export class NodeService {
    * `null` for a lab node, as if it did not exist. `null` for an unknown node
    * too. A node with no tags yields empty results.
    */
-  async getRelated(id: number, uid: number): Promise<WireRelated | null> {
+  async getRelated(
+    id: number,
+    uid: number,
+    role: string,
+  ): Promise<WireRelated | null> {
     const empty: WireRelated = { related: { albums: {}, similar: [] } };
     const isGuest = uid === GUEST_USER_ID;
 
@@ -200,7 +205,7 @@ export class NodeService {
       .where('node.id = :id', { id })
       .getOne();
 
-    if (!node || (isGuest && isHiddenFromGuests(node))) {
+    if (!node || !canSeeNode(node, { id: uid, role })) {
       return null;
     }
 
@@ -577,12 +582,14 @@ export class NodeService {
 
   // ---------------------------------------------------------------- writes
 
-  /** Loads a node for mutation, ignoring soft deletion so a locked one can be restored. */
-  findForEdit(id: number): Promise<Node | null> {
-    return this.nodes
+  /** The node, deleted or not, or null when this actor may not see it. */
+  async findVisible(id: number, actor: Actor): Promise<Node | null> {
+    const node = await this.nodes
       .createQueryBuilder('node')
       .where('node.id = :id', { id })
       .getOne();
+
+    return node && canSeeNode(node, actor) ? node : null;
   }
 
   /** Excludes soft-deleted nodes; used where a locked node must stay untouchable. */

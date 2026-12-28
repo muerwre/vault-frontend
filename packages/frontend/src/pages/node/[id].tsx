@@ -120,6 +120,7 @@ const NodePage = observer((props: Props) => {
     onClick: onTagClick,
   } = useNodeTags(parseInt(id, 10));
   const [canEdit] = useNodePermissions(node);
+  const canEditTags = canEdit && !node.deleted_at;
 
   if (error) {
     return <NotFoundLayout />;
@@ -160,8 +161,8 @@ const NodePage = observer((props: Props) => {
         >
           <TagsContextProvider
             tags={node.tags}
-            canAppend={canEdit}
-            canDelete={canEdit}
+            canAppend={canEditTags}
+            canDelete={canEditTags}
             isLoading={isLoading}
             onChange={onTagsChange}
             onTagClick={onTagClick}

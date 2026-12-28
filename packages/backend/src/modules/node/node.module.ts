@@ -14,6 +14,7 @@ import { TagModule } from '../tag/tag.module';
 import { UploadModule } from '../upload/upload.module';
 
 import { LabService } from './lab.service';
+import { NodeEraseService } from './node-erase.service';
 import { NodeTagsService } from './node-tags.service';
 import { NodeUpsertService } from './node-upsert.service';
 import { NodeController } from './node.controller';
@@ -36,7 +37,13 @@ import { NodeService } from './node.service';
     NotificationsModule,
   ],
   controllers: [NodeController],
-  providers: [NodeService, NodeTagsService, NodeUpsertService, LabService],
+  providers: [
+    NodeService,
+    NodeTagsService,
+    NodeUpsertService,
+    NodeEraseService,
+    LabService,
+  ],
   exports: [NodeService, LabService],
 })
 export class NodeModule {}

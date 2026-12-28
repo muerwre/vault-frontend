@@ -12,6 +12,7 @@ import {
   notificationWatermark,
   WIRE_DATE,
 } from './helpers/app';
+import { deleteFiles, makeFile, readFile } from './helpers/fixtures';
 
 /**
  * Writes need their own rows: these specs mutate what they touch, so every
@@ -691,6 +692,273 @@ describe('node writes (integration)', () => {
         .delete('/api/nodes/99999999')
         .set(authHeader(authorId))
         .expect(404);
+    });
+  });
+
+  describe('a deleted node', () => {
+    const DELETED = { deletedAt: '2020-01-01 00:00:00' };
+
+    const makeComment = async (nodeId: number, userId = strangerId) => {
+      await db.query(
+        `INSERT INTO comment (text, files_order, userId, nodeId, created_at, updated_at)
+         VALUES ('spec comment', '', ?, ?, NOW(), NOW())`,
+        [userId, nodeId],
+      );
+      const [row] = await db.query('SELECT LAST_INSERT_ID() AS id');
+
+      return Number(row.id);
+    };
+
+    const count = async (sql: string, params: unknown[]) => {
+      const [row] = await db.query(`SELECT COUNT(*) AS c FROM ${sql}`, params);
+
+      return Number(row.c);
+    };
+
+    it.each(['', '/comments', '/related'])(
+      'reads GET /nodes/:id%s only for its author and admins',
+      async (path) => {
+        const nodeId = await makeNode(DELETED);
+        await makeComment(nodeId);
+        const url = `/api/nodes/${nodeId}${path}`;
+
+        await http().get(url).expect(404);
+        await http().get(url).set(authHeader(strangerId)).expect(404);
+        await http().get(url).set(authHeader(authorId)).expect(200);
+        await http().get(url).set(authHeader(adminId, 'admin')).expect(200);
+      },
+    );
+
+    it('lists its comments to the author', async () => {
+      const nodeId = await makeNode(DELETED);
+      const commentId = await makeComment(nodeId);
+
+      const { body } = await http()
+        .get(`/api/nodes/${nodeId}/comments`)
+        .set(authHeader(authorId))
+        .expect(200);
+
+      expect(body.comments.map((it: { id: number }) => it.id)).toEqual([
+        commentId,
+      ]);
+    });
+
+    it('is edited by its author and stays deleted', async () => {
+      const nodeId = await makeNode({ ...DELETED, type: 'text' });
+      const save = (uid: number) =>
+        http()
+          .post('/api/nodes')
+          .set(authHeader(uid))
+          .send({
+            id: nodeId,
+            title: 'edited',
+            blocks: [{ type: 'text', text: 'x'.repeat(100) }],
+          });
+
+      await save(strangerId).expect(404);
+
+      const { body } = await save(authorId).expect(200);
+      expect(body.node.title).toBe('edited');
+      expect(body.node.deleted_at).toMatch(WIRE_DATE);
+    });
+
+    /** The save reads the node, then waits for the row this holds. */
+    it.each([
+      ['erased', 'DELETE FROM node WHERE id = ?', 404, 0],
+      ['restored', 'UPDATE node SET deleted_at = NULL WHERE id = ?', 200, 1],
+    ])(
+      'stays %s when an edit overlaps',
+      async (_name, sql, status, liveRows) => {
+        const nodeId = await makeNode({ ...DELETED, type: 'text' });
+        const other = db.createQueryRunner();
+
+        try {
+          await other.startTransaction();
+          await other.query(sql, [nodeId]);
+
+          const saving = http()
+            .post('/api/nodes')
+            .set(authHeader(authorId))
+            .send({
+              id: nodeId,
+              title: 'late',
+              blocks: [{ type: 'text', text: 'x'.repeat(100) }],
+            })
+            .then((response) => response);
+
+          await new Promise((resolve) => setTimeout(resolve, 500));
+          await other.commitTransaction();
+
+          expect((await saving).status).toBe(status);
+        } finally {
+          await other.release();
+        }
+
+        expect(await count('node WHERE id = ?', [nodeId])).toBe(liveRows);
+        expect(
+          await count('node WHERE id = ? AND deleted_at IS NULL', [nodeId]),
+        ).toBe(liveRows);
+      },
+    );
+
+    it('tells nobody when a comment on it is restored', async () => {
+      const nodeId = await makeNode(DELETED);
+      const commentId = await makeComment(nodeId);
+
+      await db.query(
+        `INSERT INTO notification_settings (userId, enabled, subscribed_to_comments)
+         VALUES (?, 1, 1)`,
+        [authorId],
+      );
+      await db.query('UPDATE user SET last_seen = NOW() WHERE id = ?', [
+        authorId,
+      ]);
+
+      const restore = () =>
+        http()
+          .delete(`/api/nodes/${nodeId}/comments/${commentId}`)
+          .query({ is_locked: 'false' })
+          .set(authHeader(adminId, 'admin'))
+          .expect(200);
+      const told = () =>
+        count(`user_notifications WHERE type = 'comment' AND itemId = ?`, [
+          commentId,
+        ]);
+
+      try {
+        await restore();
+        expect(await told()).toBe(0);
+
+        await db.query('UPDATE node SET deleted_at = NULL WHERE id = ?', [
+          nodeId,
+        ]);
+        await restore();
+        expect(await told()).toBe(1);
+      } finally {
+        await db.query('DELETE FROM notification_settings WHERE userId = ?', [
+          authorId,
+        ]);
+      }
+    });
+
+    it('is pinned, starred and tagged, never by a stranger', async () => {
+      const nodeId = await makeNode(DELETED);
+      const send = (
+        path: string,
+        uid: number,
+        body: object = {},
+        role: 'user' | 'admin' = 'user',
+      ) =>
+        http()
+          .post(`/api/nodes/${nodeId}/${path}`)
+          .set(authHeader(uid, role))
+          .send(body);
+
+      await send('pin', authorId, { is_pinned: true }).expect(200);
+      await send('pin', strangerId, { is_pinned: true }).expect(404);
+      await send('heroic', adminId, {}, 'admin').expect(200);
+      await send('heroic', authorId).expect(404);
+      await send('tags', authorId, { tags: [] }).expect(200);
+      await send('tags', strangerId, { tags: [] }).expect(404);
+      await send('cell-view', authorId, {
+        flow: { display: 'single', show_description: false },
+      }).expect(200);
+    });
+
+    it('takes no new comments, and hides its own from commenters', async () => {
+      const nodeId = await makeNode(DELETED);
+      const commentId = await makeComment(nodeId);
+
+      await http()
+        .post(`/api/nodes/${nodeId}/comments`)
+        .set(authHeader(authorId))
+        .send({ text: 'hello' })
+        .expect(404);
+      await http()
+        .post(`/api/nodes/${nodeId}/comments/${commentId}/likes`)
+        .set(authHeader(strangerId))
+        .send({ liked: true })
+        .expect(404);
+      await http()
+        .delete(`/api/nodes/${nodeId}/comments/${commentId}`)
+        .query({ is_locked: 'true' })
+        .set(authHeader(strangerId))
+        .expect(404);
+    });
+
+    describe('DELETE /nodes/:id/forever', () => {
+      const erase = (
+        nodeId: number,
+        uid: number,
+        role: 'user' | 'admin' = 'user',
+      ) =>
+        http()
+          .delete(`/api/nodes/${nodeId}/forever`)
+          .set(authHeader(uid, role));
+
+      it('erases the node with everything on it and releases its files', async () => {
+        const nodeId = await makeNode(DELETED);
+        const commentId = await makeComment(nodeId);
+        const fileId = await makeFile(db, authorId, 'image', {
+          target: 'nodes',
+        });
+
+        try {
+          await db.query('UPDATE node SET files_order = ? WHERE id = ?', [
+            String(fileId),
+            nodeId,
+          ]);
+          await db.query(
+            'INSERT INTO node_files_file (nodeId, fileId) VALUES (?, ?)',
+            [nodeId, fileId],
+          );
+          await db.query(
+            'INSERT INTO comment_user_likes (commentId, userId) VALUES (?, ?)',
+            [commentId, authorId],
+          );
+          await db.query(
+            `INSERT INTO user_notifications (type, itemId, userId)
+             VALUES ('comment', ?, ?), ('node', ?, ?)`,
+            [commentId, authorId, nodeId, strangerId],
+          );
+
+          const { body } = await erase(nodeId, authorId).expect(200);
+          expect(body).toEqual({ id: nodeId });
+
+          expect(await count('node WHERE id = ?', [nodeId])).toBe(0);
+          expect(await count('comment WHERE id = ?', [commentId])).toBe(0);
+          expect(
+            await count('comment_user_likes WHERE commentId = ?', [commentId]),
+          ).toBe(0);
+          expect(
+            await count(
+              `user_notifications WHERE (type = 'comment' AND itemId = ?)
+                 OR (type = 'node' AND itemId = ?)`,
+              [commentId, nodeId],
+            ),
+          ).toBe(0);
+          expect((await readFile(db, fileId)).target).toBeNull();
+        } finally {
+          await deleteFiles(db, [fileId]);
+        }
+      });
+
+      it('refuses a live node', async () => {
+        const nodeId = await makeNode();
+
+        await erase(nodeId, authorId).expect(400);
+        expect(await count('node WHERE id = ?', [nodeId])).toBe(1);
+      });
+
+      it('404s a stranger, requires auth, and allows an admin', async () => {
+        const nodeId = await makeNode(DELETED);
+
+        await erase(nodeId, strangerId).expect(404);
+        await http().delete(`/api/nodes/${nodeId}/forever`).expect(401);
+        expect(await count('node WHERE id = ?', [nodeId])).toBe(1);
+
+        await erase(nodeId, adminId, 'admin').expect(200);
+      });
     });
   });
 });

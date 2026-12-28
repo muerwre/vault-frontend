@@ -166,7 +166,7 @@ const NodeComments = observer(({ order }: Props) => {
               }
               onLike={onLike}
               canLike={canLikeComment(group, user)}
-              canEdit={canEditComment(group, user)}
+              canEdit={!node.deleted_at && canEditComment(group, user)}
               onDelete={onDeleteComment}
               onShowImageModal={onShowImageModal}
               isSame={group.user.id === user.id}

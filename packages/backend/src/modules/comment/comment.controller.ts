@@ -10,7 +10,7 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { ERROR_CODES, GUEST_USER_ID } from '@vault/common/constants';
+import { ERROR_CODES, ROLES } from '@vault/common/constants';
 
 import { User } from '../../entities/user.entity';
 import { VaultException } from '../../globals/exceptions';
@@ -18,12 +18,13 @@ import { parseQueryBool } from '../../globals/query';
 import { toWireDate } from '../../wire/serialize';
 import {
   AuthRequiredGuard,
+  Claims,
   OptionalAuthGuard,
   Uid,
   WithUser,
   WithUserGuard,
 } from '../auth/auth.guards';
-import { canCommentOn, isHiddenFromGuests } from '../node/node.permissions';
+import { canCommentOn } from '../node/node.permissions';
 import { NodeService } from '../node/node.service';
 import { NotificationDispatcher } from '../notifications/notification.dispatcher';
 import type { IncomingFile } from '../upload/file-edits';
@@ -58,6 +59,7 @@ export class CommentController {
   async getComments(
     @Param('id') id: string,
     @Uid() uid: number,
+    @Claims() claims: { rol?: string } | null,
     @Query('take') take?: string,
     @Query('skip') skip?: string,
     @Query('order') order?: string,
@@ -68,16 +70,14 @@ export class CommentController {
       throw new VaultException(ERROR_CODES.NodeNotFound, HttpStatus.NOT_FOUND);
     }
 
-    // Comments are as hidden from guests as the node itself.
-    if (uid === GUEST_USER_ID) {
-      const node = await this.nodes.findLive(nodeId);
+    // Comments are as hidden as the node itself.
+    const node = await this.nodes.findVisible(nodeId, {
+      id: uid,
+      role: claims?.rol ?? ROLES.GUEST,
+    });
 
-      if (node && isHiddenFromGuests(node)) {
-        throw new VaultException(
-          ERROR_CODES.NodeNotFound,
-          HttpStatus.NOT_FOUND,
-        );
-      }
+    if (!node) {
+      throw new VaultException(ERROR_CODES.NodeNotFound, HttpStatus.NOT_FOUND);
     }
 
     return this.comments.getComments(
@@ -202,7 +202,10 @@ export class CommentController {
     );
     const comment = await this.comments.findById(commentId);
 
-    if (!comment) {
+    if (
+      !comment?.nodeId ||
+      !(await this.nodes.findVisible(comment.nodeId, user))
+    ) {
       throw new VaultException(
         ERROR_CODES.CommentNotFound,
         HttpStatus.NOT_FOUND,
@@ -244,7 +247,9 @@ export class CommentController {
 
     const comment = await this.comments.findById(commentId, true);
 
-    if (!comment || comment.nodeId !== nodeId) {
+    const node = await this.nodes.findVisible(nodeId, user);
+
+    if (!node || !comment || comment.nodeId !== nodeId) {
       throw new VaultException(
         ERROR_CODES.CommentNotFound,
         HttpStatus.NOT_FOUND,
@@ -275,11 +280,7 @@ export class CommentController {
 
     await this.comments.syncNodeCommentedAt(nodeId);
 
-    const node = await this.nodes.findLive(nodeId);
-
-    if (node) {
-      await this.comments.syncNodeDescription(node);
-    }
+    await this.comments.syncNodeDescription(node);
 
     return {
       deleted_at: deletedAt ? toWireDate(deletedAt) : null,

@@ -1,5 +1,6 @@
 import {
   FLOW_NODE_TYPES,
+  GUEST_USER_ID,
   LAB_NODE_TYPES,
   NODE_PLACEMENT,
   NODE_TYPES,
@@ -49,6 +50,24 @@ export const isPostType = (node: Placed): boolean =>
 /** Lab posts and Boris are for members: to a guest they do not exist. */
 export const isHiddenFromGuests = (node: Placed): boolean =>
   node.type === NODE_TYPES.BORIS || isLabType(node);
+
+/**
+ * Whether the node exists as far as this actor can tell. A deleted one does
+ * only for its author and admins; to anyone else it must answer like a missing
+ * one.
+ */
+export const canSeeNode = (
+  node: Pick<Node, 'type' | 'placement' | 'userId' | 'deletedAt'>,
+  actor: Actor,
+): boolean => {
+  if (actor.id === GUEST_USER_ID) {
+    return !node.deletedAt && !isHiddenFromGuests(node);
+  }
+
+  return (
+    !node.deletedAt || actor.role === ROLES.ADMIN || node.userId === actor.id
+  );
+};
 
 /** Guests and the `guest` role cannot author content. */
 export const canCreateNode = (actor: Actor): boolean =>
