@@ -6,7 +6,7 @@ interface Props {}
 
 const Footer = memo(() => (
   <footer className={styles.footer}>
-    <div className={styles.slogan}>Уделяй больше времени тишине. Спасибо</div>
+    <div className={styles.slogan}>Посвящай больше времени тишине. Спасибо</div>
     <div className={styles.copy}>2009 - {new Date().getFullYear()}</div>
   </footer>
 ));
