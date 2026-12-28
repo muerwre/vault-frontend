@@ -11,16 +11,40 @@ import { ERROR_CODES } from '@vault/common/constants';
 import { VaultException } from '../../globals/exceptions';
 import { parseQueryBool } from '../../globals/query';
 import type { WireProfile, WireProfileNode } from '../../wire/serialize';
-import { OptionalAuthGuard, Uid } from '../auth/auth.guards';
+import { AuthRequiredGuard, OptionalAuthGuard, Uid } from '../auth/auth.guards';
 
-import { UserService, type WireProfileItem } from './user.service';
+import {
+  UserService,
+  type WireProfileItem,
+  type WireUserSuggestions,
+} from './user.service';
 
 /** Longer search text is cut to this. */
 const MAX_USER_NODES_SEARCH_LENGTH = 64;
 
+/** Longer usernames to look for are cut to this. */
+const MAX_USER_SEARCH_LENGTH = 64;
+
 @Controller('users')
 export class UserController {
   constructor(private readonly users: UserService) {}
+
+  /**
+   * Users to suggest for a mention, by a part of their current or a former
+   * username. An empty `search` returns the recently seen ones. Members only:
+   * guests should not list accounts.
+   */
+  @Get()
+  @UseGuards(AuthRequiredGuard)
+  async suggest(
+    @Query('search') search?: string,
+  ): Promise<WireUserSuggestions> {
+    return this.users.suggest(
+      typeof search === 'string'
+        ? search.trim().slice(0, MAX_USER_SEARCH_LENGTH)
+        : '',
+    );
+  }
 
   /** Public profile. Unknown or deleted usernames are a 404. */
   @Get(':username')

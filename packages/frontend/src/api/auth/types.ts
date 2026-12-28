@@ -20,6 +20,18 @@ export type ApiUpdateUserResult = {
 };
 export type ApiAuthGetUserProfileRequest = { username: string };
 export type ApiAuthGetUserProfileResult = { user: IUser };
+/** A user to mention, under their current username. */
+export type ApiUserSuggestion = {
+  username: string;
+  photo: string;
+  /** Every former username that matched, the latest first, if any did. */
+  former?: string[];
+};
+export type ApiSuggestUsersResult = {
+  users: ApiUserSuggestion[];
+  /** Nobody else matches, so a longer search only narrows these. */
+  complete: boolean;
+};
 export type ApiGetUserNodesRequest = {
   username: string;
   /** `created_at` of the oldest node already loaded. */

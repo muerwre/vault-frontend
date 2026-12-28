@@ -86,3 +86,67 @@
     color: #666666;
   }
 }
+
+// doubled to outweigh the library's own theme
+.mentions.mentions:global(.cm-tooltip) {
+  @include outer_shadow;
+
+  z-index: 1000;
+  border: none;
+  border-radius: $radius;
+  background: $content_bg_dark;
+  color: $input_text_color;
+  overflow: hidden;
+
+  > ul {
+    max-height: 208px;
+    min-width: 140px;
+    max-width: min(280px, 95vw);
+    font: $font_14_semibold;
+  }
+
+  > ul > li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 $gap;
+
+    &[aria-selected] {
+      background: $content_bg_success;
+      color: inherit;
+    }
+  }
+
+  // while it refreshes, keys don't pick from it
+  &:global(.cm-tooltip-autocomplete-disabled) > ul > li[aria-selected] {
+    background: none;
+  }
+
+  :global(.cm-completionLabel),
+  :global(.cm-completionDetail) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // the former username gives way first
+  :global(.cm-completionDetail) {
+    flex-shrink: 1000;
+    margin: 0;
+    font-style: normal;
+    opacity: 0.5;
+  }
+
+  :global(.cm-completionMatchedText) {
+    text-decoration: none;
+  }
+}
+
+.mention_avatar {
+  flex: 0 0 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: $content_bg_info center / cover;
+}

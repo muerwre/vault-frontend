@@ -35,6 +35,8 @@ import {
   TaskList,
 } from '@lezer/markdown';
 
+import { mentions } from './mentions';
+
 const SLASH = 47;
 const STAR = 42;
 const COLON = 58;
@@ -175,6 +177,7 @@ export const vaultEditorExtensions = (): Extension[] => [
   atomicMarkdownSyntax,
   atomicEditorTheme,
   vaultHighlight,
+  mentions(),
   keymap.of([...historyKeymap, ...defaultKeymap]),
   imageBlocks(),
   imageSourceLines,

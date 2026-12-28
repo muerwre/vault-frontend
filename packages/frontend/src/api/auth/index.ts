@@ -23,6 +23,7 @@ import {
   ApiLoginWithSocialResult,
   ApiRestoreCodeRequest,
   ApiRestoreCodeResult,
+  ApiSuggestUsersResult,
   ApiUpdatePhotoRequest,
   ApiUpdateUserRequest,
   ApiUpdateUserResult,
@@ -42,6 +43,12 @@ export const apiAuthGetUserProfile = ({
   username,
 }: ApiAuthGetUserProfileRequest) =>
   api.get<ApiAuthGetUserProfileResult>(API.USER.PROFILE(username)).then(unwrap);
+
+/** Users to mention, by a part of their current or a former username. */
+export const apiSuggestUsers = (search: string) =>
+  api
+    .get<ApiSuggestUsersResult>(API.USER.SUGGEST, { params: { search } })
+    .then(unwrap);
 
 /**
  * A user's nodes as lab-card items, whole nodes with comment counts, so the

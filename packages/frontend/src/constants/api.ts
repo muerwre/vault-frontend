@@ -39,6 +39,7 @@ export const API = {
     UPDATE_PHOTO: '/auth/photo',
     UPDATE_COVER: '/auth/cover',
     PREFERENCES: '/auth/preferences',
+    SUGGEST: '/users',
     PROFILE: (username: string) => `/users/${username}`,
     NODES: (username: string) => `/users/${username}/nodes`,
     MESSAGES: (username: string) => `/users/${username}/messages`,

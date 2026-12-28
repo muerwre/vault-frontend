@@ -105,3 +105,133 @@ test.describe('authenticated pages', () => {
     await expect(dash).toHaveCount(0);
   });
 });
+
+/** `@name` in the markdown editor; the suggestions themselves are mocked. */
+test.describe('mentions in the editor', () => {
+  test.skip(
+    !process.env.E2E_JWT_SECRET,
+    'set E2E_JWT_SECRET to the backend’s JWT_SECRET to run these',
+  );
+
+  test.beforeEach(async ({ page }) => {
+    const node = await anyFlowNode();
+    const username = node.user!.username!;
+    const profile = await fetch(`${API_URL}/users/${username}`);
+    const { user } = (await profile.json()) as { user: { id: number } };
+    const token = tokenFor(user.id, username);
+
+    await page.addInitScript(
+      ([key, value]) => window.localStorage.setItem(key, value),
+      [authStorageKey(), JSON.stringify({ token, user: { username } })],
+    );
+
+    await page.goto(`/post${node.id}`);
+  });
+
+  test('a former username suggests and inserts the current one', async ({
+    page,
+  }) => {
+    const searches: (string | null)[] = [];
+
+    await page.route('**/api/users?*', (route) => {
+      const search = new URL(route.request().url()).searchParams.get('search');
+      searches.push(search);
+
+      return route.fulfill({
+        json: {
+          users: [
+            { username: 'Current', photo: '', former: ['oldname'] },
+            // matches nothing that is typed below
+            ...(search ? [] : [{ username: 'Other', photo: '' }]),
+          ],
+          complete: true,
+        },
+      });
+    });
+
+    const input = page.locator('form textarea, form .cm-content').first();
+    await input.click();
+    const editor = page.locator('form .cm-content').first();
+    await expect(editor).toBeFocused();
+
+    await editor.pressSequentially('hi @oldn', { delay: 20 });
+
+    const option = page.getByRole('option');
+    await expect(option).toHaveText(['currentoldname']);
+    // debounced: one request for the whole word
+    expect(searches).toEqual(['oldn']);
+
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Enter');
+    await expect(editor).toHaveText('hi @current');
+    await expect(option).toHaveCount(0);
+
+    // neither an email nor an "about" is a mention
+    await editor.pressSequentially(' me@old.com ~5');
+    await page.waitForTimeout(500);
+    expect(searches).toEqual(['oldn']);
+
+    // the older mark works the same and gives way to the current one
+    await editor.pressSequentially(' ~');
+    await expect(option).toHaveText(['current', 'other']);
+    await page.waitForTimeout(150);
+    // everyone who matches is known, so the list narrows without a request and
+    // Enter picks from it at once
+    await editor.pressSequentially('old');
+    expect(await option.allTextContents()).toEqual(['currentoldname']);
+    await page.keyboard.press('Enter');
+    await expect(editor).toHaveText('hi @current me@old.com ~5 @current');
+    expect(searches).toEqual(['oldn', '']);
+
+    // in the middle of a name, the whole name is replaced
+    await editor.pressSequentially(' @oame');
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.press('ArrowLeft');
+    }
+    await editor.pressSequentially('ldn');
+    await expect(option).toHaveCount(1);
+    await page.waitForTimeout(150);
+    await page.keyboard.press('Enter');
+    await expect(editor).toHaveText(
+      'hi @current me@old.com ~5 @current @current',
+    );
+
+    // a strikethrough after a Cyrillic word is no mention
+    const before = searches.length;
+    await editor.pressSequentially(' ~~текст~');
+    await page.waitForTimeout(500);
+    expect(searches).toHaveLength(before);
+    await editor.pressSequentially('~');
+
+    // leaving before the answer comes keeps the list closed
+    await editor.pressSequentially(' @old');
+    await editor.blur();
+    await page.waitForTimeout(700);
+    await expect(option).toHaveCount(0);
+    await editor.focus();
+    await page.keyboard.press('ControlOrMeta+End');
+
+    // Escape closes the list only: dialogs listen for its release
+    await page.evaluate(() => {
+      document.body.dataset.escapes = '0';
+      document.addEventListener('keyup', ({ key }) => {
+        if (key === 'Escape') {
+          const { dataset } = document.body;
+          dataset.escapes = `${Number(dataset.escapes) + 1}`;
+        }
+      });
+    });
+    const body = page.locator('body');
+
+    await editor.pressSequentially(' ~old');
+    await expect(option).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(option).toHaveCount(0);
+    await expect(body).toHaveAttribute('data-escapes', '0');
+
+    // right after typing plain text there is no list to close
+    await editor.pressSequentially(' hi');
+    await page.keyboard.press('Escape');
+    await expect(body).toHaveAttribute('data-escapes', '1');
+  });
+});

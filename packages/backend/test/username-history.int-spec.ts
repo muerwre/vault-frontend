@@ -91,6 +91,93 @@ describe('username history (integration)', () => {
     await http().get(`/api/users/${first}/nodes`).expect(200);
   });
 
+  describe('suggestions for a mention', () => {
+    const suggest = async (search: string) =>
+      (
+        await http()
+          .get('/api/users')
+          .query({ search })
+          .set(authHeader(otherId))
+          .expect(200)
+      ).body.users as {
+        username: string;
+        photo: string;
+        former?: string[];
+      }[];
+
+    it('finds a user by a part of the old name, under the current one', async () => {
+      expect(await suggest(`${stamp}_FIR`)).toEqual([
+        { username: second, photo: '', former: [first] },
+      ]);
+    });
+
+    it('names no former username when only the current one matches', async () => {
+      expect(await suggest(second)).toEqual([{ username: second, photo: '' }]);
+    });
+
+    it('lists each user once', async () => {
+      const names = (await suggest(`uh_${stamp}`)).map((it) => it.username);
+
+      expect(names.sort()).toEqual([other, second].sort());
+    });
+
+    it('puts an exact former name before names that start with it', async () => {
+      const id = await makeUser(`${first}_longer`);
+
+      try {
+        // seen more recently, so only the exact match puts the other first
+        await db.query('UPDATE user SET last_seen = NOW() WHERE id = ?', [id]);
+
+        expect((await suggest(first)).map((it) => it.username)).toEqual([
+          second,
+          `${first}_longer`,
+        ]);
+      } finally {
+        await db.query('DELETE FROM user WHERE id = ?', [id]);
+      }
+    });
+
+    it('leaves deleted users out', async () => {
+      const id = await makeUser(`uh_${stamp}_deleted`);
+
+      try {
+        await db.query('UPDATE user SET deleted_at = NOW() WHERE id = ?', [id]);
+
+        expect(await suggest(`uh_${stamp}_deleted`)).toEqual([]);
+      } finally {
+        await db.query('DELETE FROM user WHERE id = ?', [id]);
+      }
+    });
+
+    it('says whether anyone else matches', async () => {
+      const complete = async (search: string) =>
+        (
+          await http()
+            .get('/api/users')
+            .query({ search })
+            .set(authHeader(otherId))
+            .expect(200)
+        ).body.complete;
+
+      expect(await complete(first)).toBe(true);
+      expect(await complete('')).toBe(false);
+      expect((await suggest('')).length).toBe(5);
+    });
+
+    it('finds nobody by an emoji', async () => {
+      expect(await suggest('😀')).toEqual([]);
+    });
+
+    it('takes wildcards literally', async () => {
+      expect(await suggest(`uh%${stamp}`)).toEqual([]);
+      expect(await suggest(`uh_${stamp}_firs_`)).toEqual([]);
+    });
+
+    it('is closed to guests', async () => {
+      await http().get('/api/users').query({ search: first }).expect(401);
+    });
+  });
+
   it('does not let anyone else take the old name', async () => {
     const { body } = await rename(otherId, first).expect(400);
 

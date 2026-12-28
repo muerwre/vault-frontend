@@ -11,6 +11,7 @@ import {
   toWireProfile,
   toWireProfileFlow,
   toWireProfileNode,
+  toWireString,
   type WireProfile,
   type WireProfileNode,
 } from '../../wire/serialize';
@@ -19,6 +20,27 @@ import { applyVisibleToViewer } from '../node/node.predicates';
 
 /** Most rows returned per request by the node listing, and the default. */
 export const USER_NODES_LIMIT = 100;
+
+/** Most users suggested for a mention. */
+export const USER_SUGGESTIONS_LIMIT = 5;
+
+/** A user suggested for a mention, under their current username. */
+export interface WireUserSuggestion {
+  username: string;
+  /** The avatar's file url. */
+  photo: string;
+  /** Every former username that matched, the latest first, if any did. */
+  former?: string[];
+}
+
+export interface WireUserSuggestions {
+  users: WireUserSuggestion[];
+  /** Nobody else matches, so a longer search only narrows these. */
+  complete: boolean;
+}
+
+/** Makes `%` and `_`, common in usernames, match themselves in a `LIKE`. */
+const escapeLike = (value: string): string => value.replace(/[\\%_]/g, '\\$&');
 
 /** Which of a user's nodes to list. */
 export interface UserNodesQuery {
@@ -86,6 +108,51 @@ export class UserService {
     return former
       ? this.findLive('user.id = :id', { id: former.userId }, withFiles)
       : null;
+  }
+
+  /**
+   * Users whose current or former username contains `search`: exact matches
+   * first, then names starting with it, then the rest, recently seen first.
+   */
+  async suggest(search: string): Promise<WireUserSuggestions> {
+    // Names hold no characters outside the basic plane, and their column's
+    // charset cannot be compared with one.
+    if (/[\u{10000}-\u{10FFFF}]/u.test(search)) {
+      return { users: [], complete: true };
+    }
+
+    const prefix = `${escapeLike(search)}%`;
+    const part = `%${prefix}`;
+
+    const rows: {
+      username: string;
+      photo: string | null;
+      former: string | null;
+    }[] = await this.users.query(
+      `SELECT user.username, file.url AS photo,
+              GROUP_CONCAT(h.username ORDER BY h.id DESC SEPARATOR '\n') AS former
+         FROM user
+         LEFT JOIN file ON file.id = user.photoId
+         LEFT JOIN username_history h
+                ON h.userId = user.id AND h.username LIKE ?
+        WHERE user.deleted_at IS NULL
+          AND (user.username LIKE ? OR h.id IS NOT NULL)
+        GROUP BY user.id, user.username, file.url, user.last_seen
+        ORDER BY MAX(user.username = ? OR COALESCE(h.username = ?, 0)) DESC,
+                 MAX(user.username LIKE ? OR COALESCE(h.username LIKE ?, 0)) DESC,
+                 user.last_seen DESC, user.id
+        LIMIT ${USER_SUGGESTIONS_LIMIT + 1}`,
+      [part, part, search, search, prefix, prefix],
+    );
+
+    return {
+      users: rows.slice(0, USER_SUGGESTIONS_LIMIT).map((row) => ({
+        username: row.username,
+        photo: toWireString(row.photo),
+        ...(row.former && { former: row.former.split('\n') }),
+      })),
+      complete: rows.length <= USER_SUGGESTIONS_LIMIT,
+    };
   }
 
   private findLive(
