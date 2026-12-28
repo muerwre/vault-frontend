@@ -9,8 +9,10 @@ export const API_URL = `${(
  * Fixtures are discovered from the running backend rather than hardcoded, so
  * the suite works against any seeded database.
  */
-const get = async <T>(path: string): Promise<T> => {
-  const response = await fetch(`${API_URL}${path}`);
+const get = async <T>(path: string, token?: string): Promise<T> => {
+  const response = await fetch(`${API_URL}${path}`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
 
   if (!response.ok) {
     throw new Error(`GET ${path} answered ${response.status}`);
@@ -42,6 +44,20 @@ export const anyFlowNode = async (): Promise<WireNode> => {
   }
 
   return node;
+};
+
+/** The id of a post in the lab, which only members can list. */
+export const anyLabNodeId = async (token: string): Promise<number> => {
+  const { nodes } = await get<{ nodes: { node: WireNode }[] }>(
+    '/nodes/lab?limit=20&offset=0',
+    token,
+  );
+
+  if (!nodes?.length) {
+    throw new Error('the lab returned no posts');
+  }
+
+  return nodes[0].node.id;
 };
 
 /**

@@ -10,7 +10,7 @@ import { useOnNodeSeen } from '~/hooks/node/useOnNodeSeen';
 import { INode } from '~/types';
 import { ApiGetNodeResponse } from '~/types/node';
 
-const getKey = (nodeId: number, userId = 0) =>
+export const getNodeKey = (nodeId: number, userId = 0) =>
   JSON.stringify({
     url: API.NODES.GET(nodeId),
     userId,
@@ -19,7 +19,7 @@ const getKey = (nodeId: number, userId = 0) =>
 export const useLoadNode = (id: number, fallbackData?: ApiGetNodeResponse) => {
   const { user } = useUser();
   const { data, isValidating, mutate, error } = useSWR<ApiGetNodeResponse>(
-    getKey(id, user.id),
+    getNodeKey(id, user.id),
     () => apiGetNode({ id }),
     { fallbackData, revalidateOnMount: true },
   );

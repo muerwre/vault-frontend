@@ -96,22 +96,6 @@
     color: $color_link;
   }
 
-  &::before {
-    content: ' ';
-    position: absolute;
-    bottom: 0;
-    height: 3px;
-    width: 50%;
-    right: 50%;
-    background: white;
-    transform: translate(50%, 0) scaleX(0);
-    opacity: 0;
-    border-radius: 3px;
-    transition:
-      transform 0.5s,
-      opacity 0.25s;
-  }
-
   // Update dot: centred over the label, 4px above it.
   &::after {
     $dot_size: 6px;

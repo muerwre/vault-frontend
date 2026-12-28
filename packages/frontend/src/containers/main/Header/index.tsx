@@ -17,10 +17,12 @@ import { useAuth } from '~/hooks/auth/useAuth';
 import { useScrollTop } from '~/hooks/dom/useScrollTop';
 import { useFlow } from '~/hooks/flow/useFlow';
 import { useModal } from '~/hooks/modal/useModal';
+import { useActiveSection } from '~/hooks/navigation/useActiveSection';
 import { useUpdates } from '~/hooks/updates/useUpdates';
 import { useNotifications } from '~/utils/providers/NotificationProvider';
 import { useSidebar } from '~/utils/providers/SidebarProvider';
 
+import { HeaderNav } from '../HeaderNav';
 import { UserButtonWithNotifications } from '../UserButtonWithNotifications';
 
 import styles from './styles.module.scss';
@@ -43,6 +45,7 @@ const Header = observer(() => {
   const { hasFlowUpdates, hasLabUpdates } = useFlow();
   const { borisCommentedAt, pendingRegistrations } = useUpdates();
   const { indicatorEnabled } = useNotifications();
+  const section = useActiveSection();
 
   const onLogin = useCallback(() => {
     umami.track('login-button');
@@ -91,53 +94,59 @@ const Header = observer(() => {
           })}
         >
           <Authorized hydratedOnly>
-            <Anchor
-              className={classNames(styles.item, {
-                [styles.has_dot]: hasFlowUpdates && !indicatorEnabled,
-              })}
-              href={URLS.BASE}
-            >
-              ФЛОУ
-            </Anchor>
-
-            <Anchor
-              className={classNames(styles.item, styles.lab, {
-                [styles.has_dot]: hasLabUpdates && !indicatorEnabled,
-              })}
-              href={URLS.LAB}
-            >
-              ЛАБ
-            </Anchor>
-
-            {!!user.preferences?.shelf && (
-              <a
-                className={styles.item}
-                href={`?sidebar=${SidebarName.Shelf}`}
-                onClick={openShelf}
-              >
-                ШЕЛФ
-              </a>
-            )}
-
-            <Anchor
-              className={classNames(styles.item, styles.boris, {
-                [styles.has_dot]: hasBorisUpdates && !indicatorEnabled,
-              })}
-              href={URLS.BORIS}
-            >
-              БОРИС
-            </Anchor>
-
-            {user.role === Role.Admin && (
+            <HeaderNav active={section}>
               <Anchor
-                className={classNames(styles.item, styles.admin, {
-                  [styles.has_dot]: pendingRegistrations > 0,
+                className={classNames(styles.item, {
+                  [styles.has_dot]: hasFlowUpdates && !indicatorEnabled,
                 })}
-                href={URLS.ADMIN.BASE}
+                href={URLS.BASE}
+                aria-current={section === 'flow' || undefined}
               >
-                АДМ
+                ФЛОУ
               </Anchor>
-            )}
+
+              <Anchor
+                className={classNames(styles.item, styles.lab, {
+                  [styles.has_dot]: hasLabUpdates && !indicatorEnabled,
+                })}
+                href={URLS.LAB}
+                aria-current={section === 'lab' || undefined}
+              >
+                ЛАБ
+              </Anchor>
+
+              {!!user.preferences?.shelf && (
+                <a
+                  className={styles.item}
+                  href={`?sidebar=${SidebarName.Shelf}`}
+                  onClick={openShelf}
+                >
+                  ШЕЛФ
+                </a>
+              )}
+
+              <Anchor
+                className={classNames(styles.item, styles.boris, {
+                  [styles.has_dot]: hasBorisUpdates && !indicatorEnabled,
+                })}
+                href={URLS.BORIS}
+                aria-current={section === 'boris' || undefined}
+              >
+                БОРИС
+              </Anchor>
+
+              {user.role === Role.Admin && (
+                <Anchor
+                  className={classNames(styles.item, styles.admin, {
+                    [styles.has_dot]: pendingRegistrations > 0,
+                  })}
+                  href={URLS.ADMIN.BASE}
+                  aria-current={section === 'admin' || undefined}
+                >
+                  АДМ
+                </Anchor>
+              )}
+            </HeaderNav>
           </Authorized>
         </nav>
 

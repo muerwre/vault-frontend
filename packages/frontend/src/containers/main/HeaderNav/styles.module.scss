@@ -1,0 +1,36 @@
+@import '../../../styles/variables';
+
+@keyframes grow {
+  from {
+    width: 0;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.dash {
+  $dash_height: 3px;
+  $dash_spacing: 4px;
+
+  position: absolute;
+  bottom: $gap - $dash_spacing - $dash_height;
+  height: $dash_height;
+  border-radius: $dash_height;
+  background: white;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition:
+    left 0.4s ease,
+    width 0.4s ease;
+  // Waits for the header itself to fade in.
+  animation: grow 0.5s ease 0.3s backwards;
+
+  // The links have no vertical padding here.
+  @include tablet {
+    bottom: -($dash_spacing + $dash_height);
+  }
+}
