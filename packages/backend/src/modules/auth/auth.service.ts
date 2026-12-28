@@ -30,6 +30,7 @@ import {
 } from '../../wire/serialize';
 import { MailService } from '../mail/mail.service';
 
+import { normalizeEmail } from './email';
 import { PasswordService } from './password.service';
 
 /** How long a mailed password reset link works. */
@@ -96,14 +97,15 @@ export class AuthService {
    * login. Returns null for any failure — callers must not distinguish "no such
    * user" from "wrong password".
    */
-  async authenticate(username: string, password: string): Promise<User | null> {
-    if (!username || !password) {
-      return null;
-    }
-
-    const user = await this.findByUsername(username);
-
-    if (!user || !(await this.passwords.verify(password, user.password))) {
+  async authenticate(
+    user: User | null,
+    password: string,
+  ): Promise<User | null> {
+    if (
+      !user ||
+      !password ||
+      !(await this.passwords.verify(password, user.password))
+    ) {
       return null;
     }
 
@@ -112,6 +114,18 @@ export class AuthService {
     }
 
     return user;
+  }
+
+  /** The account a login form value names. A username wins over an email. */
+  async findByLogin(login: string): Promise<User | null> {
+    if (!login.trim()) {
+      return null;
+    }
+
+    return (
+      (await this.findByUsername(login)) ??
+      (await this.findByEmail(normalizeEmail(login)))
+    );
   }
 
   findByUsername(username: string): Promise<User | null> {

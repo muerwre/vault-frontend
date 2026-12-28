@@ -91,6 +91,27 @@ describe('auth (integration)', () => {
       expect(body.user.last_seen_boris).toMatch(WIRE_DATE);
     });
 
+    it('accepts the email in place of the username, in any case', async () => {
+      const { body } = await http()
+        .post('/api/auth')
+        .send({
+          username: ` ${username}@Example.com `,
+          password: PASSWORD,
+        })
+        .expect(200);
+
+      expect(body.user.id).toBe(userId);
+    });
+
+    it('answers 400 for an email with a wrong password', async () => {
+      const { body } = await http()
+        .post('/api/auth')
+        .send({ username: `${username}@example.com`, password: 'wrong' })
+        .expect(400);
+
+      expect(body.error).toBe('Incorrect_Data');
+    });
+
     /** A 401 would make clients drop their session. */
     it('answers 400 for a wrong password, not 401', async () => {
       const { body } = await login('wrong').expect(400);

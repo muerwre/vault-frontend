@@ -64,7 +64,7 @@ const LoginDialog = ({ onRequestClose }: LoginDialogProps) => {
               <DialogTitle>Решительно войти</DialogTitle>
 
               <InputText
-                title="Логин"
+                title="Имя или email"
                 handler={handleChange('username')}
                 value={values.username}
                 error={errors.username}

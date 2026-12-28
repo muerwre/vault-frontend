@@ -28,6 +28,7 @@ const makeController = (overrides: AuthMock = {}, passwordValid = true) => {
   // `jest.fn().mockResolvedValue()` rather than arrow stubs: a spread of
   // overrides into an object of arrows defeats return-type inference.
   const auth: AuthMock = {
+    findByLogin: jest.fn().mockResolvedValue({ id: 1, username: 'someone' }),
     authenticate: jest.fn().mockResolvedValue({ id: 1, username: 'someone' }),
     getSelf: jest.fn().mockResolvedValue(SELF),
     signToken: jest.fn().mockReturnValue('token'),
@@ -106,11 +107,13 @@ describe('AuthController', () => {
     });
 
     it('tolerates a missing body', async () => {
-      const { controller, auth } = makeController();
+      const { controller, auth } = makeController({
+        findByLogin: jest.fn().mockResolvedValue(null),
+      });
 
       await controller.login({} as never);
 
-      expect(auth.authenticate).toHaveBeenCalledWith('', '');
+      expect(auth.authenticate).toHaveBeenCalledWith(null, '');
     });
   });
 
@@ -133,16 +136,37 @@ describe('AuthController', () => {
         ).rejects.toMatchObject({ code: 'Incorrect_Data' });
       }
 
-      // Counted case-insensitively, from any address.
+      // Counted per account, however it is named and from any address.
       await expect(
         controller.login(
-          { username: 'someone', password: 'right' },
+          { username: 'someone@example.com', password: 'right' },
           '10.1.1.1',
         ),
       ).rejects.toMatchObject({ code: 'Too_Many_Requests' });
       expect(auth.authenticate).toHaveBeenCalledTimes(
         LOGIN_FAILURES_PER_ACCOUNT,
       );
+    });
+
+    it('limits unknown names too, case-insensitively', async () => {
+      const { controller } = makeController({
+        findByLogin: jest.fn().mockResolvedValue(null),
+        authenticate: jest.fn().mockResolvedValue(null),
+      });
+
+      for (
+        let attempt = 0;
+        attempt < LOGIN_FAILURES_PER_ACCOUNT;
+        attempt += 1
+      ) {
+        await expect(
+          controller.login({ username: 'Nobody', password: 'x' }, `${attempt}`),
+        ).rejects.toMatchObject({ code: 'Incorrect_Data' });
+      }
+
+      await expect(
+        controller.login({ username: 'nobody', password: 'x' }, 'other'),
+      ).rejects.toMatchObject({ code: 'Too_Many_Requests' });
     });
 
     it('does not count successful logins', async () => {

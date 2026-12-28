@@ -47,6 +47,7 @@ import {
 } from './profile-fields';
 
 interface LoginBody {
+  /** Username or email. */
   username?: string;
   password?: string;
 }
@@ -93,7 +94,7 @@ export class AuthController {
     LOGIN_FAILURES_PER_IP,
     LOGIN_WINDOW_MS,
   );
-  private readonly loginsByName = new RateLimiter(
+  private readonly loginsByAccount = new RateLimiter(
     LOGIN_FAILURES_PER_ACCOUNT,
     LOGIN_WINDOW_MS,
   );
@@ -121,24 +122,31 @@ export class AuthController {
     @Body() body: LoginBody,
     @Ip() ip = '',
   ): Promise<{ user: WireSelf; token: string }> {
-    const username = String(body?.username ?? '');
-    const account = username.toLowerCase();
-
-    if (this.loginsByIp.isLimited(ip) || this.loginsByName.isLimited(account)) {
+    if (this.loginsByIp.isLimited(ip)) {
       throw tooManyAttempts();
     }
 
-    const user = await this.auth.authenticate(username, body?.password ?? '');
+    const login = String(body?.username ?? '');
+    const found = await this.auth.findByLogin(login);
+    // By id, so the username and the email share one allowance. Unknown names
+    // are limited too, or the limit would tell which accounts exist.
+    const account = found ? `id:${found.id}` : `name:${login.toLowerCase()}`;
+
+    if (this.loginsByAccount.isLimited(account)) {
+      throw tooManyAttempts();
+    }
+
+    const user = await this.auth.authenticate(found, body?.password ?? '');
 
     if (!user) {
       // Only failures count, so a user who signs in often is never slowed.
       this.loginsByIp.hit(ip);
-      this.loginsByName.hit(account);
+      this.loginsByAccount.hit(account);
 
       throw new VaultException(
         ERROR_CODES.IncorrectData,
         HttpStatus.BAD_REQUEST,
-        'Неверное имя пользователя или пароль',
+        'Неверное имя, email или пароль',
       );
     }
 
