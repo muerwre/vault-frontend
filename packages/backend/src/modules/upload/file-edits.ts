@@ -1,4 +1,8 @@
-import { FILE_TYPES, type FileType } from '@vault/common/constants';
+import {
+  FILE_TYPES,
+  type FileType,
+  MAX_IMAGE_DESCRIPTION_LENGTH,
+} from '@vault/common/constants';
 import type { FileMetadata } from '@vault/common/types';
 import { In, type Repository } from 'typeorm';
 
@@ -31,6 +35,9 @@ const EDITABLE_FIELDS: Partial<Record<FileType, EditableField[]>> = {
     { key: 'document_title', maxLength: 255 },
     { key: 'document_author', maxLength: 255 },
   ],
+  [FILE_TYPES.IMAGE]: [
+    { key: 'description', maxLength: MAX_IMAGE_DESCRIPTION_LENGTH },
+  ],
 };
 
 /** The fields of `sent` that change `file`, or null when none do. */
@@ -61,8 +68,8 @@ const editsOf = (
 
 /**
  * When a node or comment is saved, persists the user-editable metadata of its
- * files — a track title, a document's title and author — where `actor` may
- * use the file; `held` are the ids it held before this save.
+ * files (a track title, a document's title and author, an image's description)
+ * where `actor` may use the file; `held` are ids they may edit without owning.
  */
 export const applyFileEdits = async (
   files: Repository<File>,

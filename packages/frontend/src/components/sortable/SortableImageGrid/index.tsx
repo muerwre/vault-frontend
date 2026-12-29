@@ -18,16 +18,27 @@ interface SortableImageGridProps {
   locked: UploadStatus[];
   onDelete: (file_id: IFile['id']) => void;
   onCancel: (id: UploadStatus['id']) => void;
+  onDescriptionChange: (file_id: IFile['id'], description: string) => void;
   className?: string;
   trailing?: ReactNode;
   size?: number;
 }
 const renderItem = observer(
-  ({ item, onDelete }: { item: IFile; onDelete: (fileId: number) => void }) => (
+  ({
+    item,
+    onDelete,
+    onDescriptionChange,
+  }: {
+    item: IFile;
+    onDelete: (fileId: number) => void;
+    onDescriptionChange: (fileId: number, description: string) => void;
+  }) => (
     <ImageUpload
       id={item.id}
       thumb={getURL(item, imagePresets.cover)}
       onDrop={onDelete}
+      description={item.metadata?.description}
+      onDescriptionChange={onDescriptionChange}
     />
   ),
 );
@@ -55,12 +66,16 @@ const SortableImageGrid = ({
   locked,
   onDelete,
   onCancel,
+  onDescriptionChange,
   className,
   onSortEnd,
   trailing,
   size,
 }: SortableImageGridProps) => {
-  const props = useMemo(() => ({ onDelete }), [onDelete]);
+  const props = useMemo(
+    () => ({ onDelete, onDescriptionChange }),
+    [onDelete, onDescriptionChange],
+  );
   const lockedProps = useMemo(() => ({ onCancel }), [onCancel]);
 
   return (

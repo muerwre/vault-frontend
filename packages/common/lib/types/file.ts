@@ -12,6 +12,8 @@ export interface FileMetadata {
   title?: string;
   duration?: number;
   dominant_color?: string;
+  /** What an image shows, in its uploader's words. */
+  description?: string;
   document_format?: DocumentFormat;
   document_title?: string;
   document_author?: string;

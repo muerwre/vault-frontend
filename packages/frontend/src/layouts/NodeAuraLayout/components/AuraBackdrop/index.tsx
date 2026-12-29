@@ -9,19 +9,17 @@ import { getURL } from '~/utils/dom';
 
 import styles from './styles.module.scss';
 
-/** How long each photo stays before the next one fades in. */
-const SLIDE_INTERVAL = 10_000;
-
 interface Props {
   images: IFile[];
+  /** index of the photo shown now */
+  current: number;
 }
 
 /**
  * The node's photos behind the first screen, crossfading one into the next.
  * Fades out as that screen scrolls away.
  */
-const AuraBackdrop = ({ images }: Props) => {
-  const [current, setCurrent] = useState(0);
+const AuraBackdrop = ({ images, current }: Props) => {
   // the page is pre-rendered, where there is no body to portal into
   const [isMounted, setIsMounted] = useState(false);
 
@@ -61,21 +59,6 @@ const AuraBackdrop = ({ images }: Props) => {
       window.removeEventListener('resize', onScroll);
     };
   }, [isMounted]);
-
-  useEffect(() => {
-    setCurrent(0);
-
-    if (images.length < 2) {
-      return;
-    }
-
-    const timer = setInterval(
-      () => setCurrent((index) => (index + 1) % images.length),
-      SLIDE_INTERVAL,
-    );
-
-    return () => clearInterval(timer);
-  }, [images]);
 
   if (!isMounted) {
     return null;

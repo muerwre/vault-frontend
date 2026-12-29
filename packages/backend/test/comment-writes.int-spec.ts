@@ -467,6 +467,52 @@ describe('comment writes (integration)', () => {
       });
     });
 
+    it("persists an image's description, trimmed and capped, and nothing else", async () => {
+      const nodeId = await makeNode();
+      const image = await makeFile('image', {
+        metadata: { width: 100, height: 50 },
+      });
+
+      const { body } = await post(nodeId, authorId, {
+        text: 'image',
+        files: [
+          {
+            id: image,
+            metadata: {
+              description: `  ${'о'.repeat(80)}  `,
+              title: 'not for images',
+              width: 1,
+            },
+          },
+        ],
+      }).expect(200);
+      track(body.comment.id);
+
+      const metadata = {
+        width: 100,
+        height: 50,
+        description: 'о'.repeat(64),
+      };
+
+      expect((await fileRow(image)).metadata).toEqual(metadata);
+      expect(body.comment.files[0].metadata).toEqual(metadata);
+    });
+
+    it("lets an image's description be cleared", async () => {
+      const nodeId = await makeNode();
+      const image = await makeFile('image', {
+        metadata: { width: 100, height: 50, description: 'Old' },
+      });
+
+      const { body } = await post(nodeId, authorId, {
+        text: 'image',
+        files: [{ id: image, metadata: { description: '' } }],
+      }).expect(200);
+      track(body.comment.id);
+
+      expect((await fileRow(image)).metadata.description).toBe('');
+    });
+
     it('lets a document title and author be cleared', async () => {
       const nodeId = await makeNode();
       const document = await makeFile('document', {

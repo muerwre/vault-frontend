@@ -73,10 +73,13 @@ export const useBlockUploader = <T extends FileBlock>(
     onUploading?.(isUploading);
   }, [isUploading, onUploading]);
 
-  // order, membership and song titles are what the block keeps of its files
+  // order, membership, song titles and photo descriptions are what the block
+  // keeps of its files
   const signature = uploader.files
-    .map((file) => `${file.id}:${file.metadata?.title ?? ''}`)
-    .join('|');
+    .map(({ id, metadata }) =>
+      JSON.stringify([id, metadata?.title, metadata?.description]),
+    )
+    .join();
 
   const latest = useRef({ files: uploader.files, onChange });
   latest.current = { files: uploader.files, onChange };

@@ -42,10 +42,24 @@ const UploadImageGrid = ({
     [setFiles, files],
   );
 
+  const onDescriptionChange = useCallback(
+    (fileId: IFile['id'], description: string) => {
+      setFiles(
+        files.map((file) =>
+          file.id === fileId
+            ? { ...file, metadata: { ...file.metadata, description } }
+            : file,
+        ),
+      );
+    },
+    [files, setFiles],
+  );
+
   return (
     <SortableImageGrid
       onDelete={onDrop}
       onCancel={cancelUpload}
+      onDescriptionChange={onDescriptionChange}
       onSortEnd={onMove}
       items={files}
       locked={locked}

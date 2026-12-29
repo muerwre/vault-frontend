@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 
+import { ImageDescription } from '~/components/common/ImageDescription';
 import { SkeletonImage } from '~/components/common/SkeletonImage';
 import { imagePresets } from '~/constants/urls';
 import { IFile } from '~/types';
@@ -40,7 +41,7 @@ const SinglePhoto = ({ file, onClick }: Props) => {
         srcSet={getFileSrcSet(file)}
         src={getURL(file, imagePresets['1600'])}
         sizes="(max-width: 1024px) 100vw, 50vw"
-        alt={file.name}
+        alt={file.metadata?.description || file.name}
         loading="lazy"
         // known before loading, so the block keeps its height meanwhile
         style={
@@ -52,6 +53,7 @@ const SinglePhoto = ({ file, onClick }: Props) => {
         }
         onClick={() => onClick(file)}
       />
+      <ImageDescription text={file.metadata?.description} />
     </div>
   );
 };

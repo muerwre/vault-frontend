@@ -3,10 +3,6 @@
 .wrap {
   display: flex;
   flex-direction: column;
-
-  textarea {
-    min-height: 62px !important;
-  }
 }
 
 .input {
@@ -15,6 +11,10 @@
   position: relative;
   flex: 1;
   padding: 5px;
+
+  textarea {
+    min-height: 62px !important;
+  }
 }
 
 .buttons {

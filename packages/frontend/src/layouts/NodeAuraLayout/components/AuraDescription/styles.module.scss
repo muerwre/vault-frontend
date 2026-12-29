@@ -1,0 +1,29 @@
+@import 'src/styles/variables';
+
+.description {
+  @include blur;
+
+  position: absolute;
+  top: calc(100% + 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: unquote('min(80vw, 300px)');
+  padding: 5px 9px;
+  border-radius: 12px;
+  color: white;
+  font: $font_12_regular;
+  text-align: center;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+
+  // comes in once the previous one is gone, so the two never overlap
+  &.active {
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0.5s;
+  }
+}

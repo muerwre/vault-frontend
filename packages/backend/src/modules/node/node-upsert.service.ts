@@ -254,12 +254,14 @@ export class NodeUpsertService {
     }
 
     await this.setNodeFiles(saved.id, node.filesOrder);
+    // A node may hold files its owner did not upload, so holding one gives no
+    // right to edit it.
     await applyFileEdits(
       this.files,
       body?.files ?? [],
       resolvedFiles,
       user,
-      previousFileIds,
+      [],
     );
 
     // Attached files belong to this node; files dropped from it are released.

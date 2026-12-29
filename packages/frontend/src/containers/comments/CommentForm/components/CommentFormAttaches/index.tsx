@@ -53,6 +53,19 @@ const CommentFormAttaches = () => {
     [files, setFiles],
   );
 
+  const onDescriptionChange = useCallback(
+    (fileId: IFile['id'], description: string) => {
+      setFiles(
+        files.map((file) =>
+          file.id === fileId
+            ? { ...file, metadata: { ...file.metadata, description } }
+            : file,
+        ),
+      );
+    },
+    [files, setFiles],
+  );
+
   const onAudioTitleChange = useCallback(
     (fileId: IFile['id'], title: string) => {
       setFiles(
@@ -90,6 +103,7 @@ const CommentFormAttaches = () => {
         <SortableImageGrid
           onDelete={onFileDelete}
           onCancel={cancelUpload}
+          onDescriptionChange={onDescriptionChange}
           onSortEnd={onImageMove}
           items={filesImages}
           locked={pendingImages}

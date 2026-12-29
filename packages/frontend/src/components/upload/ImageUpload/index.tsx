@@ -5,6 +5,7 @@ import { XIcon } from 'lucide-react';
 
 import { ArcProgress } from '~/components/common/ArcProgress';
 
+import { ImageDescriptionInput } from './components/ImageDescriptionInput';
 import styles from './styles.module.scss';
 
 interface Props<ID> {
@@ -15,6 +16,10 @@ interface Props<ID> {
   onDrop?: (id: ID) => void;
 
   uploading?: boolean;
+
+  description?: string;
+  /** Makes the description editable. */
+  onDescriptionChange?: (id: ID, description: string) => void;
 }
 
 const ImageUpload = <ID extends string | number>({
@@ -23,11 +28,21 @@ const ImageUpload = <ID extends string | number>({
   uploading,
   id,
   onDrop,
+  description = '',
+  onDescriptionChange,
 }: Props<ID>) => {
   const onDropFile = useCallback(() => {
     if (!id || !onDrop) return;
     onDrop(id);
   }, [id, onDrop]);
+
+  const onDescribe = useCallback(
+    (value: string) => {
+      if (!id || !onDescriptionChange) return;
+      onDescriptionChange(id, value);
+    },
+    [id, onDescriptionChange],
+  );
 
   return (
     <div className={styles.wrap}>
@@ -54,6 +69,10 @@ const ImageUpload = <ID extends string | number>({
           </div>
         )}
       </div>
+
+      {onDescriptionChange && !uploading && (
+        <ImageDescriptionInput value={description} onChange={onDescribe} />
+      )}
     </div>
   );
 };

@@ -70,6 +70,9 @@ export const documentFormatOf = (name: string): DocumentFormat | null => {
   );
 };
 
+/** Characters an image's description may have. */
+export const MAX_IMAGE_DESCRIPTION_LENGTH = 64;
+
 /** Where an upload is filed (`file.target`). */
 export const UPLOAD_TARGETS = {
   NODES: 'nodes',

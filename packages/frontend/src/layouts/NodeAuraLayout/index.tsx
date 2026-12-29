@@ -21,7 +21,9 @@ import { useNodeContext } from '~/utils/context/NodeContextProvider';
 import { isLabNode } from '~/utils/node';
 
 import { AuraBackdrop } from './components/AuraBackdrop';
+import { AuraDescription } from './components/AuraDescription';
 import { AuraPlayButton } from './components/AuraPlayButton';
+import { useSlideshow } from './hooks/useSlideshow';
 import styles from './styles.module.scss';
 
 /**
@@ -41,6 +43,7 @@ const NodeAuraLayout = observer(() => {
   );
   const images = useNodeImages(node);
   const audios = useNodeAudios(node);
+  const currentImage = useSlideshow(images);
 
   // the title wraps on narrow screens, so its height is measured, not assumed
   const titleRef = useRef<HTMLDivElement>(null);
@@ -73,14 +76,18 @@ const NodeAuraLayout = observer(() => {
 
   return (
     <div className={styles.wrap} style={style}>
-      <AuraBackdrop images={images} />
+      <AuraBackdrop images={images} current={currentImage} />
 
       <div className={styles.stage}>
-        <AuraPlayButton
-          audios={audios}
-          nodeTitle={node.title}
-          onDisabledPlayPress={askToLogIn}
-        />
+        <div className={styles.player}>
+          <AuraPlayButton
+            audios={audios}
+            nodeTitle={node.title}
+            onDisabledPlayPress={askToLogIn}
+          />
+
+          <AuraDescription images={images} current={currentImage} />
+        </div>
       </div>
 
       <Container className={styles.content}>

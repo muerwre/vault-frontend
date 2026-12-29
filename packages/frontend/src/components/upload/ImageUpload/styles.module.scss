@@ -74,15 +74,18 @@
 }
 
 .drop {
+  @include blur;
+
   width: 24px;
   height: 24px;
-  background: #222222;
   position: absolute;
   right: $gap;
   top: $gap;
   border-radius: 12px;
   z-index: 2;
-  transition: background-color 250ms, opacity 0.25s;
+  transition:
+    background-color 250ms,
+    opacity 0.25s;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -95,6 +98,6 @@
 
   &:hover {
     opacity: 1;
-    background-color: $color_danger;
+    background: $color_danger;
   }
 }

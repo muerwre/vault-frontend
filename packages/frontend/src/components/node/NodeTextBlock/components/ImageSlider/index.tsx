@@ -5,6 +5,7 @@ import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperClass } from 'swiper/types';
 
+import { ImageDescription } from '~/components/common/ImageDescription';
 import { SkeletonImage } from '~/components/common/SkeletonImage';
 import swiperStyles from '~/components/node/NodeImageSwiperBlock/styles.module.scss';
 import { imagePresets } from '~/constants/urls';
@@ -112,7 +113,7 @@ const ImageSlider = ({ files, onClick, bleed = 0 }: Props) => {
               srcSet={getFileSrcSet(file)}
               src={getURL(file, imagePresets['1600'])}
               sizes="(max-width: 1024px) 85vw, 50vw"
-              alt={file.name}
+              alt={file.metadata?.description || file.name}
               loading="lazy"
               // known before loading, so the slider measures slides right away
               style={
@@ -124,6 +125,7 @@ const ImageSlider = ({ files, onClick, bleed = 0 }: Props) => {
               }
               onClick={() => onClick(file)}
             />
+            <ImageDescription text={file.metadata?.description} />
           </SwiperSlide>
         ))}
       </Swiper>

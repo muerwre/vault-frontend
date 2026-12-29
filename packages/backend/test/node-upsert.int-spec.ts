@@ -277,6 +277,50 @@ describe('node upsert (integration)', () => {
       expect(body.node.blocks).toEqual([]);
     });
 
+    it('keeps the description of an attached image', async () => {
+      const photo = await makeFile('image', {
+        metadata: { width: 100, height: 50 },
+      });
+
+      const { body } = await save(authorId, {
+        type: 'image',
+        files: [{ id: photo, metadata: { description: 'A cat', width: 1 } }],
+      }).expect(200);
+      track(body.node.id);
+
+      expect(body.node.files[0].metadata).toEqual({
+        width: 100,
+        height: 50,
+        description: 'A cat',
+      });
+    });
+
+    it("never edits someone else's image, even one the node already holds", async () => {
+      const foreign = await makeFile('image', {
+        metadata: { width: 100, height: 50, description: 'Theirs' },
+      });
+      const files = [{ id: foreign, metadata: { description: 'Mine now' } }];
+
+      const { body } = await save(strangerId, { type: 'image', files }).expect(
+        200,
+      );
+      const id = track(body.node.id);
+      await save(strangerId, { id, type: 'image', files }).expect(200);
+
+      const readDescription = async () => {
+        const [row] = await db.query(
+          "SELECT JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.description')) AS description FROM file WHERE id = ?",
+          [foreign],
+        );
+        return row.description;
+      };
+
+      expect(await readDescription()).toBe('Theirs');
+
+      await save(adminId, { id, type: 'image', files }).expect(200);
+      expect(await readDescription()).toBe('Mine now');
+    });
+
     it('derives the image thumbnail from the first attached image', async () => {
       const { body } = await save(authorId, {
         type: 'image',
@@ -493,6 +537,21 @@ describe('node upsert (integration)', () => {
         mode: 'grid',
         files: [photo],
       });
+    });
+
+    it('shows the edited description of a photo in its block', async () => {
+      const photo = await makeFile('image', {
+        metadata: { width: 100, height: 50, description: 'Old' },
+      });
+
+      const { body } = await save(authorId, {
+        type: 'text',
+        blocks: [text, { type: 'images', mode: 'grid', files: [photo] }],
+        files: [{ id: photo, metadata: { description: 'New' } }],
+      }).expect(200);
+      track(body.node.id);
+
+      expect(body.node.blocks[1].files[0].metadata.description).toBe('New');
     });
 
     it('leaves out files no block shows, releasing them on edit', async () => {

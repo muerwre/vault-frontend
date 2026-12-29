@@ -1,0 +1,56 @@
+@import 'src/styles/variables';
+@import 'src/styles/mixins';
+
+.description {
+  @include image_description;
+
+  max-width: calc(100% - #{$image_description_offset * 2});
+  max-height: calc(
+    100% -
+      #{$image_description_offset} - var(
+        --image_description_bottom,
+        #{$image_description_offset}
+      )
+  );
+  overflow: hidden;
+  cursor: default;
+
+  // a small photo may have no room for all of the text
+  &:hover,
+  &:focus {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+}
+
+.icon {
+  // the size comes from here, as a grid's cell resets its children's own
+  flex: none;
+  margin: 5px;
+  opacity: 0.5;
+
+  .description:hover &,
+  .description:focus & {
+    display: none;
+  }
+}
+
+// out of sight, yet still there for screen readers
+.text {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+
+  .description:hover &,
+  .description:focus & {
+    position: static;
+    opacity: 1;
+    width: auto;
+    height: auto;
+    padding: 5px 9px;
+    min-width: 6px;
+    overflow-wrap: anywhere;
+  }
+}

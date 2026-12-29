@@ -6,6 +6,7 @@ import { Keyboard, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperClass from 'swiper/types/swiper-class';
 
+import { ImageDescription } from '~/components/common/ImageDescription';
 import { ImageLoadingWrapper } from '~/components/common/ImageLoadingWrapper/index';
 import { NodeComponentProps } from '~/constants/node';
 import { imagePresets } from '~/constants/urls';
@@ -105,19 +106,27 @@ const NodeImageSwiperBlock = observer(({ node }: Props) => {
               color={file.metadata?.dominant_color}
             >
               {({ loading, onLoad }) => (
-                <NodeImageLazy
-                  src={getURL(file)}
-                  width={file.metadata?.width}
-                  height={file.metadata?.height}
-                  color={normalizeBrightColor(file?.metadata?.dominant_color)}
-                  onLoad={onLoad}
-                  onClick={() => onOpenPhotoSwipe(index)}
-                  className={classNames(styles.image, 'swiper-lazy', {
-                    [styles.loading]: loading,
-                  })}
-                  sizes={getNodeSwiperImageSizes(file, innerWidth, innerHeight)}
-                  quality={90}
-                />
+                <>
+                  <NodeImageLazy
+                    src={getURL(file)}
+                    alt={file.metadata?.description ?? ''}
+                    width={file.metadata?.width}
+                    height={file.metadata?.height}
+                    color={normalizeBrightColor(file?.metadata?.dominant_color)}
+                    onLoad={onLoad}
+                    onClick={() => onOpenPhotoSwipe(index)}
+                    className={classNames(styles.image, 'swiper-lazy', {
+                      [styles.loading]: loading,
+                    })}
+                    sizes={getNodeSwiperImageSizes(
+                      file,
+                      innerWidth,
+                      innerHeight,
+                    )}
+                    quality={90}
+                  />
+                  <ImageDescription text={file.metadata?.description} />
+                </>
               )}
             </ImageLoadingWrapper>
           </SwiperSlide>

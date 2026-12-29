@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 
+import { ImageDescription } from '~/components/common/ImageDescription';
 import { MosaicCell, MosaicGrid } from '~/components/common/MosaicGrid';
 import { SkeletonImage } from '~/components/common/SkeletonImage';
 import { imagePresets } from '~/constants/urls';
@@ -45,16 +46,19 @@ const ImageGrid = ({
 }: ImageGridProps) => {
   const renderItem = useCallback(
     (file: IFile, cell: MosaicCell) => (
-      <SkeletonImage
-        dominantColor={file.metadata?.dominant_color}
-        srcSet={getFileSrcSet(file)}
-        src={getURL(file, imagePresets['300'])}
-        alt={file.name}
-        className={styles.image}
-        sizes={getSizes(cell)}
-        loading="lazy"
-        onClick={() => onClick(file)}
-      />
+      <>
+        <SkeletonImage
+          dominantColor={file.metadata?.dominant_color}
+          srcSet={getFileSrcSet(file)}
+          src={getURL(file, imagePresets['300'])}
+          alt={file.metadata?.description || file.name}
+          className={styles.image}
+          sizes={getSizes(cell)}
+          loading="lazy"
+          onClick={() => onClick(file)}
+        />
+        <ImageDescription text={file.metadata?.description} />
+      </>
     ),
     [onClick, getSizes],
   );

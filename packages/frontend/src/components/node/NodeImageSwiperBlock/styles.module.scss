@@ -126,6 +126,8 @@
   max-inline-size: calc(100vh - 160px);
   writing-mode: vertical-rl;
   block-size: auto;
+  // no gap under it, so its box ends where the photo does
+  vertical-align: top;
   border-radius: $radius;
   transition: box-shadow 1s;
   box-shadow: transparentize(black, 0.7) 0 3px 5px;

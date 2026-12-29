@@ -1,0 +1,40 @@
+@import 'src/styles/variables';
+@import 'src/styles/mixins';
+
+.button {
+  @include image_description;
+
+  cursor: pointer;
+
+  svg {
+    opacity: 0.5;
+    transition: opacity 0.25s;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 1px currentColor;
+  }
+
+  &:hover svg,
+  &:focus-visible svg,
+  &.filled svg {
+    opacity: 1;
+  }
+
+  &.filled {
+    color: $color_highlight;
+  }
+}
+
+.input {
+  @include image_description;
+
+  left: $image_description_offset;
+  width: calc(100% - #{$image_description_offset * 2});
+  max-height: calc(100% - #{$image_description_offset * 2});
+  padding: 5px 8px;
+  line-height: 14px;
+  outline: none;
+  resize: none;
+  user-select: text;
+}

@@ -378,3 +378,30 @@ Pass your rules for that breakpoint in @content:
     animation: none;
   }
 }
+
+$image_description_offset: 8px;
+
+// the circle in an image's bottom right corner that holds its description, like
+// the cross that removes an upload; stretches into a pill around the text
+@mixin image_description {
+  @include blur;
+
+  position: absolute;
+  right: $image_description_offset;
+  bottom: var(--image_description_bottom, #{$image_description_offset});
+  z-index: 2;
+  box-sizing: border-box;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font: $font_12_regular;
+  text-align: left;
+  text-transform: none;
+}
