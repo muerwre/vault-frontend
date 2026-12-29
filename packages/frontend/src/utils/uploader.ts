@@ -29,7 +29,7 @@ export const getImageFromPaste = (
   const items = event.clipboardData?.items;
 
   return new Promise((resolve) => {
-    for (let index in items) {
+    for (const index in items) {
       const item = items[index];
 
       if (item.kind === 'file' && item.type.match(/^image\//)) {

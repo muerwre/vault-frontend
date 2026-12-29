@@ -1,0 +1,83 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "import", "oxc"],
+  "categories": { "correctness": "error" },
+  "env": { "node": true, "es2022": true },
+  "rules": {
+    // `_name` marks a deliberate discard, as does destructuring a key out of an
+    // object to drop it.
+    "no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
+      }
+    ],
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "typescript/ban-ts-comment": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.spec.ts", "**/*.int-spec.ts", "packages/backend/test/**"],
+      "env": { "jest": true }
+    },
+    {
+      "files": ["packages/frontend/**"],
+      "plugins": ["eslint", "typescript", "import", "oxc", "react", "nextjs"],
+      "env": { "browser": true },
+      "rules": {
+        "no-unused-vars": [
+          "error",
+          {
+            "varsIgnorePattern": "^_|Props$",
+            "args": "none",
+            "caughtErrors": "none",
+            "ignoreRestSiblings": true
+          }
+        ],
+        "no-unused-expressions": [
+          "error",
+          { "allowShortCircuit": true, "allowTernary": true }
+        ],
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "ramda",
+                "message": "import from '~/utils/ramda' instead"
+              }
+            ]
+          }
+        ],
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "warn",
+        "react/jsx-key": "error",
+        "react/jsx-no-comment-textnodes": "error",
+        "react/jsx-no-target-blank": "error",
+        "react/no-unescaped-entities": "error",
+        // `onLoad` is missing from the rule's list for SVG <image>.
+        "react/no-unknown-property": ["error", { "ignore": ["onLoad"] }],
+        "nextjs/no-img-element": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "**/dist",
+    "**/.next",
+    "**/coverage",
+    "**/public",
+    "**/playwright-report",
+    "**/test-results",
+    "examples"
+  ]
+}

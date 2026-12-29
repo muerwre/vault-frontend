@@ -33,7 +33,12 @@ interface SortableGridProps<
   size?: number;
 }
 
-const SortableGrid = <RIP, RLP, I, L>({
+const SortableGrid = <
+  RIP extends {},
+  RLP extends {},
+  I extends {},
+  L extends {},
+>({
   items,
   locked,
   getID,

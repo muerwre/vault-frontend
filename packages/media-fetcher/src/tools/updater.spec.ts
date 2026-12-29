@@ -4,9 +4,11 @@ import { YtDlpUpdater } from './updater';
 
 const tools = (versions: string[]) =>
   ({
-    updateYtDlp: jest.fn(
-      async (): Promise<RunResult> => ({ code: 0, output: '', stdout: '' }),
-    ),
+    updateYtDlp: jest.fn(async (): Promise<RunResult> => ({
+      code: 0,
+      output: '',
+      stdout: '',
+    })),
     ytDlpVersion: jest.fn(async () => versions.shift() ?? 'same'),
   }) as unknown as MediaTools & {
     updateYtDlp: jest.Mock;

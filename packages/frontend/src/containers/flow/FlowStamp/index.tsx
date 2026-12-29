@@ -45,6 +45,7 @@ const FlowStamp = ({ isFluid, onToggleLayout }: Props) => {
     [onClearSearch],
   );
 
+  // oxlint-disable-next-line no-unused-vars
   const after = useMemo(
     () =>
       searchText ? (

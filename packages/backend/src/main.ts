@@ -79,7 +79,6 @@ async function bootstrap() {
     app.getHttpServer().on('upgrade', frontendProxy.upgrade);
   }
 
-  // eslint-disable-next-line no-console
   console.log(
     `[@vault/backend] listening on :${port}, public at ${getPublicUrl()}` +
       (frontendProxy ? `, pages from ${frontendUrl}` : ', api only'),

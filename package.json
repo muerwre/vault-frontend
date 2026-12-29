@@ -10,7 +10,10 @@
     "build": "pnpm -r run build",
     "dev": "NODE_ENV=development pnpm --parallel --filter @vault/common --filter @vault/backend --filter @vault/frontend run dev",
     "typecheck": "pnpm -r run typecheck",
-    "lint": "pnpm -r --no-bail run lint",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt 'packages/**/*.{ts,tsx,js}'",
+    "format:check": "oxfmt --check 'packages/**/*.{ts,tsx,js}'",
     "frontend:dev": "pnpm --filter @vault/frontend run dev",
     "frontend:build": "pnpm --filter @vault/frontend run build",
     "backend:dev": "pnpm --filter @vault/backend run dev",
@@ -35,20 +38,16 @@
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.10",
-    "@typescript-eslint/eslint-plugin": "^5.62.0",
-    "@typescript-eslint/parser": "^5.62.0",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-import": "^2.29.1",
-    "eslint-plugin-prettier": "^5.1.3",
     "husky": "^7.0.4",
     "lint-staged": "^12.1.6",
-    "prettier": "^3.0.0",
-    "typescript": "^5.3.3"
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "typescript": "~6.0.3"
   },
   "lint-staged": {
-    "packages/frontend/**/*.{js,jsx,ts,tsx}": [
-      "eslint --fix --no-error-on-unmatched-pattern"
+    "packages/**/*.{js,jsx,ts,tsx}": [
+      "oxlint --fix",
+      "oxfmt --no-error-on-unmatched-pattern"
     ]
   },
   "packageManager": "pnpm@10.34.10"

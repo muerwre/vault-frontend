@@ -1,5 +1,5 @@
-import type { UserPreferences } from '../constants/preferences';
 import type { OAuthProvider } from '../constants/oauth';
+import type { UserPreferences } from '../constants/preferences';
 import type { ProfileNodesView, Role } from '../constants/user';
 
 import type { IFile } from './file';

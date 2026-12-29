@@ -23,6 +23,7 @@ import { ThemeProvider } from '~/utils/providers/ThemeProvider';
 import { ToastProvider } from '~/utils/providers/ToastProvider';
 
 import 'tippy.js/dist/tippy.css';
+
 import '~/styles/main.scss';
 
 const mobxStore = getMOBXStore();

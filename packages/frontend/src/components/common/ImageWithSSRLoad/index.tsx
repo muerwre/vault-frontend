@@ -1,10 +1,9 @@
 import { DetailedHTMLProps, ImgHTMLAttributes, useEffect, useRef } from 'react';
 
-interface ImgProps
-  extends DetailedHTMLProps<
-    ImgHTMLAttributes<HTMLImageElement>,
-    HTMLImageElement
-  > {
+interface ImgProps extends DetailedHTMLProps<
+  ImgHTMLAttributes<HTMLImageElement>,
+  HTMLImageElement
+> {
   onLoad?: () => void;
 }
 

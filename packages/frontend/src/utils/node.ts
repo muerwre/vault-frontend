@@ -50,9 +50,9 @@ export const canLikeComment = (
 ): boolean =>
   Boolean(
     user?.role &&
-      user?.id &&
-      user?.role !== Role.Guest &&
-      user.id !== comment?.user?.id,
+    user?.id &&
+    user?.role !== Role.Guest &&
+    user.id !== comment?.user?.id,
   );
 
 export const canLikeNode = (

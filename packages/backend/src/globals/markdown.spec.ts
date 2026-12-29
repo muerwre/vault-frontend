@@ -17,6 +17,7 @@ describe('stripMarkdown', () => {
     ['- one\n- two', '• one\n• two'],
     ['1. one\n2. two', '1. one\n2. two'],
     ['- [x] done\n- [ ] todo', '☑ done\n☐ todo'],
+    ['| a | b |\n|---|---|\n| *1* | 2 |', 'a | b\n1 | 2'],
     ['a\n\n---\n\nb', 'a\n\n———\n\nb'],
     ['// grey comment', '// grey comment'],
     ['/*nospace*/ and /* a */', '/*nospace*/ and /* a */'],

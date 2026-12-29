@@ -45,7 +45,8 @@ export const DOCUMENT_FORMATS = {
   EPUB: 'epub',
 } as const;
 
-export type DocumentFormat = (typeof DOCUMENT_FORMATS)[keyof typeof DOCUMENT_FORMATS];
+export type DocumentFormat =
+  (typeof DOCUMENT_FORMATS)[keyof typeof DOCUMENT_FORMATS];
 
 /** The mime a stored document is recorded with. */
 export const DOCUMENT_MIMES: Record<DocumentFormat, string> = {

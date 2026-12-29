@@ -24,9 +24,7 @@ const SidebarContext = createContext({
   close: () => {},
 });
 
-export const SidebarProvider = <T extends SidebarComponent>({
-  children,
-}: PropsWithChildren<{}>) => {
+export const SidebarProvider = ({ children }: PropsWithChildren<{}>) => {
   const router = useRouter();
   const current = useMemo(() => {
     const val = router.query.sidebar as SidebarName | undefined;

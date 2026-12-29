@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-var-requires -- plain CommonJS jest setup */
 /**
  * Unit specs simulate failures (a YouTube quota error, a database that refuses a
  * write) and the services log them as they would in production. Silenced here,

@@ -14,11 +14,27 @@ describe('read endpoints (integration)', () => {
   let app: INestApplication;
   let db: DataSource;
   let http: () => ReturnType<typeof request>;
+  /** A member with a photo and enough public posts, none of them pinned. */
+  let authorId: number;
+  /** The api path of their profile. */
+  let profile: string;
 
   beforeAll(async () => {
     app = await createTestApp();
     db = getDataSource(app);
     http = () => request(app.getHttpServer());
+
+    const [author] = await db.query(`
+      SELECT u.id, u.username FROM user u JOIN node n ON n.userId = u.id
+       WHERE u.photoId IS NOT NULL AND n.deleted_at IS NULL AND n.is_public = 1
+       GROUP BY u.id
+      HAVING SUM(n.is_pinned) = 0
+         AND SUM(n.type IN ('image', 'text')) >= 10
+         AND SUM(n.is_promoted = 1 AND CHAR_LENGTH(n.title) >= 4) > 0
+       ORDER BY COUNT(*) DESC LIMIT 1
+    `);
+    authorId = Number(author.id);
+    profile = `/api/users/${encodeURIComponent(author.username)}`;
   });
 
   afterAll(async () => {
@@ -341,7 +357,7 @@ describe('read endpoints (integration)', () => {
 
   describe('GET /users/:username', () => {
     it('returns the narrow profile shape', async () => {
-      const { body } = await http().get('/api/users/muro').expect(200);
+      const { body } = await http().get(profile).expect(200);
 
       expect(Object.keys(body.user).sort()).toEqual([
         'about',
@@ -362,14 +378,14 @@ describe('read endpoints (integration)', () => {
 
     /** Profiles are narrower than the user embedded in nodes. */
     it('exposes neither email nor last_seen', async () => {
-      const { body } = await http().get('/api/users/muro').expect(200);
+      const { body } = await http().get(profile).expect(200);
 
       expect('email' in body.user).toBe(false);
       expect('last_seen' in body.user).toBe(false);
     });
 
     it('uses the shallow file shape for photo', async () => {
-      const { body } = await http().get('/api/users/muro').expect(200);
+      const { body } = await http().get(profile).expect(200);
 
       expect(Object.keys(body.user.photo).sort()).toEqual([
         'id',
@@ -390,17 +406,17 @@ describe('read endpoints (integration)', () => {
 
   describe('GET /users/:username/nodes', () => {
     it('returns the newest page without a cursor', async () => {
-      const { body } = await http().get('/api/users/muro/nodes').expect(200);
+      const { body } = await http().get(`${profile}/nodes`).expect(200);
 
       expect(body.nodes.length).toBeGreaterThan(0);
     });
 
     it('advances past the cursor', async () => {
-      const first = await http().get('/api/users/muro/nodes').expect(200);
+      const first = await http().get(`${profile}/nodes`).expect(200);
       const newest = first.body.nodes[0].created_at as string;
 
       const { body } = await http()
-        .get('/api/users/muro/nodes')
+        .get(`${profile}/nodes`)
         .query({ after: newest })
         .expect(200);
 
@@ -413,7 +429,7 @@ describe('read endpoints (integration)', () => {
 
     it('ignores an unparseable cursor rather than erroring', async () => {
       const { body } = await http()
-        .get('/api/users/muro/nodes')
+        .get(`${profile}/nodes`)
         .query({ after: 'garbage' })
         .expect(200);
 
@@ -422,15 +438,15 @@ describe('read endpoints (integration)', () => {
 
     it('honours a limit and ignores one out of range', async () => {
       const small = await http()
-        .get('/api/users/muro/nodes')
+        .get(`${profile}/nodes`)
         .query({ limit: 2 })
         .expect(200);
 
       expect(small.body.nodes).toHaveLength(2);
 
-      const full = await http().get('/api/users/muro/nodes').expect(200);
+      const full = await http().get(`${profile}/nodes`).expect(200);
       const huge = await http()
-        .get('/api/users/muro/nodes')
+        .get(`${profile}/nodes`)
         .query({ limit: 100000 })
         .expect(200);
 
@@ -442,17 +458,18 @@ describe('read endpoints (integration)', () => {
     });
 
     it('narrows the listing to a search in titles and descriptions', async () => {
-      const [row] = await db.query(`
-        SELECT n.title FROM node n JOIN user u ON u.id = n.userId
-         WHERE u.username = 'muro' AND n.deleted_at IS NULL
-           AND n.is_public = 1 AND n.is_promoted = 1
-           AND CHAR_LENGTH(n.title) >= 4
-         ORDER BY n.created_at DESC LIMIT 1
-      `);
+      const [row] = await db.query(
+        `SELECT n.title FROM node n
+          WHERE n.userId = ? AND n.deleted_at IS NULL
+            AND n.is_public = 1 AND n.is_promoted = 1
+            AND CHAR_LENGTH(n.title) >= 4
+          ORDER BY n.created_at DESC LIMIT 1`,
+        [authorId],
+      );
       const term = String(row.title).slice(0, 4);
 
       const { body } = await http()
-        .get('/api/users/muro/nodes')
+        .get(`${profile}/nodes`)
         .query({ search: `  ${term}  ` })
         .expect(200);
 
@@ -466,7 +483,7 @@ describe('read endpoints (integration)', () => {
 
     it('finds nothing, pinned nodes included, for a term in no node', async () => {
       const { body } = await http()
-        .get('/api/users/muro/nodes')
+        .get(`${profile}/nodes`)
         .query({ search: 'zzqx-no-such-text' })
         .expect(200);
 
@@ -491,12 +508,7 @@ describe('read endpoints (integration)', () => {
       const ids = (body: { nodes: Array<{ id: number }> }) =>
         body.nodes.map((node) => node.id);
 
-      const member = async () => {
-        const [user] = await db.query(
-          "SELECT id FROM user WHERE username = 'muro'",
-        );
-        return authHeader(Number(user.id));
-      };
+      const member = () => authHeader(authorId);
 
       beforeAll(async () => {
         const rows: Array<{
@@ -504,13 +516,13 @@ describe('read endpoints (integration)', () => {
           is_promoted: number;
           is_pinned: number;
           created_at: Date;
-        }> = await db.query(`
-          SELECT n.id, n.is_promoted, n.is_pinned, n.created_at FROM node n
-            JOIN user u ON u.id = n.userId
-           WHERE u.username = 'muro' AND n.deleted_at IS NULL
-             AND n.is_public = 1 AND n.type IN ('image', 'text')
-           ORDER BY n.created_at ASC LIMIT 4
-        `);
+        }> = await db.query(
+          `SELECT n.id, n.is_promoted, n.is_pinned, n.created_at FROM node n
+            WHERE n.userId = ? AND n.deleted_at IS NULL
+              AND n.is_public = 1 AND n.type IN ('image', 'text')
+            ORDER BY n.created_at ASC LIMIT 4`,
+          [authorId],
+        );
         restore = rows;
         [pinnedFlowId, pinnedLabId, profileId, labId] = rows.map((row) =>
           Number(row.id),
@@ -542,8 +554,8 @@ describe('read endpoints (integration)', () => {
 
       it('lists pinned nodes first, on top of a full page', async () => {
         const { body } = await http()
-          .get('/api/users/muro/nodes')
-          .set(await member())
+          .get(`${profile}/nodes`)
+          .set(member())
           .query({ limit: 3 })
           .expect(200);
 
@@ -561,8 +573,8 @@ describe('read endpoints (integration)', () => {
 
       it('keeps placement apart from the pin', async () => {
         const { body } = await http()
-          .get('/api/users/muro/nodes')
-          .set(await member())
+          .get(`${profile}/nodes`)
+          .set(member())
           .expect(200);
         const byId = new Map(
           body.nodes.map((node: { id: number }) => [node.id, node]),
@@ -579,14 +591,14 @@ describe('read endpoints (integration)', () => {
       });
 
       it('lists lab-card items in the same order with full=true', async () => {
-        const auth = await member();
+        const auth = member();
         const flow = await http()
-          .get('/api/users/muro/nodes')
+          .get(`${profile}/nodes`)
           .set(auth)
           .query({ limit: 3 })
           .expect(200);
         const lab = await http()
-          .get('/api/users/muro/nodes')
+          .get(`${profile}/nodes`)
           .set(auth)
           .query({ limit: 3, full: 'true' })
           .expect(200);
@@ -609,8 +621,8 @@ describe('read endpoints (integration)', () => {
 
       it('leaves pinned nodes out of later pages', async () => {
         const { body } = await http()
-          .get('/api/users/muro/nodes')
-          .set(await member())
+          .get(`${profile}/nodes`)
+          .set(member())
           .query({ after: new Date().toISOString() })
           .expect(200);
 
@@ -619,9 +631,9 @@ describe('read endpoints (integration)', () => {
       });
 
       it('shows guests flow and profile-only nodes, never lab ones', async () => {
-        const first = await http().get('/api/users/muro/nodes').expect(200);
+        const first = await http().get(`${profile}/nodes`).expect(200);
         const older = await http()
-          .get('/api/users/muro/nodes')
+          .get(`${profile}/nodes`)
           .query({ after: pastFixtures })
           .expect(200);
 
@@ -633,16 +645,16 @@ describe('read endpoints (integration)', () => {
 
       it('shows signed-in viewers lab nodes too', async () => {
         const { body } = await http()
-          .get('/api/users/muro/nodes')
+          .get(`${profile}/nodes`)
           .query({ after: pastFixtures })
-          .set(await member())
+          .set(member())
           .expect(200);
 
         expect(ids(body)).toEqual(expect.arrayContaining([profileId, labId]));
       });
 
       it('keeps profile-only nodes out of the flow and the lab, but not pinned ones', async () => {
-        const auth = await member();
+        const auth = member();
         const [oldest] = restore;
 
         const flow = await http()

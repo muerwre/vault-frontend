@@ -94,8 +94,8 @@ test.describe('admin page', () => {
         page.getByRole('heading', { name: 'Пользователи' }),
       ).toBeVisible({ timeout: 15_000 });
       // the order itself is the backend's, covered by its own spec
-      await expect(page.locator('body')).toContainText('~e2e_admin');
-      await expect(page.locator('body')).toContainText('~e2e_reader');
+      await expect(page.locator('body')).toContainText('@e2e_admin');
+      await expect(page.locator('body')).toContainText('@e2e_reader');
     });
 
     test('links to the admin page from the header', async ({ page }) => {

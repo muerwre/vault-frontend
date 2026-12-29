@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { anyFlowNode, API_URL } from '../helpers/api';
+import { anyFlowNode } from '../helpers/api';
 
 /**
  * The frontend driven against this backend. Unlike the backend's own specs,
@@ -19,11 +19,11 @@ import { anyFlowNode, API_URL } from '../helpers/api';
 const watchForFailures = (page: import('@playwright/test').Page) => {
   const problems: string[] = [];
 
-  page.on('pageerror', error => {
+  page.on('pageerror', (error) => {
     problems.push(`page error: ${error.message}`);
   });
 
-  page.on('response', response => {
+  page.on('response', (response) => {
     if (response.status() >= 500) {
       problems.push(`${response.status()} from ${response.url()}`);
     }
@@ -58,11 +58,11 @@ test.describe('public pages', () => {
     expect(problems).toEqual([]);
   });
 
-  test('boris loads with its comment thread', async ({ page }) => {
+  test('boris is a 404 for guests', async ({ page }) => {
     const problems = watchForFailures(page);
 
     await page.goto('/boris');
-    await expect(page).toHaveTitle(/Борис/);
+    await expect(page.locator('body')).toContainText('Потерян навсегда');
 
     expect(problems).toEqual([]);
   });

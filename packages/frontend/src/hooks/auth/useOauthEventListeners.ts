@@ -33,12 +33,13 @@ export const useOauthEventListeners = () => {
             void createSocialAccount(path(['data', 'payload', 'token'], event));
           }
           break;
-        case EventMessageType.OAuthError:
+        case EventMessageType.OAuthError: {
           const message = path(['data', 'payload', 'error'], event);
           if (message && typeof message === 'string') {
             showToastError(message);
           }
           break;
+        }
         default:
           console.log('unknown message', event.data);
       }

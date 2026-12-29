@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 
 import 'photoswipe/style.css';
-
 import { ChevronLeftIcon, ChevronRightIcon, XIcon } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import PSWP from 'photoswipe';

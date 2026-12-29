@@ -1,5 +1,4 @@
 import '@atomic-editor/editor/styles.css';
-
 import {
   CSSProperties,
   useEffect,

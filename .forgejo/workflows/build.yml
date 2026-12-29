@@ -7,8 +7,65 @@ on:
     branches: [master, unstable]
 
 jobs:
+  # None of the image builds checks types, so nothing is built until this passes.
+  checks:
+    name: Lint & typecheck
+    # The same image as the e2e job, so both share one pnpm store cache — the
+    # cache version is derived from the path list *and* the compression method,
+    # so an entry written under one image is invisible to a lookup from another.
+    runs-on: playwright
+    env:
+      PNPM_STORE: /tmp/pnpm-store
+      # Git hooks are for people, not runners.
+      HUSKY: "0"
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The pnpm version comes from `packageManager` in package.json.
+      - name: Enable pnpm
+        run: corepack enable
+
+      # cache@v4 speaks a protocol Forgejo does not implement and silently misses
+      # every run, so v3. Restore and save are split so a red suite still leaves
+      # the cache warm for the next run. No `runner.os` in the key: the runners
+      # report it with different casing. The store is content-addressed, so an
+      # older one from `restore-keys` still holds most of what is needed.
+      - name: Restore pnpm store
+        id: pnpm-cache
+        uses: actions/cache/restore@v3
+        with:
+          path: ${{ env.PNPM_STORE }}
+          key: pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --store-dir "$PNPM_STORE"
+
+      - name: Save pnpm store
+        if: ${{ steps.pnpm-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v3
+        with:
+          path: ${{ env.PNPM_STORE }}
+          key: pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      # The other packages resolve @vault/common through its built dist.
+      - name: Build shared package
+        run: pnpm common:build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
   images:
     name: Build & Publish images
+    needs: checks
     runs-on: ubuntu-22.04
     # Every image is built before any is pushed, in one job: a broken frontend
     # must not ship a new backend, nor the other way round. The push steps
@@ -172,10 +229,6 @@ jobs:
       # The backend and the fetcher resolve @vault/common through its built dist.
       - name: Build shared package
         run: pnpm common:build
-
-      # The image build compiles with SWC, which does not check types.
-      - name: Typecheck backend
-        run: pnpm --filter @vault/backend run typecheck
 
       # Unit specs only. The integration specs run against the production dump,
       # which carries real user data and is never available to CI.

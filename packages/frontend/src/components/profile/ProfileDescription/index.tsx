@@ -22,7 +22,7 @@ const ProfileDescription = () => {
 
   return (
     <div className={styles.wrap}>
-      {!!description ? (
+      {description ? (
         <Group
           className={classNames(styles.content, markdown.wrapper)}
           dangerouslySetInnerHTML={{ __html: formatText(description) }}

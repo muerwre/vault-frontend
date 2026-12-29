@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-var-requires -- plain CommonJS, run by node directly */
 /**
  * One coverage number for the backend: runs the unit and integration suites
  * with coverage, merges both maps, prints the merged report and fails when any

@@ -83,5 +83,10 @@ export interface IBookFetcherPatch {
 }
 
 export interface IBookFetcherTestResult {
-  results: { address: string; success: boolean; error?: string; name?: string }[];
+  results: {
+    address: string;
+    success: boolean;
+    error?: string;
+    name?: string;
+  }[];
 }

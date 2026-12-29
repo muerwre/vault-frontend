@@ -95,7 +95,7 @@ const CommentContent = memo(
 
     const blocks = useMemo(
       () =>
-        !!comment.text.trim()
+        comment.text.trim()
           ? formatCommentText(path(['user', 'username'], comment), comment.text)
           : [],
       [comment],

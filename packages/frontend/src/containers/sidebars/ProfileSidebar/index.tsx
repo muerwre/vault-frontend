@@ -23,8 +23,7 @@ const tabs = ['profile', 'notifications', 'bookmarks'] as const;
 const SETTINGS_OPEN_DELAY = 500;
 type TabName = (typeof tabs)[number];
 
-interface SettingsSidebarProps
-  extends SidebarComponentProps<SidebarName.Settings> {
+interface SettingsSidebarProps extends SidebarComponentProps<SidebarName.Settings> {
   page?: TabName;
 }
 

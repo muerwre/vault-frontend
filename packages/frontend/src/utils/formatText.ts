@@ -26,7 +26,7 @@ export const formatTextSanitizeTags = (text: string): string =>
  */
 export const formatTextClickableUsernames = (text: string): string =>
   text.replace(
-    /(^|[^\w@~\/-])[~@]([\wа-яёА-ЯЁ-]+)/gmu,
+    /(^|[^\w@~/-])[~@]([\wа-яёА-ЯЁ-]+)/gmu,
     (_, before: string, username: string) =>
       `${before}<a class="username" href="${URLS.PROFILE_PAGE(
         username,

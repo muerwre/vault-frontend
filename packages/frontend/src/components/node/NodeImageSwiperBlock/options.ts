@@ -1,4 +1,4 @@
-import { SwiperOptions } from 'swiper/types/swiper-options.d';
+import type { SwiperOptions } from 'swiper/types';
 
 export const NODE_SWIPER_OPTIONS: SwiperOptions = {
   breakpoints: {
