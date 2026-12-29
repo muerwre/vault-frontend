@@ -62,9 +62,7 @@ export const resolveUserPreferences = (stored: unknown): UserPreferences => {
  */
 export const parseUserPreferencesPatch = (
   raw: unknown,
-):
-  | { value: Partial<UserPreferences> }
-  | { errors: Record<string, string> } => {
+): { value: Partial<UserPreferences> } | { errors: Record<string, string> } => {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return { errors: { preferences: 'Ожидался объект' } };
   }

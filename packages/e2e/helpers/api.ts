@@ -36,7 +36,7 @@ interface WireNode {
 export const anyFlowNode = async (): Promise<WireNode> => {
   const flow = await get<Record<string, WireNode[]>>('/nodes/?take=20');
   const node = [...(flow.after ?? []), ...(flow.recent ?? [])].find(
-    candidate => candidate?.user?.username,
+    (candidate) => candidate?.user?.username,
   );
 
   if (!node) {
@@ -98,5 +98,4 @@ export const whoAmI = async (
  * The key the app persists auth under. Derived from the API host, so it must
  * match exactly what the frontend was configured with.
  */
-export const authStorageKey = (): string =>
-  `vault48_auth_${API_URL}/`;
+export const authStorageKey = (): string => `vault48_auth_${API_URL}/`;

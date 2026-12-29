@@ -404,7 +404,9 @@ export class UploadService {
   /** Averages the image down to a single pixel and renders it as `#rrggbb`. */
   private async dominantColor(contents: Buffer): Promise<string> {
     try {
-      const { data } = await (await openRaster(contents, { failOn: 'none' }))
+      const { data } = await (
+        await openRaster(contents, { failOn: 'none' })
+      )
         .resize(1, 1, { fit: 'cover' })
         .removeAlpha()
         .raw()

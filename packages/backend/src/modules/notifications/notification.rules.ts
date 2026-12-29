@@ -33,9 +33,7 @@ export const shouldAnnounceComment = (
 ): boolean => isPostType(node) || isBorisNode(node);
 
 /** Boris comments feed the separate `boris` subscription. */
-export const commentItemType = (
-  node: Pick<Node, 'id'>,
-): NotificationItemType =>
+export const commentItemType = (node: Pick<Node, 'id'>): NotificationItemType =>
   isBorisNode(node)
     ? NOTIFICATION_ITEM_TYPES.BORIS
     : NOTIFICATION_ITEM_TYPES.COMMENT;

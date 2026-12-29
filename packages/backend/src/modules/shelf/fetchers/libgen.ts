@@ -109,17 +109,15 @@ export const libgen: BookFetcherPlugin = {
 
     return preferAuthor(rows, query.author)
       .slice(0, Math.min(query.limit, MAX_RESULTS))
-      .map(
-        (row): Release => ({
-          guid: row.md5,
-          title: row.title,
-          author: row.author,
-          downloadUrl: row.mirror,
-          sizeBytes: row.sizeBytes,
-          format: row.format as Release['format'],
-          language: row.language,
-        }),
-      );
+      .map((row): Release => ({
+        guid: row.md5,
+        title: row.title,
+        author: row.author,
+        downloadUrl: row.mirror,
+        sizeBytes: row.sizeBytes,
+        format: row.format as Release['format'],
+        language: row.language,
+      }));
   },
 
   async test(config, host) {

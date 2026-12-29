@@ -30,9 +30,7 @@ test.describe('authenticated pages', () => {
 
     // Mint against a real account, then confirm the backend accepts it —
     // otherwise a wrong secret would surface as a confusing page failure.
-    const users = await fetch(
-      `${API_URL}/users/${username}`,
-    );
+    const users = await fetch(`${API_URL}/users/${username}`);
     const { user } = (await users.json()) as { user: { id: number } };
 
     token = tokenFor(user.id, username);
@@ -77,10 +75,15 @@ test.describe('authenticated pages', () => {
     const expectUnder = async (name: string) => {
       await expect(link(name)).toHaveAttribute('aria-current', 'true');
       await expect(async () => {
-        const [a, b] = [await dash.boundingBox(), await link(name).boundingBox()];
+        const [a, b] = [
+          await dash.boundingBox(),
+          await link(name).boundingBox(),
+        ];
 
         expect(a!.width).toBeGreaterThan(10);
-        expect(Math.abs(a!.x + a!.width / 2 - (b!.x + b!.width / 2))).toBeLessThan(2);
+        expect(
+          Math.abs(a!.x + a!.width / 2 - (b!.x + b!.width / 2)),
+        ).toBeLessThan(2);
       }).toPass();
     };
 

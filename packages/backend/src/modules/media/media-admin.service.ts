@@ -277,22 +277,20 @@ export class MediaAdminService {
     return ids
       .map((id) => byId.get(id))
       .filter((item): item is ExternalMedia => !!item)
-      .map(
-        (item): IMediaAdminJob => ({
-          id: item.id,
-          kind: MEDIA_JOB_KINDS.DOWNLOAD,
-          status: MEDIA_ADMIN_BACKLOG,
-          priority: item.priority,
-          progress: 0,
-          attempts: 0,
-          next_attempt_at: null,
-          last_error: null,
-          lease_owner: null,
-          updated_at: iso(item.updatedAt) ?? '',
-          finished_at: null,
-          media: this.mediaWire(item),
-        }),
-      );
+      .map((item): IMediaAdminJob => ({
+        id: item.id,
+        kind: MEDIA_JOB_KINDS.DOWNLOAD,
+        status: MEDIA_ADMIN_BACKLOG,
+        priority: item.priority,
+        progress: 0,
+        attempts: 0,
+        next_attempt_at: null,
+        last_error: null,
+        lease_owner: null,
+        updated_at: iso(item.updatedAt) ?? '',
+        finished_at: null,
+        media: this.mediaWire(item),
+      }));
   }
 
   /**

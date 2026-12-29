@@ -446,28 +446,26 @@ export class ShelfService implements OnApplicationBootstrap {
               .filter(
                 (release) => !language || languageOf(release) === language,
               )
-              .map(
-                (release): IBookRelease => ({
-                  fetcher: row.type,
-                  fetcher_label: label,
-                  title: release.bookTitle ?? release.title,
-                  author: release.author ?? null,
-                  format: release.format,
-                  size: release.sizeBytes,
-                  language: release.language ?? null,
-                  download_url: row.proxyUrl.trim()
-                    ? null
-                    : directLink(release.downloadUrl),
-                  token: signRelease(
-                    {
-                      fetcher: row.type,
-                      uid,
-                      release: { ...release, address } satisfies StoredRelease,
-                    },
-                    secret,
-                  ),
-                }),
-              );
+              .map((release): IBookRelease => ({
+                fetcher: row.type,
+                fetcher_label: label,
+                title: release.bookTitle ?? release.title,
+                author: release.author ?? null,
+                format: release.format,
+                size: release.sizeBytes,
+                language: release.language ?? null,
+                download_url: row.proxyUrl.trim()
+                  ? null
+                  : directLink(release.downloadUrl),
+                token: signRelease(
+                  {
+                    fetcher: row.type,
+                    uid,
+                    release: { ...release, address } satisfies StoredRelease,
+                  },
+                  secret,
+                ),
+              }));
           } catch (error) {
             this.logger.warn(`${row.type} search failed: ${errorText(error)}`);
             outcome.errors.push({

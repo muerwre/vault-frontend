@@ -3,8 +3,10 @@ import { ImgHTMLAttributes } from 'react';
 import Image from 'next/image';
 
 // next/image takes numeric sizes only, unlike <img>.
-interface NodeImageLazyProps
-  extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'width' | 'height'> {
+interface NodeImageLazyProps extends Omit<
+  ImgHTMLAttributes<HTMLImageElement>,
+  'width' | 'height'
+> {
   width?: number;
   height?: number;
   color?: string;

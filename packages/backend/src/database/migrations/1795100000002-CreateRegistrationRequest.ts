@@ -1,9 +1,7 @@
 import type { MigrationInterface, QueryRunner } from 'typeorm';
 
 /** Guests' requests for an account, and the state of mailing their links. */
-export class CreateRegistrationRequest1795100000002
-  implements MigrationInterface
-{
+export class CreateRegistrationRequest1795100000002 implements MigrationInterface {
   name = 'CreateRegistrationRequest1795100000002';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
