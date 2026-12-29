@@ -235,3 +235,71 @@ test.describe('mentions in the editor', () => {
     await expect(body).toHaveAttribute('data-escapes', '1');
   });
 });
+
+/** The markdown editor of comments is heavy, so only typing members load it. */
+test.describe('the comment form loads the markdown editor', () => {
+  const EDITOR_CHUNK = /MarkdownEditorView/;
+
+  test('for members, on focus and not on hover', async ({ page }) => {
+    test.skip(
+      !process.env.E2E_JWT_SECRET,
+      'set E2E_JWT_SECRET to the backend’s JWT_SECRET to run this',
+    );
+
+    const node = await anyFlowNode();
+    const username = node.user!.username!;
+    const profile = await fetch(`${API_URL}/users/${username}`);
+    const { user } = (await profile.json()) as { user: { id: number } };
+    const token = tokenFor(user.id, username);
+
+    await page.addInitScript(
+      ([key, value]) => window.localStorage.setItem(key, value),
+      [authStorageKey(), JSON.stringify({ token, user: { username } })],
+    );
+
+    const chunks: string[] = [];
+    page.on('request', (request) => {
+      if (EDITOR_CHUNK.test(request.url())) {
+        chunks.push(request.url());
+      }
+    });
+
+    await page.goto(`/post${node.id}`);
+
+    const textarea = page.locator('form textarea').first();
+    const editor = page.locator('form .cm-content').first();
+
+    await textarea.hover();
+    await page.waitForTimeout(1000);
+    expect(chunks).toEqual([]);
+    await expect(textarea).toBeVisible();
+
+    await textarea.click();
+    await expect(editor).toBeFocused();
+    expect(chunks).not.toEqual([]);
+
+    await page.keyboard.type('hello');
+    await expect(editor).toHaveText('hello');
+  });
+
+  test('never for guests, who keep a plain textarea', async ({ page }) => {
+    const chunks: string[] = [];
+    page.on('request', (request) => {
+      if (EDITOR_CHUNK.test(request.url())) {
+        chunks.push(request.url());
+      }
+    });
+
+    const node = await anyFlowNode();
+    await page.goto(`/post${node.id}`);
+
+    const textarea = page.locator('form textarea').first();
+    await textarea.click();
+    await page.keyboard.type('hello');
+    await page.waitForTimeout(1000);
+
+    await expect(textarea).toBeFocused();
+    await expect(textarea).toHaveValue('hello');
+    expect(chunks).toEqual([]);
+  });
+});

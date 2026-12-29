@@ -33,10 +33,10 @@ const loadView = (): Promise<View> =>
 
 interface Props extends MarkdownEditorProps {
   /**
-   * Loads the editor only when the user is about to type: on hover, touch
-   * or focus. Otherwise it loads on mount.
+   * When the editor replaces the plain textarea: on mount by default, on
+   * focus, or never.
    */
-  loadOnIntent?: boolean;
+  loadOn?: 'mount' | 'focus' | 'never';
   /** Shown inside the input, above the text: formatting buttons, say. */
   header?: ReactNode;
 }
@@ -45,7 +45,7 @@ interface Props extends MarkdownEditorProps {
  * Markdown input with live preview. Its code loads on demand; until then, and
  * on the server, it is a plain textarea, so typing never waits for it.
  */
-const MarkdownEditor = ({ loadOnIntent, header, ...props }: Props) => {
+const MarkdownEditor = ({ loadOn = 'mount', header, ...props }: Props) => {
   const { value, onChange, onSubmit, onPaste, onFormatter, minRows } = props;
 
   const [view, setView] = useState<{ component: View }>();
@@ -67,6 +67,9 @@ const MarkdownEditor = ({ loadOnIntent, header, ...props }: Props) => {
     isLoading.current = true;
 
     (loadedView ? Promise.resolve(loadedView) : loadView())
+      // focus comes before the click or the toolbar button places the caret,
+      // which has to be there to hand it over
+      .then((it) => new Promise<View>((resolve) => setTimeout(resolve, 0, it)))
       .then((component) => {
         const element = textarea.current;
 
@@ -85,10 +88,14 @@ const MarkdownEditor = ({ loadOnIntent, header, ...props }: Props) => {
   }, []);
 
   useEffect(() => {
-    if (!loadOnIntent) {
+    // the login may become known when the textarea is already focused
+    const isFocused =
+      !!textarea.current && document.activeElement === textarea.current;
+
+    if (loadOn === 'mount' || (loadOn === 'focus' && isFocused)) {
       load();
     }
-  }, [load, loadOnIntent]);
+  }, [load, loadOn]);
 
   // toolbars work with the textarea until the editor replaces it
   useEffect(() => {
@@ -129,12 +136,13 @@ const MarkdownEditor = ({ loadOnIntent, header, ...props }: Props) => {
     [onSubmit],
   );
 
-  const intent = loadOnIntent ? load : undefined;
-
   const onFocus = useCallback(() => {
     setFocused(true);
-    intent?.();
-  }, [intent]);
+
+    if (loadOn === 'focus') {
+      load();
+    }
+  }, [load, loadOn]);
 
   // the header's buttons are part of the input, so moving to them keeps it
   // focused
@@ -149,8 +157,6 @@ const MarkdownEditor = ({ loadOnIntent, header, ...props }: Props) => {
       className={classNames(styles.wrap, props.className)}
       onFocus={onFocus}
       onBlur={onBlur}
-      onMouseEnter={intent}
-      onTouchStart={intent}
     >
       <InputWrapper focused={focused} notEmpty={!!value}>
         {!!header && <div className={styles.header}>{header}</div>}
