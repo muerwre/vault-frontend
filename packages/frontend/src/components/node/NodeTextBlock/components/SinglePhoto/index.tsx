@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 
+import { SkeletonImage } from '~/components/common/SkeletonImage';
 import { imagePresets } from '~/constants/urls';
 import { IFile } from '~/types';
 import { getPhotoShade } from '~/utils/color';
@@ -33,7 +34,8 @@ const SinglePhoto = ({ file, onClick }: Props) => {
     >
       <div className={styles.shade} style={shade} />
 
-      <img
+      <SkeletonImage
+        dominantColor={file.metadata?.dominant_color}
         className={styles.image}
         srcSet={getFileSrcSet(file)}
         src={getURL(file, imagePresets['1600'])}

@@ -3,7 +3,6 @@ import { PropsWithChildren } from 'react';
 import classNames from 'classnames';
 import Image from 'next/legacy/image';
 
-import { useImageSkeleton } from '~/hooks/dom/useImageSkeleton';
 import { IMGProps } from '~/utils/types';
 
 import styles from './styles.module.scss';
@@ -20,27 +19,19 @@ const FlowCellImage = ({
   src,
   alt,
   ...rest
-}: PropsWithChildren<Props>) => {
-  // the skeleton takes its colour from the background in `style`
-  const skeleton = useImageSkeleton();
-
-  return (
-    <div className={classNames(styles.wrapper, className)}>
-      <Image
-        {...rest}
-        src={src!}
-        className={skeleton.className}
-        onLoadingComplete={skeleton.onLoad}
-        onError={skeleton.onError}
-        alt={alt ?? ''}
-        placeholder="empty"
-        layout="fill"
-        objectFit="cover"
-        loading="lazy"
-      />
-      {children}
-    </div>
-  );
-};
+}: PropsWithChildren<Props>) => (
+  <div className={classNames(styles.wrapper, className)}>
+    <Image
+      {...rest}
+      src={src!}
+      alt={alt ?? ''}
+      placeholder="empty"
+      layout="fill"
+      objectFit="cover"
+      loading="lazy"
+    />
+    {children}
+  </div>
+);
 
 export { FlowCellImage };
