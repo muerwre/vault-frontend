@@ -8,6 +8,7 @@ export const apiUploadFile = ({
   target = UploadTarget.Others,
   type = UploadType.Image,
   onProgress,
+  signal,
 }: ApiUploadFileRequest) => {
   const data = new FormData();
   data.append('file', file);
@@ -15,6 +16,7 @@ export const apiUploadFile = ({
   return api
     .post<ApiUploadFIleResult>(API.USER.UPLOAD(target, type), data, {
       onUploadProgress: onProgress,
+      signal,
     })
     .then(unwrap);
 };

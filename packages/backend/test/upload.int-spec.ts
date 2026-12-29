@@ -16,6 +16,7 @@ import request from 'supertest';
 import type { DataSource } from 'typeorm';
 
 import { generateUploadName } from '../src/modules/upload/upload.paths';
+import { UploadService } from '../src/modules/upload/upload.service';
 
 import { authHeader, createTestApp, getDataSource } from './helpers/app';
 
@@ -91,6 +92,100 @@ describe('upload and static (integration)', () => {
     await db.query('DELETE FROM file WHERE userId = ?', [userId]);
     await db.query('DELETE FROM user WHERE id = ?', [userId]);
     await app.close();
+  });
+
+  describe('a cancelled upload', () => {
+    /** Every file under the upload root, whatever its directory. */
+    const storedFiles = async () =>
+      (await readdir(UPLOAD_ROOT, { recursive: true, withFileTypes: true }))
+        .filter((entry) => entry.isFile())
+        .map((entry) => join(entry.parentPath, entry.name))
+        .sort();
+
+    const rowCount = async () => {
+      const [row] = await db.query(
+        'SELECT COUNT(*) AS count FROM file WHERE userId = ?',
+        [userId],
+      );
+      return Number(row.count);
+    };
+
+    const store = async (signal: AbortSignal) =>
+      app
+        .get(UploadService)
+        .store(
+          await png(),
+          'cancelled.png',
+          'image/png',
+          'image',
+          'nodes',
+          { id: userId } as never,
+          signal,
+        );
+
+    afterEach(() => jest.restoreAllMocks());
+
+    it('leaves nothing when cancelled before it is stored', async () => {
+      const before = await storedFiles();
+
+      await expect(store(AbortSignal.abort())).rejects.toThrow();
+
+      expect(await storedFiles()).toEqual(before);
+      expect(await rowCount()).toBe(0);
+    });
+
+    it('takes back the row and the file when cancelled after both exist', async () => {
+      const before = await storedFiles();
+      const controller = new AbortController();
+
+      jest
+        .spyOn(app.get(UploadService) as any, 'maybeWriteWebp')
+        .mockImplementation(async () => {
+          expect(await rowCount()).toBe(1);
+          controller.abort();
+        });
+
+      await expect(store(controller.signal)).rejects.toThrow();
+
+      expect(await storedFiles()).toEqual(before);
+      expect(await rowCount()).toBe(0);
+    });
+
+    it('is noticed when the client hangs up during processing', async () => {
+      const before = await storedFiles();
+      const service = app.get(UploadService);
+      const pending = upload(
+        'nodes',
+        'image',
+        await png(),
+        'hangup.png',
+        'image/png',
+      );
+
+      const store = jest.spyOn(service, 'store');
+      jest
+        .spyOn(service as any, 'extractMetadata')
+        .mockImplementation(async () => {
+          const signal = store.mock.calls[0][6]!;
+          const aborted = new Promise((resolve) =>
+            signal.addEventListener('abort', resolve, { once: true }),
+          );
+          pending.abort();
+          await aborted;
+          return {};
+        });
+
+      pending.end(() => undefined);
+
+      while (!store.mock.results.length) {
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+
+      await expect(store.mock.results[0].value).rejects.toThrow();
+
+      expect(await storedFiles()).toEqual(before);
+      expect(await rowCount()).toBe(0);
+    });
   });
 
   describe('POST /upload/:target/:type', () => {

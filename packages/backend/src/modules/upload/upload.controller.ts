@@ -4,6 +4,7 @@ import {
   HttpStatus,
   Param,
   Post,
+  Res,
   UploadedFile,
   UseGuards,
   UseInterceptors,
@@ -11,6 +12,7 @@ import {
 import { FileInterceptor } from '@nestjs/platform-express';
 import type { MulterOptions } from '@nestjs/platform-express/multer/interfaces/multer-options.interface';
 import { ERROR_CODES } from '@vault/common/constants';
+import type { Response } from 'express';
 
 import { getUploadsConfig } from '../../config/env';
 import { User } from '../../entities/user.entity';
@@ -45,6 +47,29 @@ export const multerOptions = (): MulterOptions => ({
   defParamCharset: 'utf8',
 });
 
+/**
+ * Aborts when the client hangs up before it is answered. While the body is
+ * still arriving multer drops the upload itself; this covers the processing
+ * after that.
+ */
+export const disconnectSignal = (
+  response: Pick<Response, 'once' | 'destroyed' | 'writableFinished'>,
+): AbortSignal => {
+  const controller = new AbortController();
+
+  if (response.destroyed) {
+    controller.abort();
+  }
+
+  response.once('close', () => {
+    if (!response.writableFinished) {
+      controller.abort();
+    }
+  });
+
+  return controller.signal;
+};
+
 @Controller('upload')
 export class UploadController {
   constructor(private readonly uploads: UploadService) {}
@@ -63,6 +88,7 @@ export class UploadController {
     @Param('target') target: string,
     @Param('type') type: string,
     @WithUser() user: User,
+    @Res({ passthrough: true }) response: Response,
     @UploadedFile() file?: Express.Multer.File,
   ): Promise<WireShallowFile> {
     if (!isUploadTargetAllowed(target) || !isUploadTypeAllowed(type)) {
@@ -100,6 +126,7 @@ export class UploadController {
       type,
       target,
       user,
+      disconnectSignal(response),
     );
   }
 }

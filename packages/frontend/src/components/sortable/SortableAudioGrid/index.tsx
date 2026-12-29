@@ -20,6 +20,7 @@ interface SortableAudioGridProps {
   className?: string;
   trailing?: ReactNode;
   onDelete: (file_id: IFile['id']) => void;
+  onCancel: (id: UploadStatus['id']) => void;
   onTitleChange: (file_id: IFile['id'], title: string) => void;
   /**
    * Songs joined into one list, ridged around and between like a post's
@@ -47,9 +48,16 @@ const renderItem = ({
   />
 );
 
-const renderLocked = ({ locked }: { locked: UploadStatus }) => (
+const renderLocked = ({
+  locked,
+  onCancel,
+}: {
+  locked: UploadStatus;
+  onCancel: (id: UploadStatus['id']) => void;
+}) => (
   <AudioUpload
     id={locked.id}
+    onDrop={onCancel}
     uploading
     title={locked.name}
     progress={locked.progress}
@@ -61,6 +69,7 @@ const SortableAudioGrid = ({
   items,
   locked,
   onDelete,
+  onCancel,
   className,
   onSortEnd,
   trailing,
@@ -71,7 +80,7 @@ const SortableAudioGrid = ({
     () => ({ onDelete, onTitleChange }),
     [onDelete, onTitleChange],
   );
-  const renderLockedProps = useMemo(() => ({}), []);
+  const renderLockedProps = useMemo(() => ({ onCancel }), [onCancel]);
 
   const list = (
     <SortableList

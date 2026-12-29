@@ -21,6 +21,7 @@ const CommentFormAttaches = () => {
     setAudios,
     setDocuments,
     setFiles,
+    cancelUpload,
   } = useUploaderContext();
 
   const hasImageAttaches = filesImages.length > 0 || pendingImages.length > 0;
@@ -88,6 +89,7 @@ const CommentFormAttaches = () => {
       {hasImageAttaches && (
         <SortableImageGrid
           onDelete={onFileDelete}
+          onCancel={cancelUpload}
           onSortEnd={onImageMove}
           items={filesImages}
           locked={pendingImages}
@@ -99,6 +101,7 @@ const CommentFormAttaches = () => {
         <SortableAudioGrid
           items={filesAudios}
           onDelete={onFileDelete}
+          onCancel={cancelUpload}
           onTitleChange={onAudioTitleChange}
           onSortEnd={onAudioMove}
           locked={pendingAudios}
@@ -112,6 +115,7 @@ const CommentFormAttaches = () => {
             locked={pendingDocuments}
             onSortEnd={onDocumentMove}
             onDelete={onFileDelete}
+            onCancel={cancelUpload}
             onChange={onDocumentChange}
           />
         </div>

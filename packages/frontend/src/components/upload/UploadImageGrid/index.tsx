@@ -4,6 +4,7 @@ import { SortableImageGrid } from '~/components/sortable/SortableImageGrid';
 import { useWindowSize } from '~/hooks/dom/useWindowSize';
 import { UploadStatus } from '~/store/uploader/UploaderStore';
 import { IFile } from '~/types';
+import { useUploaderContext } from '~/utils/context/UploaderContextProvider';
 
 import styles from './styles.module.scss';
 
@@ -25,6 +26,8 @@ const UploadImageGrid = ({
 }: Props) => {
   const { isTablet } = useWindowSize();
 
+  const { cancelUpload } = useUploaderContext();
+
   const onMove = useCallback(
     (newFiles: IFile[]) => {
       setFiles(newFiles.filter((it) => it));
@@ -42,6 +45,7 @@ const UploadImageGrid = ({
   return (
     <SortableImageGrid
       onDelete={onDrop}
+      onCancel={cancelUpload}
       onSortEnd={onMove}
       items={files}
       locked={locked}

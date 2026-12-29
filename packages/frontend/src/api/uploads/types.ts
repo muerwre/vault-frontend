@@ -6,6 +6,7 @@ export type ApiUploadFileRequest = {
   type: UploadType;
   target: UploadTarget;
   onProgress: IUploadProgressHandler;
+  signal?: AbortSignal;
 };
 
 export type ApiUploadFIleResult = IFile;

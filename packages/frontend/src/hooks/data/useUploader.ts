@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 
 import { useLocalObservable } from 'mobx-react-lite';
 import uuid from 'uuid4';
@@ -11,7 +11,7 @@ import {
   UploadTarget,
 } from '~/constants/uploads';
 import { UploaderStore } from '~/store/uploader/UploaderStore';
-import { IFile, IUploadProgressHandler } from '~/types';
+import { IFile, IUploadProgressHandler, UUID } from '~/types';
 import { useUploadsTracker } from '~/utils/context/UploadsTrackerProvider';
 import { showErrorToast } from '~/utils/errors/showToast';
 import { keys } from '~/utils/ramda';
@@ -32,15 +32,17 @@ export const useUploader = (
   );
 
   const { track } = useUploadsTracker();
+  const controllers = useRef(new Map<UUID, AbortController>());
 
   const sendFile = useCallback(
     async (file: File) => {
       const id = uuid();
+      const controller = new AbortController();
+      const { signal } = controller;
+
+      controllers.current.set(id, controller);
 
       try {
-        // TODO: pass CancelationToken for axios as cancel() to pending
-        // TODO: cancel all uploads on unmount
-
         const pending = await store.addPending(id, file);
         // total is absent when the size is unknown; ProgressEvent reported 0.
         const onProgress: IUploadProgressHandler = ({ loaded, total }) =>
@@ -50,7 +52,13 @@ export const useUploader = (
           target,
           type: pending.type,
           onProgress,
+          signal,
         });
+
+        // cancelled just as the answer came
+        if (signal.aborted) {
+          return;
+        }
 
         store.removePending(id);
         store.addFile(result);
@@ -58,7 +66,12 @@ export const useUploader = (
         return result;
       } catch (error) {
         store.removePending(id);
-        showErrorToast(error);
+
+        if (!signal.aborted) {
+          showErrorToast(error);
+        }
+      } finally {
+        controllers.current.delete(id);
       }
     },
     [store, target],
@@ -67,6 +80,20 @@ export const useUploader = (
   const uploadFile = useCallback(
     (file: File) => track(sendFile(file)),
     [track, sendFile],
+  );
+
+  /** Stops a pending upload; the server drops what it got of the file. */
+  const cancelUpload = useCallback(
+    (id: UUID) => {
+      controllers.current.get(id)?.abort();
+      store.removePending(id);
+    },
+    [store],
+  );
+
+  const cancelAll = useCallback(
+    () => Array.from(controllers.current.keys()).forEach(cancelUpload),
+    [cancelUpload],
   );
 
   const uploadFiles = useCallback(
@@ -81,6 +108,8 @@ export const useUploader = (
   return {
     uploadFile,
     uploadFiles,
+    cancelUpload,
+    cancelAll,
     files: store.files,
     filesImages: store.filesImages,
     filesAudios: store.filesAudios,

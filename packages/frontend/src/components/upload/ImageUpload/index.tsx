@@ -4,20 +4,26 @@ import classNames from 'classnames';
 import { XIcon } from 'lucide-react';
 
 import { ArcProgress } from '~/components/common/ArcProgress';
-import { IFile } from '~/types';
 
 import styles from './styles.module.scss';
 
-interface Props {
-  id?: IFile['id'];
+interface Props<ID> {
+  id?: ID;
   thumb?: string;
   progress?: number;
-  onDrop?: (file_id: IFile['id']) => void;
+  /** Removes the photo, or cancels it while it is uploading. */
+  onDrop?: (id: ID) => void;
 
   uploading?: boolean;
 }
 
-const ImageUpload = ({ thumb, progress, uploading, id, onDrop }: Props) => {
+const ImageUpload = <ID extends string | number>({
+  thumb,
+  progress,
+  uploading,
+  id,
+  onDrop,
+}: Props<ID>) => {
   const onDropFile = useCallback(() => {
     if (!id || !onDrop) return;
     onDrop(id);
@@ -26,7 +32,11 @@ const ImageUpload = ({ thumb, progress, uploading, id, onDrop }: Props) => {
   return (
     <div className={styles.wrap}>
       {id && onDrop && (
-        <div className={styles.drop} onMouseDown={onDropFile}>
+        <div
+          className={styles.drop}
+          onMouseDown={onDropFile}
+          title={uploading ? 'Отменить загрузку' : undefined}
+        >
           <XIcon size={20} />
         </div>
       )}

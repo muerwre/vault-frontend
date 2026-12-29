@@ -42,7 +42,10 @@ export const useBlockUploader = <T extends FileBlock>(
   const postRoom = left - pendingCount;
   const room = Math.min(blockRoom, postRoom);
 
-  const { uploadFiles: upload } = uploader;
+  const { uploadFiles: upload, cancelAll } = uploader;
+
+  // a block that is gone has nowhere to put what is still uploading
+  useEffect(() => cancelAll, [cancelAll]);
 
   const uploadFiles = useCallback(
     async (files: File[]) => {

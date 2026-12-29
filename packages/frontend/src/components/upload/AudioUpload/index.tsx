@@ -25,7 +25,11 @@ const AudioUpload = ({ title, progress, uploading, id, onDrop }: Props) => {
   return (
     <div className={styles.wrap}>
       {id && onDrop && (
-        <div className={styles.drop} onMouseDown={onDropFile}>
+        <div
+          className={styles.drop}
+          onMouseDown={onDropFile}
+          title={uploading ? 'Отменить загрузку' : undefined}
+        >
           <XIcon size={20} />
         </div>
       )}

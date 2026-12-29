@@ -22,6 +22,8 @@ type Props = {
   name?: string;
   progress?: number;
   onDelete?: (id: IFile['id']) => void;
+  /** Stops the upload; for a document still uploading. */
+  onCancel?: () => void;
   /** Makes title and author editable. */
   onChange?: (
     id: IFile['id'],
@@ -38,7 +40,14 @@ const formatSize = (bytes: number) =>
  * A document attached to a comment: its cover, title and author. A format the
  * reader handles opens in it; any other is a download.
  */
-const DocumentCard = ({ file, name, progress, onDelete, onChange }: Props) => {
+const DocumentCard = ({
+  file,
+  name,
+  progress,
+  onDelete,
+  onCancel,
+  onChange,
+}: Props) => {
   const metadata = file?.metadata;
   const uploading = !file;
   const fileName = documentDisplayName(file?.name || name || '');
@@ -58,11 +67,13 @@ const DocumentCard = ({ file, name, progress, onDelete, onChange }: Props) => {
       event.preventDefault();
       event.stopPropagation();
 
-      if (file && onDelete) {
-        onDelete(file.id);
+      if (file) {
+        onDelete?.(file.id);
+      } else {
+        onCancel?.();
       }
     },
-    [file, onDelete],
+    [file, onDelete, onCancel],
   );
 
   const onTitleChange = useCallback(
@@ -157,14 +168,14 @@ const DocumentCard = ({ file, name, progress, onDelete, onChange }: Props) => {
         )}
       </div>
 
-      {!!file && !!onDelete && (
+      {!!(file ? onDelete : onCancel) && (
         <button
           type="button"
           className={styles.delete}
           onMouseDown={onDeleteClick}
           onTouchStart={stopPropagation}
           onClick={onDeleteClick}
-          aria-label="Удалить"
+          aria-label={file ? 'Удалить' : 'Отменить загрузку'}
         >
           <XIcon size={16} />
         </button>

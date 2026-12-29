@@ -13,6 +13,8 @@ const UploaderContext = createContext<Uploader>({
   filesDocuments: [],
   uploadFile: async () => EMPTY_FILE,
   uploadFiles: async () => {},
+  cancelUpload: () => {},
+  cancelAll: () => {},
   pending: {},
   pendingAudios: [],
   pendingImages: [],

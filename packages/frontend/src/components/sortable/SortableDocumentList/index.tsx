@@ -15,6 +15,7 @@ interface SortableDocumentListProps {
   locked: UploadStatus[];
   onSortEnd: (newValue: IFile[]) => void;
   onDelete: (id: IFile['id']) => void;
+  onCancel: (id: UploadStatus['id']) => void;
   onChange: (id: IFile['id'], changes: DocumentChanges) => void;
 }
 
@@ -28,8 +29,18 @@ const renderItem = ({
   onChange: (id: IFile['id'], changes: DocumentChanges) => void;
 }) => <DocumentCard file={item} onDelete={onDelete} onChange={onChange} />;
 
-const renderLocked = ({ locked }: { locked: UploadStatus }) => (
-  <DocumentCard name={locked.name} progress={locked.progress} />
+const renderLocked = ({
+  locked,
+  onCancel,
+}: {
+  locked: UploadStatus;
+  onCancel: (id: UploadStatus['id']) => void;
+}) => (
+  <DocumentCard
+    name={locked.name}
+    progress={locked.progress}
+    onCancel={() => onCancel(locked.id)}
+  />
 );
 
 /** Documents being attached, laid out as in a comment and reordered by dragging. */
@@ -38,13 +49,14 @@ const SortableDocumentList = ({
   locked,
   onSortEnd,
   onDelete,
+  onCancel,
   onChange,
 }: SortableDocumentListProps) => {
   const renderItemProps = useMemo(
     () => ({ onDelete, onChange }),
     [onDelete, onChange],
   );
-  const renderLockedProps = useMemo(() => ({}), []);
+  const renderLockedProps = useMemo(() => ({ onCancel }), [onCancel]);
 
   return (
     <SortableGrid

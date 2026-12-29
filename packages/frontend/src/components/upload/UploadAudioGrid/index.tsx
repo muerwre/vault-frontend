@@ -3,6 +3,7 @@ import { ReactNode, useCallback } from 'react';
 import { SortableAudioGrid } from '~/components/sortable/SortableAudioGrid';
 import { UploadStatus } from '~/store/uploader/UploaderStore';
 import { IFile } from '~/types';
+import { useUploaderContext } from '~/utils/context/UploaderContextProvider';
 
 interface Props {
   files: IFile[];
@@ -20,6 +21,8 @@ const UploadAudioGrid = ({
   trailing,
   outlined,
 }: Props) => {
+  const { cancelUpload } = useUploaderContext();
+
   const onMove = useCallback(
     (newFiles: IFile[]) => {
       setFiles(newFiles);
@@ -50,6 +53,7 @@ const UploadAudioGrid = ({
   return (
     <SortableAudioGrid
       onDelete={onDrop}
+      onCancel={cancelUpload}
       onTitleChange={onTitleChange}
       onSortEnd={onMove}
       items={files}

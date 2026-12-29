@@ -66,6 +66,9 @@ export class UploadService {
    *
    * A document is verified before anything is written, and is recorded with the
    * mime of its format rather than the one the client sent.
+   *
+   * Once `signal` aborts, the upload is refused and leaves neither a file nor a
+   * row: nobody learned its id, so nothing can refer to it.
    */
   async store(
     contents: Buffer,
@@ -74,11 +77,15 @@ export class UploadService {
     fileType: FileType,
     _target: UploadTarget,
     user: User,
+    signal?: AbortSignal,
   ): Promise<WireShallowFile> {
     const document =
       fileType === FILE_TYPES.DOCUMENT
         ? await this.readDocument(contents, originalName)
         : null;
+
+    this.refuseCancelled(signal);
+
     const { path: root } = getUploadsConfig();
     const generated = generateUploadName(originalName, fileType);
     const directory = join(root, generated.path);
@@ -93,6 +100,8 @@ export class UploadService {
       const metadata = document
         ? this.documentMetadata(document)
         : await this.extractMetadata(contents, mime, fileType, originalName);
+
+      this.refuseCancelled(signal);
 
       saved = await this.files.save(
         this.files.create({
@@ -126,7 +135,35 @@ export class UploadService {
       generated.name,
     );
 
+    if (signal?.aborted) {
+      await this.discard(saved, stored);
+      this.refuseCancelled(signal);
+    }
+
     return toWireShallowFile(saved) as WireShallowFile;
+  }
+
+  private refuseCancelled(signal?: AbortSignal): void {
+    if (signal?.aborted) {
+      throw new VaultException(
+        ERROR_CODES.IncorrectData,
+        HttpStatus.BAD_REQUEST,
+        'Загрузка отменена',
+      );
+    }
+  }
+
+  /** Removes a file nobody refers to yet, with everything made from it. */
+  private async discard(file: File, stored: string): Promise<void> {
+    await this.files.delete(file.id);
+
+    const cover = join(getUploadsConfig().path, documentCoverPath(file.id));
+
+    await Promise.all(
+      [stored, `${stored}.webp`, cover].map((path) =>
+        unlink(path).catch((): void => undefined),
+      ),
+    );
   }
 
   /**
