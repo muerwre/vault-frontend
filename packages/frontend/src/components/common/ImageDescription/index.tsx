@@ -13,7 +13,8 @@ const stopPropagation = (event: MouseEvent) => event.stopPropagation();
 
 /**
  * An image's description, folded into an icon in the bottom right corner of
- * the closest positioned parent. Hover, focus or a tap unfolds it.
+ * the closest positioned parent. Hovering that parent, focus or a tap
+ * unfolds it.
  */
 const ImageDescription = ({ text }: Props) => {
   if (!text) {

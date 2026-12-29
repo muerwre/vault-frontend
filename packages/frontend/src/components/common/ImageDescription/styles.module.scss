@@ -12,27 +12,19 @@
         #{$image_description_offset}
       )
   );
-  overflow: hidden;
   cursor: default;
 
-  // a small photo may have no room for all of the text
-  &:hover,
+  // the parent is the image's own box, so hovering the image opens it too
+  :hover > &,
   &:focus {
-    align-items: flex-start;
-    overflow-y: auto;
+    @include image_description_open;
   }
 }
 
 .icon {
-  // the size comes from here, as a grid's cell resets its children's own
-  flex: none;
-  margin: 5px;
-  opacity: 0.5;
+  @include image_description_icon;
 
-  .description:hover &,
-  .description:focus & {
-    display: none;
-  }
+  opacity: 0.5;
 }
 
 // out of sight, yet still there for screen readers
@@ -43,14 +35,13 @@
   height: 1px;
   overflow: hidden;
 
-  .description:hover &,
+  :hover > .description &,
   .description:focus & {
+    @include image_description_text;
+
     position: static;
     opacity: 1;
     width: auto;
     height: auto;
-    padding: 5px 9px;
-    min-width: 6px;
-    overflow-wrap: anywhere;
   }
 }

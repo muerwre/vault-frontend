@@ -381,8 +381,9 @@ Pass your rules for that breakpoint in @content:
 
 $image_description_offset: 8px;
 
-// the circle in an image's bottom right corner that holds its description, like
-// the cross that removes an upload; stretches into a pill around the text
+// The circle in an image's bottom right corner that holds its description, like
+// the cross that removes an upload. Stretches into a pill around the text, with
+// the icon staying in the corner.
 @mixin image_description {
   @include blur;
 
@@ -391,17 +392,39 @@ $image_description_offset: 8px;
   bottom: var(--image_description_bottom, #{$image_description_offset});
   z-index: 2;
   box-sizing: border-box;
-  min-width: 24px;
-  min-height: 24px;
   margin: 0;
-  padding: 0;
+  // makes the empty circle; a minimal size would be reset inside a grid's cell
+  padding: 12px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
   border: none;
   border-radius: 12px;
   color: white;
   font: $font_12_regular;
   text-align: left;
   text-transform: none;
+}
+
+// around the text; the text itself scrolls when an image is too small for it
+@mixin image_description_open {
+  padding: 0;
+}
+
+@mixin image_description_text {
+  flex: 0 1 auto;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 5px 24px 5px 9px;
+  line-height: 14px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+
+@mixin image_description_icon {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  pointer-events: none;
 }

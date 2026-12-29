@@ -1,40 +1,64 @@
 @import 'src/styles/variables';
 @import 'src/styles/mixins';
 
-.button {
+.pill {
   @include image_description;
 
-  cursor: pointer;
+  max-width: calc(100% - #{$image_description_offset * 2});
+  // stays below the cross in the photo's other corner
+  max-height: calc(100% - 24px - #{$image_description_offset * 3});
+}
 
-  svg {
-    opacity: 0.5;
-    transition: opacity 0.25s;
-  }
+.button {
+  cursor: pointer;
 
   &:focus-visible {
     box-shadow: 0 0 0 1px currentColor;
   }
+}
 
-  &:hover svg,
-  &:focus-visible svg,
-  &.filled svg {
+.filled {
+  @include image_description_open;
+}
+
+.editing {
+  @include image_description_open;
+
+  left: $image_description_offset;
+}
+
+.icon {
+  @include image_description_icon;
+
+  opacity: 0.5;
+  transition: opacity 0.25s;
+
+  .button:hover &,
+  .button:focus-visible & {
     opacity: 1;
   }
 
-  &.filled {
+  &.described {
+    opacity: 1;
     color: $color_highlight;
   }
 }
 
-.input {
-  @include image_description;
+.text {
+  @include image_description_text;
+}
 
-  left: $image_description_offset;
-  width: calc(100% - #{$image_description_offset * 2});
-  max-height: calc(100% - #{$image_description_offset * 2});
-  padding: 5px 8px;
-  line-height: 14px;
+.input {
+  @include image_description_text;
+
+  width: 100%;
+  margin: 0;
+  border: none;
   outline: none;
   resize: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 14px;
   user-select: text;
 }

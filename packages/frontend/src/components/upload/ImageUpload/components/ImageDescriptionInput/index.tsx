@@ -23,7 +23,10 @@ interface Props {
 // inside a sortable grid a press starts a drag
 const stopPropagation = (event: SyntheticEvent) => event.stopPropagation();
 
-/** An icon in the photo's corner that turns into a field for its description. */
+/**
+ * An icon in the photo's corner that turns into a field for its description,
+ * and holds the text open once there is one.
+ */
 const ImageDescriptionInput = ({ value, onChange }: Props) => {
   const [isEditing, setIsEditing] = useState(false);
 
@@ -96,40 +99,55 @@ const ImageDescriptionInput = ({ value, onChange }: Props) => {
     }
   }, [isEditing]);
 
+  const Icon = value ? PencilSparklesIcon : PencilIcon;
+  const icon = (
+    <Icon
+      size={14}
+      className={classNames(styles.icon, { [styles.described]: !!value })}
+      aria-hidden
+    />
+  );
+
   if (isEditing) {
     return (
-      <textarea
-        ref={input}
-        rows={1}
-        className={styles.input}
-        value={value}
-        onChange={onInput}
-        onBlur={stopEditing}
-        onKeyDown={onKeyDown}
-        onKeyUp={onKeyUp}
+      <div
+        className={classNames(styles.pill, styles.editing)}
         onMouseDown={stopPropagation}
         onTouchStart={stopPropagation}
-        maxLength={MAX_IMAGE_DESCRIPTION_LENGTH}
-        placeholder="Описание"
-        aria-label="Описание"
-      />
+      >
+        <textarea
+          ref={input}
+          rows={1}
+          className={styles.input}
+          value={value}
+          onChange={onInput}
+          onBlur={stopEditing}
+          onKeyDown={onKeyDown}
+          onKeyUp={onKeyUp}
+          maxLength={MAX_IMAGE_DESCRIPTION_LENGTH}
+          placeholder="Описание"
+          aria-label="Описание"
+        />
+        {icon}
+      </div>
     );
   }
-
-  const Icon = value ? PencilSparklesIcon : PencilIcon;
 
   return (
     <button
       ref={button}
       type="button"
-      className={classNames(styles.button, { [styles.filled]: !!value })}
+      className={classNames(styles.pill, styles.button, {
+        [styles.filled]: !!value,
+      })}
       onClick={startEditing}
       onMouseDown={stopPropagation}
       onTouchStart={stopPropagation}
-      title={value || 'Добавить описание'}
-      aria-label="Описание"
+      title={value ? 'Изменить описание' : 'Добавить описание'}
+      aria-label={value ? `Описание: ${value}` : 'Описание'}
     >
-      <Icon size={14} aria-hidden />
+      {!!value && <span className={styles.text}>{value}</span>}
+      {icon}
     </button>
   );
 };
