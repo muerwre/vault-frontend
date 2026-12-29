@@ -34,6 +34,10 @@ import { useWindowSize } from '~/hooks/dom/useWindowSize';
 import { useNodeFormFormik } from '~/hooks/node/useNodeFormFormik';
 import { INode } from '~/types';
 import { UploaderContextProvider } from '~/utils/context/UploaderContextProvider';
+import {
+  UploadsTrackerProvider,
+  useUploadsTracker,
+} from '~/utils/context/UploadsTrackerProvider';
 import { getPlacementName, pruneNodeContent } from '~/utils/node';
 import { usePageCover } from '~/utils/providers/PageCoverProvider';
 
@@ -85,9 +89,10 @@ const noop = () => {};
  * flow/lab choice and submit button. On mobile, the title tops the main zone
  * and the rest follows the content.
  */
-const SubmitLayout = observer(
+const SubmitForm = observer(
   ({ initial, type, onSubmit, onSwitchType, onCancel }: Props) => {
     const { isTablet } = useWindowSize();
+    const { isUploading } = useUploadsTracker();
 
     const { current: initialNode } = useRef(initial);
 
@@ -164,7 +169,8 @@ const SubmitLayout = observer(
             title="Сохранить"
             iconRight={<CheckIcon size={20} />}
             color={color}
-            disabled={isSubmitting}
+            disabled={isSubmitting || isUploading}
+            loading={isUploading}
             type="submit"
             stretchy
           />
@@ -238,6 +244,12 @@ const SubmitLayout = observer(
       </UploaderContextProvider>
     );
   },
+);
+
+const SubmitLayout = (props: Props) => (
+  <UploadsTrackerProvider>
+    <SubmitForm {...props} />
+  </UploadsTrackerProvider>
 );
 
 export { SubmitLayout };

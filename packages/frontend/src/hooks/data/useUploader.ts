@@ -12,6 +12,7 @@ import {
 } from '~/constants/uploads';
 import { UploaderStore } from '~/store/uploader/UploaderStore';
 import { IFile, IUploadProgressHandler } from '~/types';
+import { useUploadsTracker } from '~/utils/context/UploadsTrackerProvider';
 import { showErrorToast } from '~/utils/errors/showToast';
 import { keys } from '~/utils/ramda';
 
@@ -30,7 +31,9 @@ export const useUploader = (
       ),
   );
 
-  const uploadFile = useCallback(
+  const { track } = useUploadsTracker();
+
+  const sendFile = useCallback(
     async (file: File) => {
       const id = uuid();
 
@@ -59,6 +62,11 @@ export const useUploader = (
       }
     },
     [store, target],
+  );
+
+  const uploadFile = useCallback(
+    (file: File) => track(sendFile(file)),
+    [track, sendFile],
   );
 
   const uploadFiles = useCallback(

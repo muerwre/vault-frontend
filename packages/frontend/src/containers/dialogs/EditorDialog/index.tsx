@@ -12,6 +12,7 @@ import { useNodeFormFormik } from '~/hooks/node/useNodeFormFormik';
 import { INode } from '~/types';
 import { DialogComponentProps } from '~/types/modal';
 import { UploaderContextProvider } from '~/utils/context/UploaderContextProvider';
+import { UploadsTrackerProvider } from '~/utils/context/UploadsTrackerProvider';
 import { prop } from '~/utils/ramda';
 
 import { EditorButtons } from './components/EditorButtons';
@@ -24,7 +25,7 @@ interface Props extends DialogComponentProps {
   onSubmit: (node: INode) => Promise<unknown>;
 }
 
-const EditorDialog = observer(({ node, onRequestClose, onSubmit }: Props) => {
+const EditorForm = observer(({ node, onRequestClose, onSubmit }: Props) => {
   const [isConfirmModalShown, setConfirmModalShown] = useState(false);
 
   const uploader = useUploader(
@@ -90,5 +91,11 @@ const EditorDialog = observer(({ node, onRequestClose, onSubmit }: Props) => {
     </UploaderContextProvider>
   );
 });
+
+const EditorDialog = (props: Props) => (
+  <UploadsTrackerProvider>
+    <EditorForm {...props} />
+  </UploadsTrackerProvider>
+);
 
 export { EditorDialog };

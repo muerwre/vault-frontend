@@ -10,8 +10,10 @@ import { object } from 'yup';
 
 import { INode } from '~/types';
 import { Uploader } from '~/utils/context/UploaderContextProvider';
+import { useUploadsTracker } from '~/utils/context/UploadsTrackerProvider';
 import { getValidationErrors } from '~/utils/errors/getValidationErrors';
 import { showErrorToast } from '~/utils/errors/showToast';
+import { showToastInfo } from '~/utils/toast';
 
 const validationSchema = object().shape({});
 
@@ -42,6 +44,7 @@ export const useNodeFormFormik = (
   sendSaveRequest: (node: INode) => Promise<unknown>,
 ) => {
   const { current: initialValues } = useRef(values);
+  const { isUploading } = useUploadsTracker();
 
   const onReset = useCallback(() => {
     uploader.setFiles([]);
@@ -51,6 +54,12 @@ export const useNodeFormFormik = (
 
   const onSubmit = useCallback<FormikConfig<INode>['onSubmit']>(
     async (values, helpers) => {
+      // a file still on its way would be missing from the saved node
+      if (isUploading) {
+        showToastInfo('Дождитесь, пока файлы загрузятся');
+        return;
+      }
+
       try {
         await sendSaveRequest({ ...values, files: uploader.files });
         afterSubmit(helpers)();
@@ -58,7 +67,7 @@ export const useNodeFormFormik = (
         afterSubmit(helpers)(error);
       }
     },
-    [sendSaveRequest, uploader.files],
+    [sendSaveRequest, uploader.files, isUploading],
   );
 
   return useFormik<INode>({
