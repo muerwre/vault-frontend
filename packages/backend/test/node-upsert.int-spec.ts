@@ -860,6 +860,32 @@ describe('node upsert (integration)', () => {
       expect(row.settings).toBeNull();
     });
 
+    it('keeps the grid on a photo node until the slider is picked again', async () => {
+      const files = [
+        { id: await makeFile('image') },
+        { id: await makeFile('image') },
+      ];
+
+      const { body } = await save(authorId, {
+        type: 'image',
+        title: 'grid',
+        files,
+        settings: { layout: 'grid' },
+      }).expect(200);
+      const nodeId = track(Number(body.node.id));
+
+      expect(body.node.settings).toEqual({ layout: 'grid' });
+
+      const { body: updated } = await save(authorId, {
+        id: nodeId,
+        title: 'grid',
+        files,
+        settings: { layout: 'post' },
+      }).expect(200);
+
+      expect(updated.node.settings).toEqual({});
+    });
+
     it('stores nothing for a song node without photos', async () => {
       const audio = await makeFile('audio');
 

@@ -30,6 +30,14 @@ interface MosaicGridProps<T> {
    * a function gets the item count
    */
   maxHeight?: number | ((count: number) => number);
+  /** most items stacked as one group when there are many; 6 at the most */
+  groupSize?: number;
+  /**
+   * width / height a group is expected to end up with, used until the block is
+   * measured, so server-rendered pages keep their height; also while
+   * `maxHeight` is not finite
+   */
+  initialRatio?: number;
   /** a lone item is at most this tall, px, narrowing to keep its shape */
   singleMaxHeight?: number;
   className?: string;
@@ -92,6 +100,8 @@ const MosaicGrid = <T,>({
   gap = 4,
   singleMaxHeight = 300,
   maxHeight = defaultMaxHeight,
+  groupSize,
+  initialRatio,
   className,
 }: MosaicGridProps<T>) => {
   const sized = useMemo(
@@ -114,9 +124,12 @@ const MosaicGrid = <T,>({
     () =>
       getMosaicLayout(
         sized.map((it) => it.ratio),
-        width ? width / groupHeight : undefined,
+        width && Number.isFinite(groupHeight)
+          ? width / groupHeight
+          : initialRatio,
+        groupSize,
       ),
-    [sized, width, groupHeight],
+    [sized, width, groupHeight, groupSize, initialRatio],
   );
 
   if (!sized.length) {
@@ -133,7 +146,9 @@ const MosaicGrid = <T,>({
           aspectRatio: `${layout.ratio}`,
           // holds the block in until its width is known
           maxHeight:
-            sized.length <= MAX_ARRANGED ? `${groupHeight}px` : undefined,
+            sized.length <= MAX_ARRANGED && Number.isFinite(groupHeight)
+              ? `${groupHeight}px`
+              : undefined,
         };
 
   return (

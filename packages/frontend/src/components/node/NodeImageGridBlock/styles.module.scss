@@ -1,0 +1,24 @@
+@import 'src/styles/variables';
+
+.wrap {
+  width: 100%;
+  padding: $gap ($gap * 2) ($gap * 1.5);
+
+  @include tablet {
+    padding: 0 0 $gap;
+  }
+}
+
+.wide {
+  @include tablet {
+    display: none;
+  }
+}
+
+.narrow {
+  display: none;
+
+  @include tablet {
+    display: block;
+  }
+}

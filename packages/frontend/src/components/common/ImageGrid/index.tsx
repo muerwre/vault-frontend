@@ -11,6 +11,14 @@ import styles from './styles.module.scss';
 interface ImageGridProps {
   files: IFile[];
   onClick: (file: IFile) => void;
+  /** the `sizes` attribute of a cell's image */
+  getSizes?: (cell: MosaicCell) => string;
+  /** see `MosaicGrid` */
+  maxHeight?: number | ((count: number) => number);
+  /** see `MosaicGrid` */
+  groupSize?: number;
+  /** see `MosaicGrid` */
+  initialRatio?: number;
 }
 
 const getSize = (file: IFile) =>
@@ -26,7 +34,14 @@ const sizesOf = (cell: MosaicCell) =>
     cell.width * 50,
   )}vw`;
 
-const ImageGrid = ({ files, onClick }: ImageGridProps) => {
+const ImageGrid = ({
+  files,
+  onClick,
+  getSizes = sizesOf,
+  maxHeight,
+  groupSize,
+  initialRatio,
+}: ImageGridProps) => {
   const renderItem = useCallback(
     (file: IFile, cell: MosaicCell) => (
       <img
@@ -34,12 +49,12 @@ const ImageGrid = ({ files, onClick }: ImageGridProps) => {
         src={getURL(file, imagePresets['300'])}
         alt={file.name}
         className={styles.image}
-        sizes={sizesOf(cell)}
+        sizes={getSizes(cell)}
         loading="lazy"
         onClick={() => onClick(file)}
       />
     ),
-    [onClick],
+    [onClick, getSizes],
   );
 
   return (
@@ -48,6 +63,9 @@ const ImageGrid = ({ files, onClick }: ImageGridProps) => {
       getSize={getSize}
       getKey={getKey}
       renderItem={renderItem}
+      maxHeight={maxHeight}
+      groupSize={groupSize}
+      initialRatio={initialRatio}
     />
   );
 };

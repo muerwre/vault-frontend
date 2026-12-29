@@ -134,3 +134,7 @@ export const isAuraNode = (node: INode): boolean =>
 /** Whether a text node's title and text span the page above the comments. */
 export const isFullTextNode = (node: INode): boolean =>
   node.type === NODE_TYPES.TEXT && node.settings?.layout === NODE_LAYOUTS.FULL;
+
+/** Whether a photo node shows its photos as a grid rather than a slider. */
+export const isGridNode = (node: INode): boolean =>
+  node.type === NODE_TYPES.IMAGE && node.settings?.layout === NODE_LAYOUTS.GRID;

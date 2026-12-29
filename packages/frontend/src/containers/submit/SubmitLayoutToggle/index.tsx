@@ -1,6 +1,8 @@
 import { ReactNode, useEffect } from 'react';
 
 import {
+  GalleryHorizontalEndIcon,
+  LayoutPanelLeftIcon,
   NewspaperIcon,
   PanelsRightBottomIcon,
   SquareSparklesIcon,
@@ -50,6 +52,30 @@ const TEXT_OPTIONS: Option[] = [
   },
 ];
 
+const IMAGE_OPTIONS: Option[] = [
+  {
+    layout: NODE_LAYOUTS.POST,
+    label: 'Слайдер',
+    icon: <GalleryHorizontalEndIcon size={20} className={styles.mirrored} />,
+    hint: 'Фотографии листаются по одной',
+  },
+  {
+    layout: NODE_LAYOUTS.GRID,
+    label: 'Сетка',
+    icon: <LayoutPanelLeftIcon size={20} />,
+    hint: 'Все фотографии видны сразу, по клику открываются на весь экран',
+  },
+];
+
+const OPTIONS: Record<string, Option[]> = {
+  [NODE_TYPES.AUDIO]: AUDIO_OPTIONS,
+  [NODE_TYPES.TEXT]: TEXT_OPTIONS,
+  [NODE_TYPES.IMAGE]: IMAGE_OPTIONS,
+};
+
+/** Whether nodes of this type have more than one layout to pick from. */
+const hasLayoutOptions = (type: string) => type in OPTIONS;
+
 interface Props {
   type: string;
 }
@@ -58,13 +84,14 @@ interface Props {
  * Picks how a node's page looks. A song node is a regular post or an aura
  * with the photos sliding behind it; aura needs a photo and falls back to a
  * post when the last one is removed. A text node is compact or full width.
+ * A photo node is a slider or a grid.
  */
 const SubmitLayoutToggle = ({ type }: Props) => {
   const { values, setFieldValue } = useNodeFormContext();
   const { filesImages } = useUploaderContext()!;
 
   const isAudio = type === NODE_TYPES.AUDIO;
-  const options = isAudio ? AUDIO_OPTIONS : TEXT_OPTIONS;
+  const options = OPTIONS[type] ?? [];
   const hasImages = filesImages.length > 0;
   const current = options.some((it) => it.layout === values.settings?.layout)
     ? values.settings?.layout
@@ -117,4 +144,4 @@ const SubmitLayoutToggle = ({ type }: Props) => {
   );
 };
 
-export { SubmitLayoutToggle };
+export { SubmitLayoutToggle, hasLayoutOptions };

@@ -4,7 +4,7 @@ import { NODE_PLACEMENT } from '@vault/common/constants';
 
 import { NodeAudioBlock } from '~/components/node/NodeAudioBlock';
 import { NodeAudioImageBlock } from '~/components/node/NodeAudioImageBlock';
-import { NodeImageSwiperBlock } from '~/components/node/NodeImageSwiperBlock';
+import { NodeImageBlock } from '~/components/node/NodeImageBlock';
 import { NodeTextBlock } from '~/components/node/NodeTextBlock';
 import { NodeVideoBlock } from '~/components/node/NodeVideoBlock';
 import { IComment, INode, ValueOf } from '~/types';
@@ -51,7 +51,7 @@ export type INodeComponents = Record<
 >;
 
 export const NODE_HEADS: INodeComponents = {
-  [NODE_TYPES.IMAGE]: NodeImageSwiperBlock,
+  [NODE_TYPES.IMAGE]: NodeImageBlock,
   [NODE_TYPES.VIDEO]: NodeVideoBlock,
 };
 

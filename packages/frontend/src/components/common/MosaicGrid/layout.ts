@@ -27,7 +27,7 @@ const SINGLE_MIN_RATIO = 0.5;
 const SINGLE_MAX_RATIO = 3;
 
 // up to this count every nesting is tried; more are split into groups of at
-// most GROUP_SIZE, each arranged on its own and stacked
+// most GROUP_SIZE unless asked otherwise, each arranged on its own and stacked
 export const MAX_ARRANGED = 5;
 const GROUP_SIZE = 4;
 
@@ -212,8 +212,8 @@ const arrange = (ratios: number[], minRatio: number) => {
   return { tree: best, ratio: bestScore.ratio };
 };
 
-const groupSizes = (count: number) => {
-  const groups = Math.ceil(count / GROUP_SIZE);
+const groupSizes = (count: number, groupSize: number) => {
+  const groups = Math.ceil(count / groupSize);
   return Array.from(
     { length: groups },
     (_, i) => Math.floor(count / groups) + (i < count % groups ? 1 : 0),
@@ -223,10 +223,12 @@ const groupSizes = (count: number) => {
 /**
  * Lays out pictures by their width / height ratios, keeping order. Each block
  * (or group, for many pictures) is at least `minRatio` wide for its height.
+ * Every nesting of a group is tried, so keep `groupSize` at 6 or less.
  */
 export const getMosaicLayout = (
   ratios: number[],
   minRatio = DEFAULT_MIN_RATIO,
+  groupSize = GROUP_SIZE,
 ): MosaicLayout => {
   if (ratios.length === 0) {
     return { ratio: 1, cells: [] };
@@ -245,7 +247,7 @@ export const getMosaicLayout = (
   }
 
   let offset = 0;
-  const groups = groupSizes(ratios.length).map((size): Tree => {
+  const groups = groupSizes(ratios.length, groupSize).map((size): Tree => {
     const { tree } = arrange(ratios.slice(offset, offset + size), minRatio);
     const group = shift(tree, offset);
     offset += size;

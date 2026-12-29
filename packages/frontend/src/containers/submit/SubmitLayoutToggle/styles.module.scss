@@ -13,3 +13,7 @@
   font: $font_12_medium;
   color: $gray_50;
 }
+
+.mirrored {
+  transform: scaleX(-1);
+}

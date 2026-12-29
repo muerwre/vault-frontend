@@ -18,7 +18,10 @@ import { SubmitAudioEditor } from '~/containers/submit/SubmitAudioEditor';
 import { SubmitCoverEditor } from '~/containers/submit/SubmitCoverEditor';
 import { SubmitFlowToggle } from '~/containers/submit/SubmitFlowToggle';
 import { SubmitImageEditor } from '~/containers/submit/SubmitImageEditor';
-import { SubmitLayoutToggle } from '~/containers/submit/SubmitLayoutToggle';
+import {
+  hasLayoutOptions,
+  SubmitLayoutToggle,
+} from '~/containers/submit/SubmitLayoutToggle';
 import { SubmitTags } from '~/containers/submit/SubmitTags';
 import { SubmitTextEditor } from '~/containers/submit/SubmitTextEditor';
 import {
@@ -212,8 +215,7 @@ const SubmitLayout = observer(
               <div className={styles.pane}>
                 {HAS_FLOW_TOGGLE.includes(currentType) && <SubmitFlowToggle />}
 
-                {(currentType === NODE_TYPES.AUDIO ||
-                  currentType === NODE_TYPES.TEXT) && (
+                {hasLayoutOptions(currentType) && (
                   <SubmitLayoutToggle type={currentType} />
                 )}
 

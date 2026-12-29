@@ -656,5 +656,17 @@ describe('node content rules', () => {
       expect(resolveSettings('audio', [audio, image], full, null)).toBeNull();
       expect(resolveSettings('image', [image], full, null)).toBeNull();
     });
+
+    it('keeps the grid layout for a photo node only', () => {
+      const grid = { layout: 'grid' as const };
+
+      expect(resolveSettings('image', [image], grid, null)).toEqual(grid);
+      expect(resolveSettings('image', [image], undefined, grid)).toEqual(grid);
+      expect(
+        resolveSettings('image', [image], { layout: 'post' }, grid),
+      ).toBeNull();
+      expect(resolveSettings('audio', [audio, image], grid, null)).toBeNull();
+      expect(resolveSettings('text', [], grid, null)).toBeNull();
+    });
   });
 });
