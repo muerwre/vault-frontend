@@ -2,7 +2,6 @@ import { useCallback, useMemo, useState } from 'react';
 
 import classNames from 'classnames';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
-import Image from 'next/image';
 import { Autoplay, EffectFade, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import SwiperClass from 'swiper/types/swiper-class';
@@ -14,6 +13,7 @@ import { useNavigation } from '~/hooks/navigation/useNavigation';
 import { IFlowNode } from '~/types';
 import { getURLFromString } from '~/utils/dom';
 
+import { HeroImage } from './components/HeroImage';
 import styles from './styles.module.scss';
 
 interface Props {
@@ -115,14 +115,10 @@ export const FlowSwiperHero = ({ heroes }: Props) => {
           .filter((node) => node.thumbnail)
           .map((node) => (
             <SwiperSlide key={node.id}>
-              <Image
-                width={800}
-                height={300}
+              <HeroImage
+                dominantColor={node.flow?.dominant_color}
                 src={getURLFromString(node.thumbnail, preset)}
-                alt=""
                 className={classNames(styles.preview, 'swiper-lazy')}
-                loading="lazy"
-                style={{ objectFit: 'cover' }}
               />
             </SwiperSlide>
           ))}

@@ -37,6 +37,7 @@ const ImageLoadingWrapper = forwardRef<
       {!!loading && !!preview && (
         <div className={styles.preview}>
           <div className={styles.thumbnail} style={style} />
+          <div className={styles.skeleton} />
           <LoaderCircle size={32} />
         </div>
       )}

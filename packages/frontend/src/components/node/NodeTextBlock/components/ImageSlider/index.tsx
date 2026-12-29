@@ -5,6 +5,7 @@ import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperClass } from 'swiper/types';
 
+import { SkeletonImage } from '~/components/common/SkeletonImage';
 import swiperStyles from '~/components/node/NodeImageSwiperBlock/styles.module.scss';
 import { imagePresets } from '~/constants/urls';
 import { IFile } from '~/types';
@@ -105,7 +106,8 @@ const ImageSlider = ({ files, onClick, bleed = 0 }: Props) => {
       >
         {files.map((file) => (
           <SwiperSlide className={styles.slide} key={file.id}>
-            <img
+            <SkeletonImage
+              dominantColor={file.metadata?.dominant_color}
               className={styles.image}
               srcSet={getFileSrcSet(file)}
               src={getURL(file, imagePresets['1600'])}

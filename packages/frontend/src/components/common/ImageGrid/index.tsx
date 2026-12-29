@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 
 import { MosaicCell, MosaicGrid } from '~/components/common/MosaicGrid';
+import { SkeletonImage } from '~/components/common/SkeletonImage';
 import { imagePresets } from '~/constants/urls';
 import { IFile } from '~/types';
 import { getURL } from '~/utils/dom';
@@ -44,7 +45,8 @@ const ImageGrid = ({
 }: ImageGridProps) => {
   const renderItem = useCallback(
     (file: IFile, cell: MosaicCell) => (
-      <img
+      <SkeletonImage
+        dominantColor={file.metadata?.dominant_color}
         srcSet={getFileSrcSet(file)}
         src={getURL(file, imagePresets['300'])}
         alt={file.name}

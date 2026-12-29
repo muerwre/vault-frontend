@@ -28,3 +28,12 @@
   background-position: 50% 50%;
   box-sizing: border-box;
 }
+
+// over the blurred thumbnail, which shows through
+.skeleton {
+  @include skeleton;
+
+  position: absolute;
+  inset: 0;
+  background-color: transparent;
+}
