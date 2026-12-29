@@ -16,6 +16,7 @@ import { NodeSocialPublication } from '../entities/node-extras.entity';
 import { Node } from '../entities/node.entity';
 import { Tag } from '../entities/tag.entity';
 import { User } from '../entities/user.entity';
+import { TEXT_NODE_BLOCKS } from '../modules/node/node.content';
 
 import { dataSource } from './data-source';
 
@@ -58,10 +59,10 @@ async function main() {
       'every block has a known type',
       withBlocks
         .flatMap((n) => n.blocks)
-        .every((b) => b && (b.type === 'text' || b.type === 'video')),
+        .every((b) => b && TEXT_NODE_BLOCKS.includes(b.type)),
       withBlocks
         .flatMap((n) => n.blocks)
-        .find((b) => !b || !['text', 'video'].includes(b.type)),
+        .find((b) => !b || !TEXT_NODE_BLOCKS.includes(b.type)),
     );
 
     const withFlow = await nodes

@@ -50,7 +50,7 @@ export const canHaveBlock = (type: NodeType, block: INodeBlock): boolean => {
   }
 };
 
-const TEXT_NODE_BLOCKS: readonly string[] = [
+export const TEXT_NODE_BLOCKS: readonly string[] = [
   'text',
   'video',
   'images',

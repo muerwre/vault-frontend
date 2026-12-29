@@ -17,6 +17,7 @@ module.exports = {
     '^@vault/common$': '<rootDir>/../common/dist',
   },
   testEnvironment: 'node',
+  setupFilesAfterEnv: ['<rootDir>/test/setup-env.js'],
   testTimeout: 30000,
   maxWorkers: 1,
 };

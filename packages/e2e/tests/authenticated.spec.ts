@@ -56,6 +56,13 @@ test.describe('authenticated pages', () => {
     await expect(page.locator('body')).not.toContainText('Application error');
   });
 
+  test('boris loads for members', async ({ page }) => {
+    await page.goto('/boris');
+
+    await expect(page).toHaveTitle(/Борис/);
+    await expect(page.locator('body')).not.toContainText('Application error');
+  });
+
   /** Proves the token the app stores is the one the backend accepts. */
   test('the app recognises the session', async ({ page }) => {
     await page.goto('/');

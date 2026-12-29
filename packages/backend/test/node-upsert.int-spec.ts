@@ -245,10 +245,18 @@ describe('node upsert (integration)', () => {
     });
 
     it('creates a video node and derives its thumbnail', async () => {
-      const { body } = await save(authorId, {
-        type: 'video',
-        blocks: [{ type: 'video', url: YT }],
-      }).expect(200);
+      // Only rewrites the address: covers are downloaded when first requested.
+      process.env.CACHE_YOUTUBE_THUMBS = 'true';
+      let body: { node: { id: number; thumbnail: string } };
+
+      try {
+        ({ body } = await save(authorId, {
+          type: 'video',
+          blocks: [{ type: 'video', url: YT }],
+        }).expect(200));
+      } finally {
+        process.env.CACHE_YOUTUBE_THUMBS = 'false';
+      }
 
       track(body.node.id);
       expect(body.node.thumbnail).toBe(

@@ -111,8 +111,15 @@ describe('nodes (integration)', () => {
          ORDER BY n.created_at DESC LIMIT 1`,
       );
       const end = new Date(new Date(song.created_at).getTime() + 1000);
-      const audios = (files: Array<{ type: string; url: string }>) =>
+      const audios = (files: Array<{ type: string; url?: string }>) =>
         files.filter((file) => file.type === 'audio');
+      // a name, a date or a size would let the address be rebuilt
+      const expectRedacted = (files: object[]) => {
+        expect(files.length).toBeGreaterThan(0);
+        for (const file of files) {
+          expect(Object.keys(file).sort()).toEqual(['id', 'metadata', 'type']);
+        }
+      };
 
       const asGuest = await http()
         .get('/api/nodes/')
@@ -121,29 +128,24 @@ describe('nodes (integration)', () => {
       const guestCell = asGuest.body.after.find(
         (it: { id: number }) => it.id === Number(song.id),
       );
-      expect(guestCell.songs.length).toBeGreaterThan(0);
-      expect(
-        guestCell.songs.every((it: { url: string }) => it.url === ''),
-      ).toBe(true);
+      expectRedacted(guestCell.songs);
 
       const guestPage = await http().get(`/api/nodes/${song.id}`).expect(200);
-      expect(
-        audios(guestPage.body.node.files).every((it) => it.url === ''),
-      ).toBe(true);
+      expectRedacted(audios(guestPage.body.node.files));
       // photos are not songs
       expect(
         guestPage.body.node.files
           .filter((file: { type: string }) => file.type === 'image')
-          .every((file: { url: string }) => file.url !== ''),
+          .every((file: { url?: string }) => !!file.url),
       ).toBe(true);
 
       const memberPage = await http()
         .get(`/api/nodes/${song.id}`)
         .set(authHeader(Number(song.userId)))
         .expect(200);
-      expect(
-        audios(memberPage.body.node.files).every((it) => it.url !== ''),
-      ).toBe(true);
+      expect(audios(memberPage.body.node.files).every((it) => !!it.url)).toBe(
+        true,
+      );
     });
 
     it('honours take for the after slice', async () => {
