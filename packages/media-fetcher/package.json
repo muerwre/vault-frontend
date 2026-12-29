@@ -11,19 +11,19 @@
     "dev": "ts-node src/main.ts",
     "start": "node --enable-source-maps dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "eslint \"src/**/*.ts\" --fix",
     "test": "jest"
   },
   "dependencies": {
     "@vault/common": "workspace:*"
   },
   "devDependencies": {
+    "@swc/core": "^1.16.32",
+    "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.4.1",
     "@vercel/ncc": "^0.45.0",
     "jest": "^30.5.1",
-    "ts-jest": "^29.4.12",
     "ts-node": "^10.9.1",
-    "typescript": "^5.3.3"
+    "typescript": "~6.0.3"
   }
 }

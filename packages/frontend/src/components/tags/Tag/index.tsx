@@ -18,9 +18,9 @@ interface Props {
 
 const Tag = ({
   tag,
-  deletable: deletable,
-  hoverable: hoverable,
-  editing: editing,
+  deletable,
+  hoverable,
+  editing,
   size = 'normal',
   onClick,
   onDelete,

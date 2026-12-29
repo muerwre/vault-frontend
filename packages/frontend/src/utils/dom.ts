@@ -181,7 +181,7 @@ export const stringToColour = (str: string) => {
   let colour = '#';
 
   for (let i = 0; i < 3; i++) {
-    let value = (hash >> (i * 8)) & 0xff;
+    const value = (hash >> (i * 8)) & 0xff;
     colour += ('00' + value.toString(16)).substr(-2);
   }
 
@@ -220,7 +220,7 @@ export const sizeOf = (bytes: number): string => {
   if (bytes === 0) {
     return '0.00 B';
   }
-  let e = Math.floor(Math.log(bytes) / Math.log(1024));
+  const e = Math.floor(Math.log(bytes) / Math.log(1024));
   return (
     (bytes / Math.pow(1024, e)).toFixed(2) + ' ' + ' KMGTP'.charAt(e) + 'B'
   );

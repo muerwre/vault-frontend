@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "rootDir": "./src",
     // Inside dist, so `deleteOutDir` removes it with the output. Kept outside,
     // it survives the wipe and tells tsc the deleted files are still current,
     // so a rebuild emits only what changed and leaves dist half-empty.
@@ -11,5 +12,6 @@
     // `exports`. Type checking still needs the mapping and uses tsconfig.json.
     "paths": {}
   },
+  "include": ["src"],
   "exclude": ["node_modules", "dist", "test", "**/*.spec.ts"]
 }

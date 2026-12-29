@@ -25,7 +25,9 @@ pnpm dev                # run all packages' dev scripts in parallel
 pnpm frontend:dev       # Next.js dev server only
 pnpm backend:dev        # NestJS dev server only (API under /api)
 pnpm build              # build every package (common first)
-pnpm typecheck          # typecheck all packages
+pnpm typecheck          # typecheck all packages, specs included
+pnpm lint               # oxlint over the whole repo (lint:fix to apply fixes)
+pnpm format             # oxfmt, import order included (format:check to only check)
 ```
 
 ## Local database

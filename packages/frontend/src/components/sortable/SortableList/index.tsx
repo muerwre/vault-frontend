@@ -33,7 +33,12 @@ interface SortableListProps<
   trailing?: ReactNode;
 }
 
-const SortableList = <RIP, RLP, I, L>({
+const SortableList = <
+  RIP extends {},
+  RLP extends {},
+  I extends {},
+  L extends {},
+>({
   items,
   locked,
   getID,

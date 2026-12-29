@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/no-var-requires -- plain CommonJS jest config */
 const esm = require('../jest.esm');
+const swcOptions = require('../../../jest.swc');
 
 /** Integration specs: the real app against the seeded database, one at a time. */
 module.exports = {
@@ -7,7 +7,7 @@ module.exports = {
   rootDir: '..',
   testRegex: '.*\\.int-spec\\.ts$',
   transform: {
-    '^.+\\.ts$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.json' }],
+    '^.+\\.ts$': ['@swc/jest', swcOptions],
     ...esm.esmTransform,
   },
   transformIgnorePatterns: esm.transformIgnorePatterns,

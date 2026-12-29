@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { Autoplay, EffectFade, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import SwiperClass from 'swiper/types/swiper-class';
+import type { Swiper as SwiperClass } from 'swiper/types';
 
 import { LoaderCircle } from '~/components/common/LoaderCircle';
 import { imagePresets, URLS } from '~/constants/urls';

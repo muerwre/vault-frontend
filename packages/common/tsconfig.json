@@ -3,7 +3,6 @@
   "compilerOptions": {
     "rootDir": "./lib",
     "outDir": "./dist",
-    "baseUrl": "./lib",
     "declaration": true
   },
   "include": ["lib"],

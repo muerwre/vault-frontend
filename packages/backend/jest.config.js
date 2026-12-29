@@ -1,4 +1,5 @@
 const esm = require('./jest.esm');
+const swcOptions = require('../../jest.swc');
 
 /**
  * Unit specs: pure logic, no database. Fast, run anywhere.
@@ -9,7 +10,7 @@ module.exports = {
   rootDir: 'src',
   testRegex: '.*\\.spec\\.ts$',
   transform: {
-    '^.+\\.ts$': ['ts-jest', { tsconfig: '<rootDir>/../tsconfig.json' }],
+    '^.+\\.ts$': ['@swc/jest', swcOptions],
     ...esm.esmTransform,
   },
   transformIgnorePatterns: esm.transformIgnorePatterns,

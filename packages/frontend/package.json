@@ -60,7 +60,6 @@
     "swr": "^1.3.0",
     "throttle-debounce": "^2.1.0",
     "tippy.js": "^6.3.7",
-    "typescript": "^4.0.5",
     "uuid4": "^1.1.4",
     "web-vitals": "^0.2.4",
     "yup": "^0.32.9"
@@ -71,18 +70,12 @@
     "start": "next start -p 80",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "ts-check": "tsc -p tsconfig.json --noEmit",
-    "lint": "next lint --fix",
     "next:dev": "next dev",
     "next:build": "next build",
     "next:start": "next start -p 80",
     "analyze": "ANALYZE=true next build",
     "analyze:server": "BUNDLE_ANALYZE=server next build",
     "analyze:browser": "BUNDLE_ANALYZE=browser next build"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app"
-    ]
   },
   "browserslist": {
     "production": [
@@ -98,9 +91,8 @@
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^14.2.35",
-    "@next/eslint-plugin-next": "^14.2.35",
     "@types/marked": "^4.0.1",
-    "@types/node": "^11.13.22",
+    "@types/node": "^22.4.1",
     "@types/ramda": "^0.26.33",
     "@types/react": "^18.3.33",
     "@types/react-dom": "^18.3.7",
@@ -108,21 +100,6 @@
     "@types/throttle-debounce": "^2.1.0",
     "@types/umami": "^0.1.5",
     "@types/yup": "^0.29.11",
-    "@typescript-eslint/eslint-plugin": "^5.10.1",
-    "@typescript-eslint/parser": "^5.10.1",
-    "eslint": "^8.57.0",
-    "eslint-plugin-import": "^2.25.4",
-    "eslint-plugin-prettier": "^5.2.3",
-    "eslint-plugin-react": "^7.28.0",
-    "eslint-plugin-react-hooks": "^4.6.0",
-    "eslint-plugin-unused-imports": "^3.0.0",
-    "husky": "^7.0.4",
-    "lint-staged": "^12.1.6",
-    "prettier": "^3.0.0"
-  },
-  "lint-staged": {
-    "./**/*.{js,jsx,ts,tsx}": [
-      "eslint --fix"
-    ]
+    "typescript": "~6.0.3"
   }
 }

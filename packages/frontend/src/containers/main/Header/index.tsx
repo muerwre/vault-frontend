@@ -52,6 +52,7 @@ const Header = observer(() => {
     showModal(Dialog.Login, {});
   }, [showModal]);
 
+  // oxlint-disable-next-line no-unused-vars
   const onRegister = useCallback(() => {
     showModal(Dialog.RegisterRequest, {});
   }, [showModal]);

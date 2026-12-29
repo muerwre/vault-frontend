@@ -1,16 +1,17 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "rootDir": "./src",
+    "rootDir": ".",
     "outDir": "./dist",
-    "baseUrl": "./",
     "declaration": false,
     "incremental": true,
+    // Global types are only the ones listed here.
+    "types": ["node", "jest", "multer"],
     "paths": {
       "@vault/common": ["../common/dist"],
       "@vault/common/*": ["../common/dist/*"]
     }
   },
-  "include": ["src"],
-  "exclude": ["node_modules", "dist", "**/*.spec.ts"]
+  "include": ["src", "test/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
 }

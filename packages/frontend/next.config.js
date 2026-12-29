@@ -62,6 +62,10 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 module.exports = withBundleAnalyzer({
   output: 'standalone',
+  // CI checks types and lints before it builds; `pnpm typecheck` and `pnpm lint`
+  // do the same locally.
+  typescript: { ignoreBuildErrors: true },
+  eslint: { ignoreDuringBuilds: true },
   /** UMD and CJS modules, compiled with the app's own code */
   transpilePackages: ['ramda', '@v9v/ts-react-telegram-login'],
   experimental: {

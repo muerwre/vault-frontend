@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
 import { Keyboard, Navigation, Pagination, Zoom } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import SwiperClass from 'swiper/types/swiper-class';
+import type { Swiper as SwiperClass } from 'swiper/types';
 
 import { ImageDescription } from '~/components/common/ImageDescription';
 import { ImageLoadingWrapper } from '~/components/common/ImageLoadingWrapper/index';
