@@ -15,3 +15,12 @@
 .bar {
   background-color: transparent !important;
 }
+
+.description {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  // or it would only get the half of the screen right of `left`
+  width: max-content;
+}

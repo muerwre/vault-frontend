@@ -407,6 +407,17 @@ $image_description_offset: 8px;
   text-transform: none;
 }
 
+// makes the circle easier to hit, reaching past it on every side
+@mixin image_description_touch_area {
+  overflow: visible;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -$image_description_offset;
+  }
+}
+
 // around the text; the text itself scrolls when an image is too small for it
 @mixin image_description_open {
   padding: 0;

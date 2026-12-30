@@ -21,6 +21,8 @@ interface ImageGridProps {
   groupSize?: number;
   /** see `MosaicGrid` */
   initialRatio?: number;
+  /** bottom corner of an image its description sits in */
+  descriptionSide?: 'left' | 'right';
 }
 
 const getSize = (file: IFile) =>
@@ -36,6 +38,9 @@ const sizesOf = (cell: MosaicCell) =>
     cell.width * 50,
   )}vw`;
 
+const isCorner = (cell: MosaicCell) =>
+  cell.x + cell.width > 0.999 && cell.y + cell.height > 0.999;
+
 const ImageGrid = ({
   files,
   onClick,
@@ -43,6 +48,7 @@ const ImageGrid = ({
   maxHeight,
   groupSize,
   initialRatio,
+  descriptionSide,
 }: ImageGridProps) => {
   const renderItem = useCallback(
     (file: IFile, cell: MosaicCell) => (
@@ -57,10 +63,14 @@ const ImageGrid = ({
           loading="lazy"
           onClick={() => onClick(file)}
         />
-        <ImageDescription text={file.metadata?.description} />
+        <ImageDescription
+          text={file.metadata?.description}
+          side={descriptionSide}
+          inCorner={isCorner(cell)}
+        />
       </>
     ),
-    [onClick, getSizes],
+    [onClick, getSizes, descriptionSide],
   );
 
   return (

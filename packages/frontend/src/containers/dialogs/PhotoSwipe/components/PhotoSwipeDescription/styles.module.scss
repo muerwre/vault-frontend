@@ -1,0 +1,31 @@
+@import 'src/styles/variables';
+@import 'src/styles/mixins';
+
+.description {
+  @include image_description;
+  @include image_description_touch_area;
+
+  position: relative;
+  right: auto;
+  bottom: auto;
+  max-width: unquote('min(80vw, 500px)');
+  cursor: pointer;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 1px currentColor;
+  }
+}
+
+.open {
+  @include image_description_open;
+}
+
+.text {
+  @include image_description_text;
+}
+
+.icon {
+  @include image_description_icon;
+
+  opacity: 0.5;
+}

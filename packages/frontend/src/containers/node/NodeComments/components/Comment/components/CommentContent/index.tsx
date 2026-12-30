@@ -137,7 +137,11 @@ const CommentContent = memo(
 
             {images.length > 0 && (
               <div className={classnames(styles.block, styles.block_image)}>
-                <ImageGrid files={images} onClick={onImageClick} />
+                <ImageGrid
+                  files={images}
+                  onClick={onImageClick}
+                  descriptionSide="left"
+                />
               </div>
             )}
 

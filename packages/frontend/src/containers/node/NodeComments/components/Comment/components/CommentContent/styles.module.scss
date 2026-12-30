@@ -101,9 +101,9 @@
 .block_image {
   padding: $gap / 2;
 
-  // descriptions stay above the date, which lies over the comment's corner
+  // the date lies over the corner of the last photo
   &:last-child {
-    --image_description_bottom: 24px;
+    --image_grid_corner_bottom: 24px;
   }
 }
 

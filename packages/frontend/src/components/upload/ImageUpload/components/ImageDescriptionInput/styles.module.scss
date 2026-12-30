@@ -10,6 +10,8 @@
 }
 
 .button {
+  @include image_description_touch_area;
+
   cursor: pointer;
 
   &:focus-visible {

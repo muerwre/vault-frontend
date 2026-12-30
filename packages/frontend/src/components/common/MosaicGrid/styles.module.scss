@@ -4,6 +4,8 @@
 }
 
 .cell {
+  // content may adapt to the cell's size
+  container-type: size;
   position: absolute;
   display: flex;
 

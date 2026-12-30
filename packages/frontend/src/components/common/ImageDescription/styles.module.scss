@@ -3,14 +3,12 @@
 
 .description {
   @include image_description;
+  @include image_description_touch_area;
 
   max-width: calc(100% - #{$image_description_offset * 2});
   max-height: calc(
-    100% -
-      #{$image_description_offset} - var(
-        --image_description_bottom,
-        #{$image_description_offset}
-      )
+    100% - #{$image_description_offset} -
+      var(--image_description_bottom, #{$image_description_offset})
   );
   cursor: default;
 
@@ -21,19 +19,53 @@
   }
 }
 
+.left {
+  right: auto;
+  left: $image_description_offset;
+}
+
+// What lies in the grid's corner takes its right side: open text reaches it
+// when the image is narrow, and a tiny image is covered whole.
+.corner:not(.left) {
+  --image_description_bottom: var(--image_grid_corner_bottom);
+}
+
+@container (min-width: 200px) and (max-width: 460px) {
+  :hover > .corner,
+  .corner:focus {
+    --image_description_bottom: var(--image_grid_corner_bottom);
+  }
+}
+
+@container (max-width: 160px) {
+  .corner {
+    --image_description_bottom: var(--image_grid_corner_bottom);
+  }
+}
+
 .icon {
   @include image_description_icon;
 
   opacity: 0.5;
+
+  .left & {
+    right: auto;
+    left: 5px;
+  }
 }
 
 // out of sight, yet still there for screen readers
-.text {
+@mixin hidden_text {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
+  padding: 0;
   overflow: hidden;
+}
+
+.text {
+  @include hidden_text;
 
   :hover > .description &,
   .description:focus & {
@@ -43,5 +75,29 @@
     opacity: 1;
     width: auto;
     height: auto;
+  }
+}
+
+:hover > .left .text,
+.left:focus .text {
+  padding: 5px 9px 5px 24px;
+}
+
+// No room for the text: it stays folded, and a tooltip shows it.
+@container (max-width: 199px) or (max-height: 89px) {
+  .description {
+    --image_description_folded: 1;
+
+    :hover > &,
+    &:focus {
+      padding: 12px;
+    }
+  }
+
+  .text {
+    :hover > .description &,
+    .description:focus & {
+      @include hidden_text;
+    }
   }
 }
